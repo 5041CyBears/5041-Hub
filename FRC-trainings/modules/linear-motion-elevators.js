@@ -29,6 +29,7 @@ const LinearMotionElevatorsCorrectAnswers = {
   "q19": "a",
   "q20": "a"
 };
+window.MODULE_ANSWER_KEY = LinearMotionElevatorsCorrectAnswers;
 const LinearMotionElevatorsPassingScore=18;let LinearMotionElevatorsQuizPassed=false;let LinearMotionElevatorsParticipantName="";
 function LinearMotionElevatorsName(){const i=document.getElementById("participantName");return i?i.value.trim():"";}
 function LinearMotionElevatorsUpdateName(){LinearMotionElevatorsParticipantName=LinearMotionElevatorsName();const c=document.getElementById("certificateName");if(c)c.textContent=LinearMotionElevatorsParticipantName||"Student Name";}

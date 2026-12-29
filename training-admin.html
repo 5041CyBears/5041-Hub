@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>5041 Training Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-assets/css/docs-site.css">
+    <link rel="stylesheet" href="site-assets/css/training-admin.css">
+  </head>
+  <body>
+    <header class="docs-site-header">
+      <div class="docs-header-inner">
+        <a class="docs-brand" href="index.html">
+          <img src="shared/assets/5041teamlogo.png" alt="">
+          <span class="docs-brand-copy">
+            <span class="docs-brand-title">5041 Training Admin</span>
+            <span class="docs-brand-subtitle">For mentors</span>
+          </span>
+        </a>
+        <span class="docs-header-spacer"></span>
+        <button id="signOut" class="account-button" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <main class="admin">
+      <form id="loginForm" class="admin-card admin-login">
+        <h1>Mentor sign-in</h1>
+        <label for="password">Mentor password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="admin-button" type="submit">Sign in</button>
+        <p id="loginStatus" role="status"></p>
+      </form>
+
+      <div id="app" hidden>
+        <p id="status" class="admin-status" role="status"></p>
+
+        <section class="admin-card">
+          <div class="admin-head">
+            <h1>Students</h1>
+            <div class="admin-tools">
+              <label>Program
+                <select id="programFilter"><option value="">All</option><option>FRC</option><option>FTC</option></select>
+              </label>
+              <label>Module <select id="moduleFilter"></select></label>
+              <label>Find <input id="nameFilter" type="search" placeholder="Name"></label>
+              <button id="exportCsv" class="admin-button secondary" type="button">Download CSV</button>
+            </div>
+          </div>
+          <p id="summary"></p>
+          <div class="admin-table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Program</th><th id="moduleHead">Modules passed</th><th>Sign-offs</th><th>Last signed in</th><th><span class="visually-hidden">Open</span></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <h2>Add students</h2>
+          <p>Enter one name per line. Use a first name and last initial, so the system holds as little personal information as possible.</p>
+          <form id="addForm">
+            <label for="names">Names</label>
+            <textarea id="names" rows="5" placeholder="Alex R&#10;Jordan M" required></textarea>
+            <label for="newProgram">Program</label>
+            <select id="newProgram"><option>FRC</option><option>FTC</option></select>
+            <button class="admin-button" type="submit">Create logins</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="codes" class="admin-dialog" aria-labelledby="codesTitle">
+      <h2 id="codesTitle">New access codes</h2>
+      <p class="no-print"><strong>Print or copy these now.</strong> Codes can't be shown again, but you can always make a new one.</p>
+      <div id="codeCards"></div>
+      <div class="admin-actions no-print">
+        <button id="printCodes" class="admin-button" type="button">Print</button>
+        <button id="copyCodes" class="admin-button secondary" type="button">Copy</button>
+        <button class="admin-button secondary" type="button" data-close>Done</button>
+      </div>
+    </dialog>
+
+    <dialog id="student" class="admin-dialog wide" aria-labelledby="studentTitle"><div id="studentBody"></div></dialog>
+
+    <script src="site-assets/js/site-manifest.js"></script>
+    <script src="site-assets/js/training-config.js"></script>
+    <script src="site-assets/js/training-admin.js"></script>
+  </body>
+</html>

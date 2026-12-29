@@ -21,6 +21,7 @@ const beltCorrectAnswers = {
   q19: "a",
   q20: "a",
 };
+window.MODULE_ANSWER_KEY = beltCorrectAnswers;
 
 const passingScore = 18;
 let quizPassed = false;

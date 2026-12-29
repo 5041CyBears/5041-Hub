@@ -28,6 +28,7 @@ const CommandBasedJavaCorrectAnswers = {
   "q19": "a",
   "q20": "a"
 };
+window.MODULE_ANSWER_KEY = CommandBasedJavaCorrectAnswers;
 const CommandBasedJavaPassingScore=18;let CommandBasedJavaQuizPassed=false;let CommandBasedJavaParticipantName="";
 function CommandBasedJavaName(){const i=document.getElementById("participantName");return i?i.value.trim():"";}
 function CommandBasedJavaUpdateName(){CommandBasedJavaParticipantName=CommandBasedJavaName();const c=document.getElementById("certificateName");if(c)c.textContent=CommandBasedJavaParticipantName||"Student Name";}

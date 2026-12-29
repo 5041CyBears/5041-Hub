@@ -70,6 +70,7 @@ const fundraisingCorrectAnswers = {
   q19: "b",
   q20: "a",
 };
+window.MODULE_ANSWER_KEY = fundraisingCorrectAnswers;
 
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 18;

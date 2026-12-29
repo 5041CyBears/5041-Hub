@@ -367,6 +367,7 @@ const judgingCorrectAnswers = {
   q19: "a",
   q20: "a",
 };
+window.MODULE_ANSWER_KEY = judgingCorrectAnswers;
 
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 18;

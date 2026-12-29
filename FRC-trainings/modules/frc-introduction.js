@@ -65,6 +65,7 @@ const frcintroCorrectAnswers = {
   q14: "b",
   q15: "a",
 };
+window.MODULE_ANSWER_KEY = frcintroCorrectAnswers;
 
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 13;

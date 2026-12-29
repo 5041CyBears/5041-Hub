@@ -12,15 +12,53 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "safety",
       "title": "Safety & Pit Readiness",
-      "description": "Shop safety, robot handling, pit organization, match turnaround, battery handling, and competition roles.",
+      "description": "What to wear, tools, working on the robot, batteries, speaking up and pit safety.",
       "category": "Foundations",
-      "path": "FRC-trainings/modules/safety.html"
+      "path": "FRC-trainings/modules/safety.html",
+      "signoffs": [
+        {
+          "id": "ready",
+          "label": "Arrives ready: glasses, shoes, hair and jewelry"
+        },
+        {
+          "id": "hand-tools",
+          "label": "Uses and stores hand tools safely"
+        },
+        {
+          "id": "drill-press",
+          "label": "Drill press"
+        },
+        {
+          "id": "band-saw",
+          "label": "Band saw"
+        },
+        {
+          "id": "miter-saw",
+          "label": "Miter saw"
+        },
+        {
+          "id": "bench-grinder",
+          "label": "Bench grinder"
+        },
+        {
+          "id": "robot-safe",
+          "label": "Makes the robot safe before working on it"
+        },
+        {
+          "id": "robot-lift",
+          "label": "Two-person robot lift onto the cart"
+        },
+        {
+          "id": "battery",
+          "label": "Inspects, connects and charges a battery"
+        }
+      ]
     },
     {
       "program": "FRC",
       "slug": "inclusion",
       "title": "Creating an Inclusive and Productive Culture",
-      "description": "Creating a culture for productive and positive teamwork and learning.",
+      "description": "Welcoming people, teaching without taking over, useful feedback, conflict and getting help.",
       "category": "Foundations",
       "path": "FRC-trainings/modules/inclusion.html"
     },
@@ -36,9 +74,19 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "motors",
       "title": "Motors",
-      "description": "Motor basics and common FRC motors.",
+      "description": "How motors behave under load, brushed and brushless, gearing, current limits and choosing the right motor.",
       "category": "Robot Design",
-      "path": "FRC-trainings/modules/motors.html"
+      "path": "FRC-trainings/modules/motors.html",
+      "signoffs": [
+        {
+          "id": "wire-motor",
+          "label": "Connects a motor and controller correctly"
+        },
+        {
+          "id": "current-limit",
+          "label": "Sets a current limit and shows that it works"
+        }
+      ]
     },
     {
       "program": "FRC",
@@ -103,11 +151,16 @@ window.TRAINING_SITE_MANIFEST = {
     {
       "program": "FRC",
       "slug": "pid-control",
-      "title": "PID Control Loops in FRC",
-      "description": "Practical PID feedback in FRC: P/I/D behavior, WPILib PIDController, feedforward, motion profiles, tuning, logging, continuous input, and failure diagnosis.",
+      "title": "PID Control in FRC",
+      "description": "What P, I and D do, handling gravity, reading a graph and tuning safely, with a tuning lab.",
       "category": "Programming",
       "path": "FRC-trainings/modules/pid-control.html",
-      "comingSoon": true
+      "signoffs": [
+        {
+          "id": "tune",
+          "label": "Tunes a real mechanism and explains the graph"
+        }
+      ]
     },
     {
       "program": "FRC",
@@ -181,15 +234,49 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-safety",
       "title": "Safety & Pit Readiness",
-      "description": "Shop safety, robot handling, pit organization, match turnaround, battery handling, and competition roles.",
+      "description": "What to wear, tools, working on the robot, batteries, speaking up and pit safety.",
       "category": "Foundations",
-      "path": "FTC-training/modules/safety.html"
+      "path": "FTC-training/modules/safety.html",
+      "signoffs": [
+        {
+          "id": "ready",
+          "label": "Arrives ready: glasses, shoes, hair and jewelry"
+        },
+        {
+          "id": "hand-tools",
+          "label": "Uses and stores hand tools safely"
+        },
+        {
+          "id": "drill-press",
+          "label": "Drill press"
+        },
+        {
+          "id": "band-saw",
+          "label": "Band saw"
+        },
+        {
+          "id": "miter-saw",
+          "label": "Miter saw"
+        },
+        {
+          "id": "bench-grinder",
+          "label": "Bench grinder"
+        },
+        {
+          "id": "robot-safe",
+          "label": "Makes the robot safe before working on it"
+        },
+        {
+          "id": "battery",
+          "label": "Inspects, connects and charges a battery"
+        }
+      ]
     },
     {
       "program": "FTC",
       "slug": "ftc-inclusion",
       "title": "Creating an Inclusive and Productive Culture",
-      "description": "Creating a culture for productive and positive teamwork and learning.",
+      "description": "Welcoming people, teaching without taking over, useful feedback, conflict and getting help.",
       "category": "Foundations",
       "path": "FTC-training/modules/inclusion.html"
     },
@@ -294,11 +381,16 @@ window.TRAINING_SITE_MANIFEST = {
     {
       "program": "FTC",
       "slug": "ftc-pid-closed-loop",
-      "title": "FTC PID & Closed-Loop Control",
-      "description": "PID feedback, feedforward, tuning, saturation, windup, tolerance, logging, and practical FTC closed-loop control.",
+      "title": "PID Control in FTC",
+      "description": "What P, I and D do, handling gravity, reading a graph and tuning safely, with a tuning lab.",
       "category": "Programming",
       "path": "FTC-training/modules/ftc-pid-closed-loop.html",
-      "comingSoon": true
+      "signoffs": [
+        {
+          "id": "tune",
+          "label": "Tunes a real mechanism and explains the graph"
+        }
+      ]
     },
     {
       "program": "FTC",

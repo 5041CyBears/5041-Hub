@@ -71,6 +71,10 @@
 
     {};
 
+  /* Pages drawn by lesson-engine.js show their own lesson list and progress. */
+  const isLessonModule =
+    document.body.dataset.lesson === "true";
+
   const isComingSoonModule =
     Boolean(meta.comingSoon);
 
@@ -87,34 +91,33 @@
      Completion Tracking
      ========================================================= */
 
-  function completionKey(module) {
-    return (
-      "5041-training-complete:" +
-      module.path
-    );
-  }
+  const account =
+    window.TrainingAccount;
 
 
   function isDone(module) {
-    return (
-      localStorage.getItem(
-        completionKey(module)
-      ) === "1"
-    );
+    return account.isComplete(module);
   }
 
 
   function markCurrentModuleDone() {
-    if (!meta.path) {
+    if (!meta.path || isDone(meta)) {
       return;
     }
 
-    localStorage.setItem(
-      completionKey(meta),
-      "1"
-    );
+    /* Older modules show their score as "Passed: 18/20". */
+    const result =
+      document.getElementById("quizResult");
 
-    updateDoneStates();
+    const [, score, total] =
+      (result ? result.textContent : "")
+        .match(/(\d+)\s*\/\s*(\d+)/) || [];
+
+    account.markComplete(
+      meta,
+      Number(score),
+      Number(total)
+    );
   }
 
 
@@ -481,6 +484,13 @@
       )
     );
 
+    const accountButton =
+      account.buildButton();
+
+    if (accountButton) {
+      inner.append(accountButton);
+    }
+
     header.append(inner);
 
     return header;
@@ -513,7 +523,9 @@
 
       FTC: [
         "Foundations",
-        "Robot Design"
+        "Robot Design",
+        "Programming",
+        "Team Operations"
       ]
     };
 
@@ -2034,7 +2046,7 @@
       }
 
 
-      if (!isComingSoonModule) {
+      if (!isComingSoonModule && !isLessonModule) {
         main.append(
           buildReadingProgress()
         );
@@ -2101,6 +2113,7 @@
 
 
     updateDoneStates();
+    account.onChange(updateDoneStates);
     watchActiveSection(sections);
 
 

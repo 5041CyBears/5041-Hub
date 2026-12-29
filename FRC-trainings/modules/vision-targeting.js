@@ -31,6 +31,7 @@ const VisionTargetingCorrectAnswers = {
   "q19": "a",
   "q20": "a"
 };
+window.MODULE_ANSWER_KEY = VisionTargetingCorrectAnswers;
 const VisionTargetingPassingScore=18;let VisionTargetingQuizPassed=false;let VisionTargetingParticipantName="";
 function VisionTargetingName(){const i=document.getElementById("participantName");return i?i.value.trim():"";}
 function VisionTargetingUpdateName(){VisionTargetingParticipantName=VisionTargetingName();const c=document.getElementById("certificateName");if(c)c.textContent=VisionTargetingParticipantName||"Student Name";}
