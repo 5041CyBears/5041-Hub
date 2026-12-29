@@ -1,5 +1,10 @@
 # 5041 Training Site — Student Developer Guide
 
+> **Making a new module? Use the lesson format.** See `LESSON-AUTHORING-GUIDE.md`.
+> You write lessons and questions in one content file, and the shared engine handles
+> saving, grading, certificates and phone layout. The notes below describe the
+> older modules that haven't moved yet.
+
 This site keeps the original Reveal-style `<section>` module structure, but it is displayed as vertically scrolling documentation instead of a slide deck.
 
 ## What each file type does

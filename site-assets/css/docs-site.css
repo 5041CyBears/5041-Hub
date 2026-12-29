@@ -892,3 +892,102 @@ body[data-page="home"] > #docs-home-content {
     padding: 20px 16px;
   }
 }
+
+/* =========================================================
+   Student Sign-In
+   ========================================================= */
+
+.account-button {
+  flex: none;
+  max-width: 45vw;
+  min-height: 40px;
+  padding: 7px 14px;
+  overflow: hidden;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font: 700 0.85rem "Droid Sans", Arial, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .docs-header-inner { gap: 10px; padding: 0 12px; }
+  .docs-brand-subtitle { display: none; }
+}
+
+.account-button:hover { background: #fff; color: #111; }
+
+.account-dialog {
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid #333;
+  border-top: 8px solid var(--cy-red);
+  border-radius: 6px;
+  padding: 24px;
+  font: 400 1rem/1.5 "Droid Sans", Arial, sans-serif;
+}
+
+.account-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.account-dialog h2 { margin: 0 0 8px; }
+.account-dialog p { margin: 0 0 16px; }
+.account-dialog label { display: block; font-weight: 700; }
+
+.account-dialog input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 14px;
+  padding: 8px 12px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.account-dialog .account-check { margin-bottom: 10px; font-weight: 400; }
+.account-dialog .account-status:empty { display: none; }
+
+.account-dialog .lesson-actions { display: flex; gap: 10px; }
+
+.account-dialog .lesson-button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--cy-red);
+  border-radius: 5px;
+  background: var(--cy-red);
+  color: #fff;
+  font: 700 0.95rem "Droid Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.account-dialog .lesson-button.secondary { background: #fff; border-color: #777; color: #222; }
+
+/* =========================================================
+   Your Training (home page)
+   ========================================================= */
+
+.home-training { display: grid; gap: 14px; }
+.home-training-next { font-family: "Droid Sans", Arial, sans-serif; }
+.home-training-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.home-training-paths > div { border: 1px solid var(--cy-border); border-radius: 6px; padding: 14px 16px; }
+.home-training-paths h3 { margin: 0 0 8px; }
+.home-training-paths ul { list-style: none; margin: 0; padding: 0; }
+.home-training-paths li { padding: 4px 0 4px 24px; position: relative; }
+.home-training-paths li::before { content: "○"; position: absolute; left: 0; color: #777; }
+.home-training-paths li.done::before { content: "✓"; color: var(--cy-success); font-weight: 700; }
+
+/* =========================================================
+   Fixes for the Older Modules (module-upgrades.js)
+   ========================================================= */
+
+.quiz-card.missed { outline: 3px solid var(--cy-red); outline-offset: 3px; }
+
+.quiz-missed-list { margin: 14px auto 0; max-width: 640px; text-align: left; font: 400 1rem/1.5 "Droid Sans", Arial, sans-serif; }
+.quiz-missed-list a { color: #760000; }
+
+.docs-native-article [draggable="true"].tap-picked { outline: 4px solid #1a5fb4; outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .docs-native-article [class*="-controls"] { flex-wrap: wrap; }
+  .docs-native-article [class*="-controls"] > * { min-width: 0; max-width: 100%; }
+}

@@ -63,6 +63,7 @@ const ftcIntroCorrectAnswers = {
   q14: "a",
   q15: "b",
 };
+window.MODULE_ANSWER_KEY = ftcIntroCorrectAnswers;
 
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 13;

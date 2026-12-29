@@ -493,6 +493,7 @@ const submittedAwardsCorrectAnswers = {
   q19: "b",
   q20: "b",
 };
+window.MODULE_ANSWER_KEY = submittedAwardsCorrectAnswers;
 
 const passingScore = 18;
 let quizPassed = false;

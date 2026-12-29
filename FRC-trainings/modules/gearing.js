@@ -68,6 +68,7 @@ const gearingCorrectAnswers = {
   q19: "a",
   q20: "b",
 };
+window.MODULE_ANSWER_KEY = gearingCorrectAnswers;
 
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 18;

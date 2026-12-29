@@ -46,7 +46,7 @@ Reveal.initialize({
 });
 
 // STUDENT NOTE: Quiz answer key. The object keys must match the name/id convention used by the quiz inputs in the HTML.
-const drivetrainCorrectAnswers = {'q1': 'b', 'q2': 'a', 'q3': 'b', 'q4': 'b', 'q5': 'a', 'q6': 'b', 'q7': 'a', 'q8': 'a', 'q9': 'b', 'q10': 'a', 'q11': 'b', 'q12': 'a', 'q13': 'a', 'q14': 'a', 'q15': 'b', 'q16': 'a', 'q17': 'a', 'q18': 'b', 'q19': 'a', 'q20': 'b'};
+const drivetrainCorrectAnswers = {'q1': 'b', 'q2': 'a', 'q3': 'b', 'q4': 'b', 'q5': 'a', 'q6': 'b', 'q7': 'a', 'q8': 'a', 'q9': 'b', 'q10': 'a', 'q11': 'b', 'q12': 'a', 'q13': 'a', 'q14': 'a', 'q15': 'b', 'q16': 'a', 'q17': 'a', 'q18': 'b', 'q19': 'a', 'q20': 'b'}; window.MODULE_ANSWER_KEY = drivetrainCorrectAnswers;
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 18;
 let quizPassed = false;

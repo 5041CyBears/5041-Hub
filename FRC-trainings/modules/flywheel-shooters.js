@@ -30,6 +30,7 @@ const FlywheelShootersCorrectAnswers = {
   "q19": "a",
   "q20": "a"
 };
+window.MODULE_ANSWER_KEY = FlywheelShootersCorrectAnswers;
 const FlywheelShootersPassingScore=18;let FlywheelShootersQuizPassed=false;let FlywheelShootersParticipantName="";
 function FlywheelShootersName(){const i=document.getElementById("participantName");return i?i.value.trim():"";}
 function FlywheelShootersUpdateName(){FlywheelShootersParticipantName=FlywheelShootersName();const c=document.getElementById("certificateName");if(c)c.textContent=FlywheelShootersParticipantName||"Student Name";}

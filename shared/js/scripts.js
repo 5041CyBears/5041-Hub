@@ -69,6 +69,7 @@ const correctAnswers = {
   q19: "c",
   q20: "c",
 };
+window.MODULE_ANSWER_KEY = correctAnswers;
 // STUDENT NOTE: Minimum number of correct answers required to unlock completion/certificate behavior.
 const passingScore = 18;
 let quizPassed = false;

@@ -542,6 +542,7 @@ const fswCorrectAnswers = {
   q19: "a",
   q20: "a",
 };
+window.MODULE_ANSWER_KEY = fswCorrectAnswers;
 
 const fswPassingScore = 18;
 let fswQuizPassed = false;
