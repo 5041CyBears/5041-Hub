@@ -175,6 +175,22 @@
 
   const list = (items, tag = "ul") => el(tag, {}, forProgram(items.map((i) => (typeof i === "string" ? { html: i } : i))).map((i) => el("li", { html: i.html })));
 
+  // A picture that opens larger, so posters stay readable on phones.
+  function picture(path, alt) {
+    return el("button", { type: "button", class: "lesson-zoom", onclick: () => enlarge(path, alt) },
+      el("img", { src: asset(path), alt, loading: "lazy" }),
+      el("span", { class: "lesson-zoom-label" }, "Enlarge"));
+  }
+
+  function enlarge(path, alt) {
+    const dialog = el("dialog", { class: "lesson-zoom-dialog", "aria-label": alt, onclose: () => dialog.remove() },
+      button("Close", () => dialog.close()),
+      el("div", { class: "lesson-zoom-scroll", tabindex: "0" }, el("img", { src: asset(path), alt })));
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
   const blocks = {
     text: (b) => el("div", { class: "lesson-text", html: pick(b.html) }),
     list: (b) => el("div", { class: "lesson-text" }, b.title ? el("h3", {}, b.title) : null, list(b.items, b.numbered ? "ol" : "ul")),
@@ -182,8 +198,10 @@
       c.image ? el("img", { src: asset(c.image), alt: c.alt || "", loading: "lazy" }) : null,
       el("h3", {}, c.title),
       c.items ? list(c.items) : el("p", { html: c.html })))),
+    posters: (b) => el("div", { class: "lesson-posters" }, forProgram(b.items).map((p) => el("figure", { class: "lesson-figure" },
+      picture(p.image, p.alt), el("figcaption", { html: p.html })))),
     image: (b) => el("figure", { class: "lesson-figure" },
-      el("img", { src: asset(b.src), alt: b.alt, loading: "lazy" }),
+      picture(b.src, b.alt),
       b.caption ? el("figcaption", { html: b.caption }) : null),
     note: (b) => el("div", { class: "lesson-note" + (b.warning ? " warning" : "") }, el("strong", {}, b.title), el("div", { html: pick(b.html) })),
     code: (b) => el("pre", { class: "lesson-code", tabindex: "0" }, el("code", {}, pick(b.code))),
@@ -433,7 +451,7 @@
         save();
       } }));
     return [
-      ...signoffs(), nameField, card,
+      content.passNote ? blocks.note(content.passNote) : null, nameField, card,
       el("div", { class: "lesson-actions" },
         button("Download certificate (PDF)", async () => {
           if (!account.student && !state.name) { status.textContent = "Enter your name first."; document.getElementById("certName").focus(); return; }
@@ -444,20 +462,6 @@
         button("Review the lessons", () => go(0), "secondary")),
       status
     ].filter(Boolean);
-  }
-
-  function signoffs() {
-    const skills = module.signoffs || [];
-    if (!skills.length) return [];
-    const signed = ((account.data || {}).signoffs || []).filter((s) => s.moduleId === moduleId);
-    return [el("div", { class: "lesson-signoffs" },
-      el("h3", {}, "Hands-on sign-off"),
-      el("p", {}, pick(content.signoffNote)),
-      el("ul", {}, skills.map((skill) => {
-        const hit = signed.find((s) => s.skillId === skill.id);
-        return el("li", { class: hit ? "done" : "" }, el("span", {}, skill.label),
-          el("span", { class: "lesson-signoff-state" }, hit ? "✓ " + hit.mentorName : "Needs a mentor"));
-      })))];
   }
 
   function loadScript(src) {

@@ -14,45 +14,7 @@ window.TRAINING_SITE_MANIFEST = {
       "title": "Safety & Pit Readiness",
       "description": "What to wear, tools, working on the robot, batteries, speaking up and pit safety.",
       "category": "Foundations",
-      "path": "FRC-trainings/modules/safety.html",
-      "signoffs": [
-        {
-          "id": "ready",
-          "label": "Arrives ready: glasses, shoes, hair and jewelry"
-        },
-        {
-          "id": "hand-tools",
-          "label": "Uses and stores hand tools safely"
-        },
-        {
-          "id": "drill-press",
-          "label": "Drill press"
-        },
-        {
-          "id": "band-saw",
-          "label": "Band saw"
-        },
-        {
-          "id": "miter-saw",
-          "label": "Miter saw"
-        },
-        {
-          "id": "bench-grinder",
-          "label": "Bench grinder"
-        },
-        {
-          "id": "robot-safe",
-          "label": "Makes the robot safe before working on it"
-        },
-        {
-          "id": "robot-lift",
-          "label": "Two-person robot lift onto the cart"
-        },
-        {
-          "id": "battery",
-          "label": "Inspects, connects and charges a battery"
-        }
-      ]
+      "path": "FRC-trainings/modules/safety.html"
     },
     {
       "program": "FRC",
@@ -76,17 +38,7 @@ window.TRAINING_SITE_MANIFEST = {
       "title": "Motors",
       "description": "How motors behave under load, brushed and brushless, gearing, current limits and choosing the right motor.",
       "category": "Robot Design",
-      "path": "FRC-trainings/modules/motors.html",
-      "signoffs": [
-        {
-          "id": "wire-motor",
-          "label": "Connects a motor and controller correctly"
-        },
-        {
-          "id": "current-limit",
-          "label": "Sets a current limit and shows that it works"
-        }
-      ]
+      "path": "FRC-trainings/modules/motors.html"
     },
     {
       "program": "FRC",
@@ -154,13 +106,7 @@ window.TRAINING_SITE_MANIFEST = {
       "title": "PID Control in FRC",
       "description": "What P, I and D do, handling gravity, reading a graph and tuning safely, with a tuning lab.",
       "category": "Programming",
-      "path": "FRC-trainings/modules/pid-control.html",
-      "signoffs": [
-        {
-          "id": "tune",
-          "label": "Tunes a real mechanism and explains the graph"
-        }
-      ]
+      "path": "FRC-trainings/modules/pid-control.html"
     },
     {
       "program": "FRC",
@@ -236,41 +182,7 @@ window.TRAINING_SITE_MANIFEST = {
       "title": "Safety & Pit Readiness",
       "description": "What to wear, tools, working on the robot, batteries, speaking up and pit safety.",
       "category": "Foundations",
-      "path": "FTC-training/modules/safety.html",
-      "signoffs": [
-        {
-          "id": "ready",
-          "label": "Arrives ready: glasses, shoes, hair and jewelry"
-        },
-        {
-          "id": "hand-tools",
-          "label": "Uses and stores hand tools safely"
-        },
-        {
-          "id": "drill-press",
-          "label": "Drill press"
-        },
-        {
-          "id": "band-saw",
-          "label": "Band saw"
-        },
-        {
-          "id": "miter-saw",
-          "label": "Miter saw"
-        },
-        {
-          "id": "bench-grinder",
-          "label": "Bench grinder"
-        },
-        {
-          "id": "robot-safe",
-          "label": "Makes the robot safe before working on it"
-        },
-        {
-          "id": "battery",
-          "label": "Inspects, connects and charges a battery"
-        }
-      ]
+      "path": "FTC-training/modules/safety.html"
     },
     {
       "program": "FTC",
@@ -384,13 +296,7 @@ window.TRAINING_SITE_MANIFEST = {
       "title": "PID Control in FTC",
       "description": "What P, I and D do, handling gravity, reading a graph and tuning safely, with a tuning lab.",
       "category": "Programming",
-      "path": "FTC-training/modules/ftc-pid-closed-loop.html",
-      "signoffs": [
-        {
-          "id": "tune",
-          "label": "Tunes a real mechanism and explains the graph"
-        }
-      ]
+      "path": "FTC-training/modules/ftc-pid-closed-loop.html"
     },
     {
       "program": "FTC",
