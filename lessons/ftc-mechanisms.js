@@ -57,7 +57,14 @@ window.TRAINING_LESSON = {
           { title: "37123", image: "5041/ftc-37123-intake.jpg", alt: "Gray wheels and rubber tubes on two shafts", html: "Grippy wheels first, then rubber tubes that sweep the balls up." }
         ] },
         { type: "image", src: "5041/cad-36378-roller-end.jpg", alt: "CAD model of a pink disc with hooks around the edge", caption: "One of 36378's discs. The hooks hold the rubber bands." },
-        { type: "question", id: "types-2", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
+        { type: "image", src: "5041/cad-36378-ball-path.jpg", alt: "Side view of Team 36378's CAD, cut in half, with a red line from the floor, up a curved ramp and into the hopper", caption: "36378's robot, cut in half. Two rollers push each ball up the curved ramp and drop it into the hopper." },
+        { type: "question", id: "types-2", prompt: "Why did 36378 use two rollers and not one?",
+          options: [
+            { text: "The top roller takes over where the bottom one lets go", correct: true },
+            { text: "Two rollers spin twice as fast as one", why: "The speed depends on the motor and the gears." },
+            { text: "The rules ask for a spare on the robot", why: "They don't." }
+          ], explain: "A ball stops wherever nothing is pushing it. Trace the path, and look for gaps between the things that push." },
+        { type: "question", id: "types-3", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
           options: [
             { text: "They unhook it and stretch on a new one", correct: true },
             { text: "The other bands do the work for the rest of the season", why: "They'd wear out faster. Replace it." },
@@ -73,7 +80,7 @@ window.TRAINING_LESSON = {
           outputs: [{ label: "Torque to hold it", unit: "in·lb", digits: 1, calc: (v) => v.w * v.l * Math.cos(v.g * Math.PI / 180) }],
           say: (v) => v.g === 0 ? "Level is the hardest position." : v.g === 90 ? "Straight up takes almost nothing." : "It gets easier as the arm goes up.",
           note: "This leaves out the weight of the arm itself." },
-        { type: "question", id: "types-3", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
+        { type: "question", id: "types-4", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
           options: [
             { text: "Make the claw lighter", correct: true },
             { text: "Make the arm longer to get more leverage", why: "A longer arm makes it harder." },

@@ -104,3 +104,7 @@ one program. Safety, Team Culture, PID, Judging and Linear Motion work this way.
 
 Put team photos in `shared/assets/5041/`. Crop to the mechanism, leave faces out unless there's a
 photo release, keep them under 300 KB, and save a fresh copy so the phone's location data is gone.
+
+The `swerve-*`, `cad-37123-*`, `cad-36378-ball-path`, `coral-intake-*`, `ursula-elevator` and
+`pulleys-*` pictures were rendered in December 2026 from our Onshape files (2025 Robot - Ursula,
+37123 Rebuild, 36378 Robot, 5mm Pulley Generator FTC). Replace them if a design changes.
