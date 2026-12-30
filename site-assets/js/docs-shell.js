@@ -466,12 +466,18 @@
       );
 
     homeReturn.append(
-      "Return ",
-      make("span", "", "to "),
-      "home"
+      make("span", "", "Return to "),
+      make("span", "home-return-word", "home")
     );
 
-    inner.append(homeReturn);
+    inner.append(
+      makeLink(
+        new URL("training-admin.html", root),
+        "home-return",
+        "Admin login"
+      ),
+      homeReturn
+    );
 
     header.append(inner);
 

@@ -217,7 +217,7 @@
     if (!API) return null;
     return el("button", {
       type: "button", className: "account-button", onclick: openDialog,
-      textContent: session ? session.student.name : "Sign in"
+      textContent: session ? session.student.name : "Student login"
     });
   }
 
