@@ -102,6 +102,26 @@ window.TRAINING_LESSON = {
           "<strong>Add I</strong> only if a small error is left and nothing else fixes it.",
           "<strong>Test it</strong> with a full battery, a tired one, empty and loaded."
         ] },
+        { only: "FRC", type: "text", html: "<h3>Ursula's elevator</h3><p>In 2025, Ursula's elevator used <strong>kP = 0.27</strong>, with I and D at zero. The error was in motor turns, and 1.0 is full power.</p>" },
+        { only: "FRC", type: "calc", title: "What 0.27 means",
+          intro: "L4 was at 180 turns. Slide the elevator up, and watch P let go.",
+          inputs: [
+            { id: "k", label: "kP", min: 0.01, max: 0.5, step: 0.01, value: 0.27, unit: "" },
+            { id: "x", label: "Elevator is at", min: 0, max: 180, step: 0.5, value: 100, unit: "turns" }
+          ],
+          outputs: [
+            { label: "Error", unit: "turns", digits: 1, calc: (v) => 180 - v.x },
+            { label: "P asks for", unit: "% power", calc: (v) => v.k * (180 - v.x) * 100 },
+            { label: "Motor gets", unit: "% power", calc: (v) => Math.min(1, v.k * (180 - v.x)) * 100 }
+          ],
+          say: (v) => v.k * (180 - v.x) > 1 ? "It's asking for more than 100%, so it's just at full power." : "Now it's slowing down. This is the only part where P is really in control.",
+          note: "This shows P only. The real code also had a small feedforward." },
+        { only: "FRC", type: "question", id: "tune-ursula", prompt: "With kP at 0.27, P asks for full power until Ursula is less than 4 turns from the target. What's the risk?",
+          options: [
+            { text: "She arrives fast, and has very little room to slow down", correct: true },
+            { text: "She never gets enough power to move the elevator", why: "She gets full power for almost the whole trip." },
+            { text: "The motor runs out of turns before it gets to L4", why: "It can turn as many times as it needs to." }
+          ], explain: "A motion profile speeds up and slows down smoothly. Then P only has to fix small errors." },
         { type: "order", id: "tune-order", prompt: "Put the tuning steps in order.",
           steps: ["Fix loose or binding parts", "Check that the motor and sensor agree on direction", "Set the gravity push so it holds still", "Raise P until it is quick", "Add a little D if it overshoots", "Test with a load and a lower battery"],
           hint: "Mechanics, directions, gravity, then the gains. Testing under different conditions comes last.", explain: "Each step depends on the one before it. Change one thing at a time." },

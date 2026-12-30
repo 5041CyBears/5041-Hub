@@ -105,6 +105,47 @@ window.TRAINING_LESSON = {
       ]
     },
     {
+      id: "kuruk", title: "Kuruk's code, then and now", minutes: 8,
+      blocks: [
+        { type: "text", html: "<p>This is how Kuruk fed balls to its shooter in 2026. It's v2, so the command is a <strong>class in its own file</strong>. This one is shortened. The real file has 48 lines.</p>" },
+        { type: "code", code: "// Commands v2: ShooterIntakeIn.java, from Kuruk\npublic class ShooterIntakeIn extends Command {\n  public ShooterIntakeIn(ShooterIntake feeder, FuelIntake intake) {\n    m_ShooterIntake = feeder;\n    m_FuelIntake = intake;\n    addRequirements(m_ShooterIntake, m_FuelIntake);\n  }\n  public void execute() {                 // again and again\n    m_ShooterIntake.SIntakeIn();\n    m_FuelIntake.FIntakeOut();\n  }\n  public void end(boolean interrupted) {  // finished or canceled\n    m_ShooterIntake.stop();\n    m_FuelIntake.stop();\n  }\n  public boolean isFinished() { return false; }\n}" },
+        { type: "text", html: "<p>Here's the same job in v3. It fits in one method.</p>" },
+        { type: "code", code: "// Commands v3\npublic static Command feed(ShooterIntake feeder, FuelIntake intake) {\n  return Command.requiring(feeder, intake)\n      .executing(coroutine -> {\n        feeder.in();\n        intake.out();\n        coroutine.park();       // keep going until someone cancels it\n      })\n      .whenExited(() -> {\n        feeder.stop();\n        intake.stop();\n      })\n      .named(\"Feed\");\n}" },
+        { type: "sort", id: "kuruk-1", prompt: "What does each v2 part turn into?", bins: ["requiring", "coroutine", "whenExited"],
+          items: [
+            { text: "addRequirements(feeder, intake)", bin: 0, why: "It says which mechanisms the command owns." },
+            { text: "end(boolean interrupted)", bin: 2, why: "It runs when the command stops, for any reason." },
+            { text: "isFinished() returns false", bin: 1, why: "Now it's coroutine.park(): never finish by yourself." },
+            { text: "execute()", bin: 1, why: "The work goes inside the coroutine." }
+          ], explain: "The ideas are the same. Only the places have moved." },
+        { type: "question", id: "kuruk-2", prompt: "Kuruk had more than ten command files that did simple jobs like this one. What's the biggest win from moving them into methods?",
+          options: [
+            { text: "You can see what a mechanism does by opening one file", correct: true },
+            { text: "The robot reacts faster, because there's less code to run", why: "It runs at the same speed." },
+            { text: "You don't need to say which mechanisms a command uses any more", why: "You do. That's still what stops two commands from fighting." }
+          ], explain: "Less to open, less to copy, and less to forget." },
+        { type: "text", html: "<h3>Kuruk's autonomous was all timers</h3>" },
+        { type: "cards", items: [
+          { title: "0.25 seconds", html: "Move the intake arm" },
+          { title: "2.1 seconds", html: "Drive slowly" },
+          { title: "1 second", html: "Spin up the shooter" },
+          { title: "10 seconds", html: "Shoot and feed" }
+        ] },
+        { type: "question", id: "kuruk-3", prompt: "It worked well with a fresh battery. With a tired one, which timer causes the first problem?",
+          options: [
+            { text: "The 2.1 seconds of driving, because the robot goes a different distance", correct: true },
+            { text: "The 10 seconds of shooting, because the balls run out", why: "They run out at about the same time either way." },
+            { text: "None of them, because the clock isn't affected by the battery", why: "The clock is fine. The motors aren't." }
+          ], explain: "“Drive for 2.1 seconds” isn't the same as “drive 5 feet.” Use the wheel encoders to end the move, and keep a timeout for safety." },
+        { type: "question", id: "kuruk-4", prompt: "How could v3 improve the “spin up for 1 second” step?",
+          options: [
+            { text: "<code>coroutine.waitUntil(shooter::atSpeed, Seconds.of(2))</code>", correct: true },
+            { text: "<code>coroutine.wait(Seconds.of(3))</code>, to be safe", why: "It's still a guess, and it wastes two seconds." },
+            { text: "Skip it, since the wheel speeds up while it's shooting", why: "The first few balls would fall short." }
+          ], explain: "Wait for the wheel, but never for more than 2 seconds." }
+      ]
+    },
+    {
       id: "combine", title: "Build a routine", minutes: 6,
       blocks: [
         { type: "code", code: "public static Command scoreAndLeave(Drivetrain drive, Arm arm, Intake intake) {\n  return Command.requiring(drive, arm, intake)\n      .executing(coroutine -> {\n        // drive and raise the arm together, and wait for both\n        coroutine.awaitAll(drive.toGoal(), arm.goToHigh());\n\n        coroutine.await(intake.eject());      // then drop the piece\n        coroutine.wait(Seconds.of(0.3));      // give it time to fall\n        coroutine.await(drive.backUp());\n      })\n      .named(\"Score and Leave\");\n}" },
@@ -198,19 +239,31 @@ window.TRAINING_LESSON = {
           { text: "A longer timeout on the command", why: "It still ends in the end." },
           { text: "<code>coroutine.yield()</code>, just once", why: "It gives you only one more loop." }
         ], explain: "The command stays in charge until another one takes over." },
-      { id: "f11", lesson: "combine", prompt: "What does <code>coroutine.await(…)</code> do?",
+      { id: "f11", lesson: "kuruk", prompt: "In v2, a command that never ends has <code>isFinished()</code> return false. What do you write in v3?",
+        options: [
+          { text: "<code>coroutine.park()</code>", correct: true },
+          { text: "<code>coroutine.yield()</code>, once, at the end", why: "It gives you one more loop, and then the command ends." },
+          { text: "Nothing. v3 commands never end by themselves", why: "They end when the code reaches the bottom." }
+        ], explain: "Stay here until someone cancels me." },
+      { id: "f12", lesson: "kuruk", prompt: "An autonomous step is “drive for 2.1 seconds.” What's the weak point?",
+        options: [
+          { text: "The distance changes with the battery and the floor", correct: true },
+          { text: "The robot's clock gets slower in a long match", why: "It keeps good time." },
+          { text: "Commands can't be shorter than 3 seconds", why: "They can be any length." }
+        ], explain: "End it with a sensor. Keep the timer as a backup." },
+      { id: "f13", lesson: "combine", prompt: "What does <code>coroutine.await(…)</code> do?",
         options: [
           { text: "Runs a command and waits for it to finish", correct: true },
           { text: "Starts a command and goes straight on", why: "That's <code>fork</code>." },
           { text: "Waits for the driver to press a button", why: "That's a trigger." }
         ], explain: "“Do this, then go on.”" },
-      { id: "f12", lesson: "combine", prompt: "You want to drive and raise the arm at the same time, and wait for both. What do you use?",
+      { id: "f14", lesson: "combine", prompt: "You want to drive and raise the arm at the same time, and wait for both. What do you use?",
         options: [
           { text: "<code>awaitAll</code>", correct: true },
           { text: "<code>await</code> twice, one after the other", why: "The arm would wait for the drive." },
           { text: "<code>awaitAny</code>", why: "It goes on when the first one is done." }
         ], explain: "“And” means all." },
-      { id: "f13", lesson: "combine", prompt: "Why add a timeout to an autonomous step?",
+      { id: "f15", lesson: "combine", prompt: "Why add a timeout to an autonomous step?",
         options: [
           { text: "So one stuck step can't ruin the rest", correct: true },
           { text: "So every step takes exactly the same time", why: "It can end sooner." },

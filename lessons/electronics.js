@@ -114,7 +114,21 @@ window.TRAINING_LESSON = {
             { text: "Electrical tape around the wire", why: "It wears through quickly at a sharp edge." },
             { text: "More slack, so that they can move", why: "Moving against the edge is what cuts them." }
           ], explain: "Bare metal edges cut insulation, and then the wire shorts to the frame." },
-        { type: "question", id: "route-2", prompt: "You move a motor controller to a different breaker at 8 p.m. What has to happen before you leave?",
+        { type: "text", html: "<h3>Kuruk's CAN list</h3>" },
+        { type: "code", code: "ID       What                        Name in the code\n1-4      Shooter motors              Shooter\n5-6      Feeder motors               ShooterIntake\n7        Intake roller               FuelIntake\n8-9      Intake arm, left and right  FuelIntakeArm\n10-13    Drive motors                FL, BL, FR, BR\n14-17    Steering motors             FL, BL, FR, BR\n18-21    Wheel angle encoders        FL, BL, FR, BR\n30       Climber                     Climber" },
+        { type: "question", id: "route-2", prompt: "In the pit, the front right wheel won't steer. Which device do you look for in the REV Hardware Client?",
+          options: [
+            { text: "ID 16", correct: true },
+            { text: "ID 12", why: "That's the front right drive motor." },
+            { text: "ID 20", why: "That's its encoder. It isn't a SPARK MAX, so it's not in that app." }
+          ], explain: "14 is front left, 15 is back left, 16 is front right. A list saves you from guessing." },
+        { type: "question", id: "route-3", prompt: "What's good about how Kuruk's IDs are numbered?",
+          options: [
+            { text: "Each group is together, and the corners are always in the same order", correct: true },
+            { text: "Low numbers get more power, so the shooter goes first", why: "The number is only a name." },
+            { text: "They're in the order that the motors were wired", why: "That order wouldn't help anyone later." }
+          ], explain: "Compare it with Ursula: her front left corner was 4, 5 and 6, but her back left was 10, 11 and 15." },
+        { type: "question", id: "route-4", prompt: "You move a motor controller to a different breaker at 8 p.m. What has to happen before you leave?",
           options: [
             { text: "Update the label and the breaker list", correct: true },
             { text: "Tell the person who did the wiring", why: "They may not be in the pit when it fails." },

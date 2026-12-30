@@ -120,7 +120,14 @@ window.TRAINING_LESSON = {
             { text: "Turn 170°", why: "It works, but it wastes time and scrubs the tread." },
             { text: "Turn 190° the other way", why: "That's even farther." }
           ], explain: "170° forward is the same as −10° in reverse. The code calls this <strong>optimizing</strong>." },
-        { type: "question", id: "steer-2", prompt: "You swapped a module before lunch. Now the robot pulls to one side, and that wheel looks crooked. What was forgotten?",
+        { type: "code", code: "// Kuruk's offsets, in degrees\nkFrontLeftEncoderOffset  =  75;\nkBackLeftEncoderOffset   = -80;\nkFrontRightEncoderOffset = -67;\nkBackRightEncoderOffset  = -70;" },
+        { type: "question", id: "steer-2", prompt: "Why are Kuruk's four offsets so different from each other?",
+          options: [
+            { text: "Each encoder's magnet was put in at a different angle", correct: true },
+            { text: "Each wheel is supposed to point a different way", why: "At zero, they all point straight ahead." },
+            { text: "The front of the robot is heavier than the back", why: "Weight doesn't change an angle sensor." }
+          ], explain: "There's no “right” number. You measure it, once for each module." },
+        { type: "question", id: "steer-3", prompt: "You swapped a module before lunch. Now the robot pulls to one side, and that wheel looks crooked. What was forgotten?",
           options: [
             { text: "Setting the new module's offset", correct: true },
             { text: "Tightening the bumpers after lunch", why: "They don't steer." },
@@ -131,14 +138,26 @@ window.TRAINING_LESSON = {
           { title: "Robot-relative", html: "“Forward” is the front of the <strong>robot</strong>, like a car or a video game." },
           { title: "Field-relative", html: "“Forward” is always away from the <strong>driver</strong>, whichever way the robot faces. It needs a gyro." }
         ] },
-        { type: "question", id: "steer-3", prompt: "In field-relative mode, the robot has turned to face the driver. The driver pushes the stick forward. Which way does it go?",
+        { type: "question", id: "steer-4", prompt: "In field-relative mode, the robot has turned to face the driver. The driver pushes the stick forward. Which way does it go?",
           options: [
             { text: "Away from the driver", correct: true },
             { text: "Toward the driver", why: "That's robot-relative. Its front is facing the driver." },
             { text: "It spins to face away first", why: "Swerve doesn't need to turn first." }
           ], explain: "The stick matches what the driver sees. If the gyro's zero is wrong, everything is wrong, so give the driver a “reset forward” button." },
-        { type: "text", html: "<p>Kuruk could do both in 2026. Our drivers tried them, and they <strong>preferred robot-relative</strong>.</p>" },
-        { type: "question", id: "steer-4", prompt: "Next year's drivers ask which one they should use. What's the best answer?",
+        { type: "text", html: "<p>Kuruk could do both in 2026. Our drivers <strong>preferred robot-relative</strong>, so that was the normal mode. Holding the <strong>right bumper</strong> changed it to field-relative.</p>" },
+        { type: "question", id: "steer-5", prompt: "Kuruk's code only changed modes when the robot was <strong>standing still</strong>. Why?",
+          options: [
+            { text: "If you switch while moving, the same stick position suddenly means a different direction", correct: true },
+            { text: "The gyro only gives good readings when the robot isn't moving", why: "It works all the time." },
+            { text: "Changing modes takes a few seconds, so the robot has to wait", why: "It takes one loop." }
+          ], explain: "Imagine driving left at full speed, and “left” changes. That's a crash." },
+        { type: "text", html: "<h3>Three things that made Kuruk easier to drive</h3>" },
+        { type: "cards", items: [
+          { title: "Precision trigger", html: "Squeeze the right trigger to slow down, to 40% when it's all the way in." },
+          { title: "Smooth start", html: "It took ¼ second to reach full speed. Ursula was set to a full second, so she was slower to react." },
+          { title: "Face buttons", html: "Hold Y, X, A or B, and the robot turns to face a set direction by itself." }
+        ] },
+        { type: "question", id: "steer-6", prompt: "Next year's drivers ask which one they should use. What's the best answer?",
           options: [
             { text: "Practice with both, and pick the one that you drive better", correct: true },
             { text: "Robot-relative, because last year's drivers liked it", why: "They're different people, with a different robot." },
