@@ -14,17 +14,23 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "parts", title: "Five jobs", minutes: 5,
+      id: "parts", title: "Five jobs", minutes: 6,
       blocks: [
         { type: "text", html: "<p>Team 37123's robot aims itself. The driver holds one button, and the robot decides <strong>when</strong> to shoot. This module uses their real code.</p>" },
         { type: "image", src: "5041/ftc-37123-turret.jpg", alt: "Team 37123's turret: a webcam above a flywheel, on a large ring gear driven by a yellow gear", caption: "The webcam and flywheel turn together. The small gear on the right turns the big ring." },
-        { type: "image", src: "5041/cad-37123-ball-path.jpg", alt: "Side view of Team 37123's CAD with a red line from the floor, up a ramp, through the turret and out the front", caption: "The ball's path, from their CAD. The black sweepers push it up the ramp, through the hole in the turret, around the flywheel and out." },
+        { type: "image", src: "5041/cad-37123-ball-path.jpg", alt: "Side view of Team 37123's CAD with a red line from the floor, up a ramp, through the turret, in front of the flywheel and out", caption: "The ball's path, from their CAD. The black sweepers push it up the ramp and through the hole in the turret. It passes in <strong>front</strong> of the flywheel and shoots out." },
         { type: "question", id: "parts-1", prompt: "Look at the path. Why does the turret need a big hole in the middle?",
           options: [
             { text: "So a ball can get in, whichever way the turret points", correct: true },
             { text: "So the turret weighs less and turns faster", why: "It helps a little, but a solid turret would still have no way in." },
             { text: "So the drivers can see whether a ball is loaded", why: "They're too far away to see it." }
           ], explain: "The center is the only place that doesn't move when the turret turns." },
+        { type: "question", id: "parts-2", prompt: "Many shooters send the ball over the top of the wheel. 37123 sends it up the front. Why?",
+          options: [
+            { text: "Over the top gives the ball backspin, and they don't want that", correct: true },
+            { text: "The flywheel can turn at a lower speed that way", why: "The speed depends on how far they shoot." },
+            { text: "It keeps the ball away from the camera", why: "The camera is above, and it looks over the wheel." }
+          ], explain: "The wheel drags the side of the ball that it touches. When the wheel is underneath, the ball spins backward. Some robots want backspin. This one doesn't." },
         { type: "cards", items: [
           { title: "Vision", html: "Finds the HIVE CELL and says how far away it is, and in which direction." },
           { title: "AimController", html: "Decides where the turret should point." },
@@ -32,14 +38,14 @@ window.TRAINING_LESSON = {
           { title: "Shooter", html: "Spins the flywheel at the right speed." },
           { title: "FireControl", html: "Lets balls through only when everything is ready." }
         ] },
-        { type: "sort", id: "parts-2", prompt: "Whose job is it?", bins: ["Vision", "AimController", "Turret", "FireControl"],
+        { type: "sort", id: "parts-3", prompt: "Whose job is it?", bins: ["Vision", "AimController", "Turret", "FireControl"],
           items: [
             { text: "“The CELL is 62 inches away.”", bin: 0, why: "It measures." },
             { text: "“Point at 35 degrees.”", bin: 1, why: "It decides." },
             { text: "“I'm at 34.2. A little more power.”", bin: 2, why: "It moves." },
             { text: "“Not yet. The wheel is too slow.”", bin: 3, why: "It holds the balls back." }
           ], explain: "Each file has one job. When something goes wrong, you know which file to open." },
-        { type: "question", id: "parts-3", prompt: "The turret points at the right place, but the balls fall short. Where do you look first?",
+        { type: "question", id: "parts-4", prompt: "The turret points at the right place, but the balls fall short. Where do you look first?",
           options: [
             { text: "The shooter's speed for that distance", correct: true },
             { text: "The turret's motor power", why: "It's already pointing the right way." },
@@ -48,10 +54,10 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "turn", title: "Turn the turret", minutes: 7,
+      id: "turn", title: "Turn the turret", minutes: 8,
       blocks: [
         { type: "text", html: "<p>The code thinks in degrees. The motor counts in <strong>ticks</strong>. A 36-tooth gear turns a 100-tooth ring gear, so the motor turns 100/36, or about 2.8 times, for one full turn of the turret. The code writes the same ratio as 25/9.</p>" },
-        { type: "image", src: "5041/cad-37123-turret-parts.jpg", alt: "The turret pulled apart: shooter head, black ring gear with a red drive gear beside it, a light ring and a green mounting plate", caption: "The turret, pulled apart. The motor sits under the small hole in the green plate and turns the red gear. The yellow arm guides the camera's cable." },
+        { type: "image", src: "5041/cad-37123-turret-parts.jpg", alt: "The turret pulled apart: shooter head, black ring gear with a red drive gear beside it, a light ring, a green mounting plate and the motor below", caption: "The turret, pulled apart. The motor hangs under the green plate. Its shaft comes up through the small hole and turns the red gear. The yellow arm guides the camera's cable." },
         { type: "question", id: "turn-1", prompt: "Which parts turn with the turret?",
           options: [
             { text: "The black ring gear and everything bolted on top of it", correct: true },

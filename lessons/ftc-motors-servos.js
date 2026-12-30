@@ -30,7 +30,14 @@ window.TRAINING_LESSON = {
             { text: "It controls speed, not position", correct: true },
             { text: "The claw is too heavy for it", why: "It would be slow, but that isn't why the spot changes." },
             { text: "The battery is new", why: "A new battery doesn't do this." }
-          ], explain: "Use a standard servo when you need the same angle each time." }
+          ], explain: "Use a standard servo when you need the same angle each time." },
+        { type: "image", src: "5041/cad-36378-gate-closed.jpg", alt: "A purple shooter with a gray servo that holds a red arm across the opening", caption: "A real servo job: on 36378's robot, the red arm is a gate for the shooter. One angle is closed, and another is open." },
+        { type: "question", id: "choose-3", prompt: "Why is a servo a good choice for this gate?",
+          options: [
+            { text: "It only needs two angles, and it can hold each one", correct: true },
+            { text: "It's the strongest part in the kit", why: "A geared motor is much stronger, but this arm is light." },
+            { text: "It can keep spinning until every ball has gone through", why: "It goes to an angle and stops there." }
+          ], explain: "In code it's two saved numbers, such as <code>GATE_CLOSED</code> and <code>GATE_OPEN</code>. The team finds them by testing." }
       ]
     },
     {

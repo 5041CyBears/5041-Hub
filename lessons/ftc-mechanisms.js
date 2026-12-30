@@ -34,7 +34,7 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "types", title: "Ways to grab and move", minutes: 6,
+      id: "types", title: "Ways to grab and move", minutes: 9,
       blocks: [
         { type: "cards", items: [
           { title: "Roller intake", html: "Pulls pieces in as you drive. Fast and forgiving." },
@@ -57,14 +57,31 @@ window.TRAINING_LESSON = {
           { title: "37123", image: "5041/ftc-37123-intake.jpg", alt: "Gray wheels and rubber tubes on two shafts", html: "Grippy wheels first, then rubber tubes that sweep the balls up." }
         ] },
         { type: "image", src: "5041/cad-36378-roller-end.jpg", alt: "CAD model of a pink disc with hooks around the edge", caption: "One of 36378's discs. The hooks hold the rubber bands." },
-        { type: "image", src: "5041/cad-36378-ball-path.jpg", alt: "Side view of Team 36378's CAD, cut in half, with a red line from the floor, up a curved ramp and into the hopper", caption: "36378's robot, cut in half. Two rollers push each ball up the curved ramp and drop it into the hopper." },
+        { type: "image", src: "5041/cad-36378-ball-path.jpg", alt: "Side view of Team 36378's CAD, cut in half, with a red line from the floor, up a curved ramp, down a gentle slope and into the shooter", caption: "36378's robot, cut in half. Rubber-band rollers push each ball up the curved ramp. Then it rolls down a gentle slope to the gate, and into the shooter." },
         { type: "question", id: "types-2", prompt: "Why did 36378 use two rollers and not one?",
           options: [
             { text: "The top roller takes over where the bottom one lets go", correct: true },
             { text: "Two rollers spin twice as fast as one", why: "The speed depends on the motor and the gears." },
             { text: "The rules ask for a spare on the robot", why: "They don't." }
           ], explain: "A ball stops wherever nothing is pushing it. Trace the path, and look for gaps between the things that push." },
-        { type: "question", id: "types-3", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
+        { type: "text", html: "<h3>Let gravity do the work</h3><p>The channel behind the ramp slopes down a little, so balls roll to the shooter by themselves. No motor needed! A <strong>servo gate</strong> holds them back until it's time to shoot.</p>" },
+        { type: "posters", items: [
+          { image: "5041/cad-36378-gate-closed.jpg", alt: "A purple shooter with a red arm across its opening", html: "<strong>Closed.</strong> The red arm blocks the way in." },
+          { image: "5041/cad-36378-gate-open.jpg", alt: "The same shooter with the red arm swung down", html: "<strong>Open.</strong> The servo swings the arm down, and a ball rolls in." }
+        ] },
+        { type: "question", id: "types-3", prompt: "The gate opens, but the balls don't roll. What do you check first?",
+          options: [
+            { text: "The slope, and anything that a ball could catch on", correct: true },
+            { text: "The servo, because it might need more torque", why: "It opened. Its job is done." },
+            { text: "The flywheel's speed", why: "The balls haven't reached it yet." }
+          ], explain: "Gravity is a gentle push. A screw head or a seam can stop a ball. Try it by hand, with the robot tilted a little each way." },
+        { type: "question", id: "types-4", prompt: "Why wait to open the gate until the flywheel is up to speed?",
+          options: [
+            { text: "A ball that goes in early falls short", correct: true },
+            { text: "The gate can't move while the wheel is speeding up", why: "It can. That's why the code has to wait." },
+            { text: "The balls roll faster when the wheel is spinning", why: "The wheel doesn't touch them yet." }
+          ], explain: "Spin up, check the speed, then open." },
+        { type: "question", id: "types-5", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
           options: [
             { text: "They unhook it and stretch on a new one", correct: true },
             { text: "The other bands do the work for the rest of the season", why: "They'd wear out faster. Replace it." },
@@ -80,7 +97,7 @@ window.TRAINING_LESSON = {
           outputs: [{ label: "Torque to hold it", unit: "in·lb", digits: 1, calc: (v) => v.w * v.l * Math.cos(v.g * Math.PI / 180) }],
           say: (v) => v.g === 0 ? "Level is the hardest position." : v.g === 90 ? "Straight up takes almost nothing." : "It gets easier as the arm goes up.",
           note: "This leaves out the weight of the arm itself." },
-        { type: "question", id: "types-4", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
+        { type: "question", id: "types-6", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
           options: [
             { text: "Make the claw lighter", correct: true },
             { text: "Make the arm longer to get more leverage", why: "A longer arm makes it harder." },
