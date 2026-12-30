@@ -76,21 +76,21 @@ window.TRAINING_LESSON = {
       blocks: [
         { type: "text", html: "<p>The MK4i comes in three ratios. Only two gears change: the double gear and the one on the shaft.</p>" },
         { type: "cards", items: [
-          { title: "L1, 8.14:1", html: "25-tooth and 19-tooth gears. Slowest, most push." },
+          { title: "L1, 8.14:1", html: "25-tooth and 19-tooth gears. Slowest, most push. <strong>Kuruk used this one in 2026.</strong>" },
           { title: "L2, 6.75:1", html: "27-tooth and 17-tooth gears. In the middle." },
-          { title: "L3, 6.12:1", html: "28-tooth and 16-tooth gears. Fastest, least push. <strong>Kuruk used this one.</strong>" }
+          { title: "L3, 6.12:1", html: "28-tooth and 16-tooth gears. Fastest, least push. <strong>Ursula's code was set up for this one in 2025.</strong>" }
         ] },
         { type: "calc", title: "How fast would it go?",
           intro: "This is a NEO with nothing to push. A real robot reaches a bit less.",
           inputs: [
-            { id: "r", label: "Drive ratio", min: 5, max: 9, step: 0.01, value: 6.12, unit: ":1" },
+            { id: "r", label: "Drive ratio", min: 5, max: 9, step: 0.01, value: 8.14, unit: ":1" },
             { id: "d", label: "Wheel diameter", min: 3.5, max: 4, step: 0.05, value: 4, unit: "in" }
           ],
           outputs: [
             { label: "Wheel speed", unit: "RPM", calc: (v) => 5676 / v.r },
             { label: "Top speed", unit: "ft/s", digits: 1, calc: (v) => 5676 / v.r * Math.PI * v.d / 12 / 60 }
           ],
-          say: (v) => v.d < 3.9 ? "A worn wheel is smaller, so the robot goes slower and drives less far than the code thinks." : Math.abs(v.r - 6.12) < 0.005 ? "This is Kuruk's ratio. Try 6.75 and 8.14 to compare." : "Set it to 8.14, 6.75 and 6.12 to compare the three ratios.",
+          say: (v) => v.d < 3.9 ? "A worn wheel is smaller, so the robot goes slower and drives less far than the code thinks." : Math.abs(v.r - 8.14) < 0.005 ? "This is Kuruk's ratio. Try 6.12, like Ursula, to compare." : "Set it to 8.14, 6.75 and 6.12 to compare the three ratios.",
           note: "Free speed of a NEO: about 5,676 RPM." },
         { type: "question", id: "ratio-1", prompt: "The tread has worn from 4 inches to 3.8. The code still says 4. What happens in autonomous?",
           options: [

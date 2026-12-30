@@ -54,6 +54,10 @@ In a `sort`, `bin` counts from 0. The engine mixes the order of answers, items a
   explain: "No guard means no use until it's fixed." }
 ```
 
+To make a **Find the bug** activity, add `code: true` to a `question`. Each option is one line of the
+program, in order, and the line with the bug is the `correct` one. Add `fix` to show the repaired code
+afterward. `debugging.js` has examples. Write `&lt;` for `<` and `&gt;` for `>`.
+
 A `calc` block isn't graded. `v` holds the slider values by `id`:
 
 ```js

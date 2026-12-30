@@ -106,6 +106,14 @@ window.TRAINING_SITE_MANIFEST = {
     },
     {
       "program": "FRC",
+      "slug": "debugging-practice",
+      "title": "FRC Debugging Practice",
+      "description": "Find real bugs from Kuruk and Ursula, then four planted ones in Commands v3.",
+      "category": "Programming",
+      "path": "FRC-trainings/modules/debugging-practice.html"
+    },
+    {
+      "program": "FRC",
       "slug": "pid-control",
       "title": "PID Control in FRC",
       "description": "What P, I and D do, handling gravity, reading a graph and tuning safely, with a tuning lab.",
@@ -248,6 +256,14 @@ window.TRAINING_SITE_MANIFEST = {
       "description": "Driving code, deadbands and curves, one press for one action, limits, and driver feedback.",
       "category": "Programming",
       "path": "FTC-training/modules/ftc-teleop-programming.html"
+    },
+    {
+      "program": "FTC",
+      "slug": "ftc-debugging-practice",
+      "title": "FTC Debugging Practice",
+      "description": "Find nine planted bugs in names, loops, buttons, sensors and math.",
+      "category": "Programming",
+      "path": "FTC-training/modules/ftc-debugging-practice.html"
     },
     {
       "program": "FTC",
