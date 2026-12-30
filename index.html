@@ -3,131 +3,34 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>5041 CyBears Training and Resources</title>
-
+    <meta name="theme-color" content="#111111">
+    <title>5041 CyBear Robotics</title>
+    <link rel="icon" href="shared/assets/5041teamlogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
-
-    <link rel="stylesheet" href="site-assets/css/docs-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-assets/css/site.css">
+    <script>
+      // The training overview used to be on this page. Send old links to where it went.
+      if (location.hash === "#5041") location.replace("resources.html?for=5041");
+      else if (/^#(overview|your-training|frc|ftc|certificates)$/.test(location.hash)) location.replace("training.html" + location.hash);
+    </script>
   </head>
 
-  <body class="docs-module" data-page="home">
-    <!--
-      The shared docs-shell.js builds the same header, left navigation,
-      and right-side table of contents used by every training module.
-      Keep landing-page content inside #docs-home-content.
-    -->
-    <div id="docs-home-content">
-      <section class="docs-page-section" id="overview">
-        <h1 class="docs-page-title">Training and Resources</h1>
-
-        <p class="docs-lead">
-          Interactive training and resources for members of the 5041 CyBears FRC and FTC
-          programs. 
-        </p>
-
-        <p>
-          These modules provide training in team foundations, robot design,
-          technical systems, competition readiness, outreach, and other skills
-          used throughout the robotics program.
-        </p>
-
-        <p>
-          Each module includes activities and ends with a quiz. Passing it
-          unlocks a completion certificate.
-        </p>
-      </section>
-
-      <section class="docs-page-section" id="your-training">
-        <h2>Your training</h2>
-        <div class="home-training" id="home-training"></div>
-      </section>
-
-      <section class="docs-page-section" id="5041">
-        <h2>5041 Program Materials</h2>
-
-        <p>
-          Team-specific resources for the entire 5041 CyBear Robotics program,
-          including program policies, safety materials, branding standards, annual
-          reports, reporting/support procedures, and shared working documents.
-        </p>
-
-        <p>
-          <a href="5041-resources.html">Browse 5041 Program Materials</a> for the
-          resources used across FRC, FTC, FLL, outreach, mentoring, and other
-          5041 activities.
-        </p>
-      </section>
-
-      <section class="docs-page-section" id="frc">
-        <h2>FIRST Robotics Competition</h2>
-
-        <p>
-          The FRC training track covers program foundations, safety, team
-          culture, robot systems, judging, media, fundraising, and other skills
-          used by members of Team 5041.
-        </p>
-
-        <p>
-          After completing the foundation modules, members can move into
-          technical or team-specific training using the navigation menu.
-        </p>
-
-        <h3>Online resources</h3>
-        <p>
-          <a href="FRC-resources.html">Browse the FRC Resource Library</a> for evergreen
-          technical documentation, CAD and design references, programming tools,
-          scouting resources, awards guidance, and team-management resources.
-        </p>
-      </section>
-
-      <section class="docs-page-section" id="ftc">
-        <h2>FIRST Tech Challenge</h2>
-
-        <p>
-          The FTC training track introduces the program, team safety, team
-          culture, robot design, programming, portfolios, judging, and events.
-        </p>
-
-        <h3>Online resources</h3>
-        <p>
-          <a href="FTC-resources.html">Browse the FTC Resource Library</a> for evergreen
-          robot-building, CAD, programming, autonomous, vision, awards, scouting,
-          and team-development resources.
-        </p>
-      </section>
-
-      <section class="docs-page-section" id="certificates">
-        <h2>Training Certificates</h2>
-
-        <p>
-          Each module includes a knowledge check at the end. Students must reach
-          the required passing score before the module certificate becomes
-          available.
-        </p>
-
-        <p>
-          Finished modules get a check mark in the menu. Sign in with the
-          username and code from your mentor to keep your progress on any
-          computer. Without signing in, progress stays on the device you used.
-        </p>
-
-        <p>
-          Mentors: <a href="training-admin.html">open Training Admin</a> to
-          create logins and see progress.
-        </p>
-      </section>
-    </div>
-
-    <script src="site-assets/js/site-manifest.js"></script>
-<script src="site-assets/js/training-config.js"></script>
-<script src="site-assets/js/training-account.js"></script>
-    <script src="site-assets/js/docs-shell.js"></script>
-    <script src="site-assets/js/home-training.js"></script>
+  <body class="home">
+    <main class="home-main">
+      <h1><img src="shared/assets/5041teamlogo.png" alt="5041 CyBear Robotics" width="1196" height="1328"></h1>
+      <nav class="home-links" aria-label="Site">
+        <a class="home-link main-link" href="training.html"><span><strong>Training</strong> FRC and FTC lessons, practice and quizzes.</span></a>
+        <a class="home-link" href="resources.html"><span><strong>Resources</strong> Team documents, manuals, CAD, code and more.</span></a>
+        <a class="home-link" href="https://5041cybears.github.io/Hours-Tracker-App/"><span><strong>Timeclock</strong> Log your team hours.</span></a>
+        <a class="home-link" href="roar-report.html"><span><strong>ROAR Report</strong> Tell us about a concern. If someone is in danger, get an adult first.</span></a>
+      </nav>
+    </main>
+    <footer class="home-footer">
+      <a href="https://www.5041cybears.org">Team website</a>
+      <a href="https://github.com/5041CyBears">GitHub</a>
+      <a href="training-admin.html">Training admin for mentors</a>
+    </footer>
   </body>
 </html>

@@ -34,6 +34,7 @@
   function updateConditionalFields() {
     document.getElementById("harassmentTypes").hidden = !document.getElementById("harassmentCheck").checked;
     document.getElementById("otherTypeWrap").hidden = !document.getElementById("otherCheck").checked;
+    document.getElementById("dangerNow").hidden = form.elements.immediateSafety.value !== "Yes";
   }
 
   function resetTurnstile() {
@@ -106,6 +107,7 @@
   });
   document.getElementById("harassmentCheck").addEventListener("change", updateConditionalFields);
   document.getElementById("otherCheck").addEventListener("change", updateConditionalFields);
+  form.elements.immediateSafety.forEach(radio => radio.addEventListener("change", updateConditionalFields));
   description.addEventListener("input", () => { document.getElementById("descriptionCount").textContent = description.value.length; });
   document.getElementById("resetRoar").addEventListener("click", () => { resetTurnstile(); setStatus("Form cleared."); });
 

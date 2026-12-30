@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <title>Resources | 5041 CyBears</title>
+    <link rel="icon" href="shared/assets/5041teamlogo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-assets/css/site.css">
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-bar">
+      <a class="site-brand" href="index.html"><img src="shared/assets/5041teamlogo.png" alt=""> 5041 CyBears</a>
+      <nav aria-label="Site">
+        <a href="training.html">Training</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="roar-report.html">ROAR Report</a>
+        <a href="https://5041cybears.github.io/Hours-Tracker-App/">Timeclock</a>
+      </nav>
+    </header>
+
+    <main class="page" id="main">
+      <h1>Resources</h1>
+      <form class="res-filters" id="filters" role="search">
+        <label class="res-search">Search
+          <input type="search" id="q" placeholder="Try swerve, portfolio or battery" autocomplete="off">
+        </label>
+        <fieldset class="res-programs">
+          <legend>Program</legend>
+          <label><input type="radio" name="for" value="" checked><span>All</span></label>
+          <label><input type="radio" name="for" value="5041"><span>Team documents</span></label>
+          <label><input type="radio" name="for" value="FRC"><span>FRC</span></label>
+          <label><input type="radio" name="for" value="FTC"><span>FTC</span></label>
+          <label><input type="radio" name="for" value="FLL"><span>LEGO League</span></label>
+        </fieldset>
+        <label class="res-topic">Topic <select id="topic"></select></label>
+        <label class="res-level">Level
+          <select id="level">
+            <option value="">Any level</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <label class="res-official"><input type="checkbox" id="official"> Official sources only</label>
+      </form>
+      <p class="res-count"><span id="count" role="status"></span> <button type="button" id="clear" class="text-button" hidden>Clear filters</button></p>
+      <div id="results"></div>
+      <noscript>This page needs JavaScript to show the list of links.</noscript>
+    </main>
+
+    <script src="site-assets/js/resources-data.js"></script>
+    <script src="site-assets/js/resources.js"></script>
+  </body>
+</html>

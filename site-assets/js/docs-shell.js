@@ -33,9 +33,6 @@
   const isHomePage =
     document.body.dataset.page === "home";
 
-  const isResourcePage =
-    document.body.dataset.page === "resource";
-
   const program =
     document.body.dataset.program || "FRC";
 
@@ -57,15 +54,6 @@
     manifest.find(
       (module) =>
         new URL(module.path, root).pathname ===
-        location.pathname
-    ) ||
-
-    {};
-
-  const resourceMeta =
-    resourceManifest.find(
-      (resource) =>
-        new URL(resource.path, root).pathname ===
         location.pathname
     ) ||
 
@@ -438,13 +426,13 @@
       make(
         "span",
         "docs-brand-title",
-        "5041 FIRST Programs"
+        "5041 CyBears"
       ),
 
       make(
         "span",
         "docs-brand-subtitle",
-        "Training and Resources"
+        "Training"
       )
     );
 
@@ -461,9 +449,7 @@
     const pillText =
       isHomePage
         ? "Training Home"
-        : isResourcePage
-          ? program + " Resources"
-          : program + " Training";
+        : program + " Training";
 
 
     /* -------------------------------------------------------
@@ -641,11 +627,11 @@
       "search";
 
     search.placeholder =
-      "Filter training & resources…";
+      "Filter training…";
 
     search.setAttribute(
       "aria-label",
-      "Filter training and resources"
+      "Filter training"
     );
 
     sidebar.append(search);
@@ -671,7 +657,7 @@
 
     const homeLink =
       makeLink(
-        new URL("index.html", root),
+        new URL("training.html", root),
         "docs-nav-link",
         "Training Overview"
       );
@@ -684,76 +670,6 @@
 
     homeGroup.append(homeLink);
     sidebar.append(homeGroup);
-
-
-    /* -------------------------------------------------------
-       Resources
-       Exact order: 5041 program materials, LEGO League, FTC, then FRC.
-       These links stay permanently visible and are not
-       collapsible.
-       ------------------------------------------------------- */
-
-    if (resourceManifest.length) {
-      const resourcesGroup =
-        make(
-          "nav",
-          "docs-nav-group docs-nav-resource-group"
-        );
-
-      resourcesGroup.append(
-        make(
-          "div",
-          "docs-nav-heading",
-          "Resources"
-        )
-      );
-
-      ["5041", "FLL", "FTC", "FRC"].forEach(
-        (resourceProgram) => {
-          const resource =
-            resourceManifest.find(
-              (item) =>
-                item.program ===
-                resourceProgram
-            );
-
-          if (!resource) {
-            return;
-          }
-
-          const resourceLink =
-            makeLink(
-              new URL(
-                resource.path,
-                root
-              ),
-              "docs-nav-link docs-nav-resource-link",
-              resource.title
-            );
-
-          resourceLink.dataset.resourcePath =
-            resource.path;
-
-          if (
-            isResourcePage &&
-            resource.path ===
-              resourceMeta.path
-          ) {
-            resourceLink.classList.add(
-              "active"
-            );
-          }
-
-          resourcesGroup.append(
-            resourceLink
-          );
-        }
-      );
-
-      sidebar.append(
-        resourcesGroup
-      );
-    }
 
 
     /* -------------------------------------------------------
@@ -919,7 +835,6 @@
 
                 if (
                   !isHomePage &&
-                  !isResourcePage &&
                   module.path === meta.path
                 ) {
                   moduleLink.classList.add(
@@ -986,6 +901,39 @@
         );
       }
     );
+
+
+    /* -------------------------------------------------------
+       Resources and Other 5041 Pages
+       Drawn in the order they appear in site-manifest.js.
+       These links stay permanently visible.
+       ------------------------------------------------------- */
+
+    if (resourceManifest.length) {
+      const resourcesGroup =
+        make(
+          "nav",
+          "docs-nav-group docs-nav-resource-group"
+        );
+
+      resourcesGroup.append(
+        make(
+          "div",
+          "docs-nav-heading",
+          "Resources"
+        ),
+        ...resourceManifest.map(
+          (item) =>
+            makeLink(
+              new URL(item.path, root),
+              "docs-nav-link docs-nav-resource-link",
+              item.title
+            )
+        )
+      );
+
+      sidebar.append(resourcesGroup);
+    }
 
 
     /* -------------------------------------------------------
@@ -1273,15 +1221,6 @@
   }
 
 
-  function prepareResourceSections() {
-    return [
-      ...document.querySelectorAll(
-        "#docs-resource-content > section"
-      )
-    ];
-  }
-
-
   function prepareNativeModuleSections() {
     const sections = [
       ...document.querySelectorAll(
@@ -1317,13 +1256,6 @@
     const heading =
       section.querySelector(
         ":scope > h1, :scope > h2, :scope > h3"
-      ) ||
-      (
-        isResourcePage
-          ? section.querySelector(
-              ".resource-section-heading h2, .resource-section-heading h3"
-            )
-          : null
       );
 
 
@@ -1719,41 +1651,9 @@
     }
 
 
-    if (isResourcePage) {
-      breadcrumbs.append(
-        makeLink(
-          new URL("index.html", root),
-          "",
-          "Training & Resources"
-        ),
-
-        document.createTextNode(
-          " / "
-        ),
-
-        makeLink(
-          new URL(
-            "index.html#" +
-            program.toLowerCase(),
-            root
-          ),
-          "",
-          program
-        ),
-
-        document.createTextNode(
-          " / " +
-          (resourceMeta.title || document.title)
-        )
-      );
-
-      return breadcrumbs;
-    }
-
-
     breadcrumbs.append(
       makeLink(
-        new URL("index.html", root),
+        new URL("training.html", root),
         "",
         "Training"
       ),
@@ -1764,7 +1664,7 @@
 
       makeLink(
         new URL(
-          "index.html#" +
+          "training.html#" +
           program.toLowerCase(),
           root
         ),
@@ -1876,11 +1776,6 @@
         "docs-home-content"
       );
 
-    const resourceContent =
-      document.getElementById(
-        "docs-resource-content"
-      );
-
 
     const nativeModuleContent =
       document.getElementById(
@@ -1893,7 +1788,6 @@
 
     if (
       !isHomePage &&
-      !isResourcePage &&
       !isNativeModule &&
       !reveal
     ) {
@@ -1923,29 +1817,12 @@
     }
 
 
-    if (
-      isResourcePage &&
-      !resourceContent
-    ) {
-      console.warn(
-        "5041 training shell: no resource-page content was found."
-      );
-
-      document.body.dataset.docsShellReady =
-        "error";
-
-      return;
-    }
-
-
     const sections =
       isHomePage
         ? prepareHomeSections()
-        : isResourcePage
-          ? prepareResourceSections()
-          : isNativeModule
-            ? prepareNativeModuleSections()
-            : prepareRevealSections();
+        : isNativeModule
+          ? prepareNativeModuleSections()
+          : prepareRevealSections();
 
 
     const header =
@@ -1974,11 +1851,9 @@
         "article",
         isHomePage
           ? "docs-article docs-home-article"
-          : isResourcePage
-            ? "docs-article docs-resource-article"
-            : isNativeModule
-              ? "docs-article docs-native-article"
-              : "docs-article"
+          : isNativeModule
+            ? "docs-article docs-native-article"
+            : "docs-article"
       );
 
 
@@ -2001,23 +1876,6 @@
       );
 
       homeContent.remove();
-
-      main.append(
-        article
-      );
-    }
-
-
-    /* -------------------------------------------------------
-       Resource Library Page
-       ------------------------------------------------------- */
-
-    else if (isResourcePage) {
-      article.append(
-        ...resourceContent.children
-      );
-
-      resourceContent.remove();
 
       main.append(
         article
@@ -2105,8 +1963,7 @@
        ------------------------------------------------------- */
 
     if (
-      !isHomePage &&
-      !isResourcePage
+      !isHomePage
     ) {
       addLockBanner();
     }

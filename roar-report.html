@@ -3,61 +3,36 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#980000">
-    <title>ROAR Reporting | 5041 CyBear Robotics</title>
+    <meta name="theme-color" content="#111111">
+    <title>ROAR Report | 5041 CyBears</title>
+    <link rel="icon" href="shared/assets/5041teamlogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-assets/css/site.css">
     <link rel="stylesheet" href="site-assets/css/roar-report.css">
   </head>
 
-  <body class="roar-standalone">
-    <header class="roar-site-header">
-      <div class="roar-header-inner">
-        <img class="roar-team-logo" src="shared/assets/5041teamlogo.png" alt="5041 CyBear Robotics logo">
-        <div class="roar-header-copy">
-          <h1>ROAR Reporting</h1>
-        </div>
-      </div>
-      <div class="roar-header-stripe" aria-hidden="true"></div>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-bar">
+      <a class="site-brand" href="index.html"><img src="shared/assets/5041teamlogo.png" alt=""> 5041 CyBears</a>
+      <nav aria-label="Site">
+        <a href="training.html">Training</a>
+        <a href="resources.html">Resources</a>
+        <a href="roar-report.html" aria-current="page">ROAR Report</a>
+        <a href="https://5041cybears.github.io/Hours-Tracker-App/">Timeclock</a>
+      </nav>
     </header>
 
-    <main class="roar-site-main" id="main-content">
-      <section class="docs-page-section roar-hero" id="overview">
-        <p class="roar-acronym" aria-label="Report. Observe. Assess. Respond.">
-          <strong>R</strong>eport. <strong>O</strong>bserve. <strong>A</strong>ssess. <strong>R</strong>espond.
-        </p>
-        <p class="docs-lead">
-          Use this form to document a concern and connect it to the adult-supported 5041 ROAR process. If you are unsure whether something qualifies, it is okay to report it.
-        </p>
+    <main class="page roar" id="main">
+      <div class="roar-top">
+        <h1>ROAR Report</h1>
+        <p>Report. Observe. Assess. Respond. Use this form to tell the adults on our team about a concern. If you aren't sure it counts, it is okay to report it.</p>
+        <p class="roar-danger"><strong>Someone in danger right now?</strong> Don't wait for this form. Get a mentor, teacher, school administrator or another trusted adult, or call 911.</p>
+      </div>
 
-        <div class="roar-danger-callout" role="alert">
-          <strong>Immediate safety concern?</strong>
-          Do not wait for this form. Contact a mentor, faculty advisor, teacher, school administrator, nearby trusted adult, emergency services, or another appropriate adult immediately.
-        </div>
-
-        <div class="roar-info-grid">
-          <article>
-            <span class="roar-step">REPORT</span>
-            <h2>Tell someone what happened</h2>
-            <p>Describe the concern as clearly as you can. You do not need to decide whether a rule was violated before reporting.</p>
-          </article>
-          <article>
-            <span class="roar-step">PRIVACY</span>
-            <h2>Private, not secret</h2>
-            <p>Information should be shared only with people who need it for safety, support, required reporting, school procedures, or a fair review. Complete confidentiality cannot be promised.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="docs-page-section resource-section" id="report-form">
-        <div class="resource-section-heading">
-          <div>
-            <span class="resource-section-kicker">Submit a concern</span>
-            <h2>ROAR Report</h2>
-          </div>
-        </div>
-
+      <div class="roar-main">
         <noscript>
           <div class="roar-danger-callout">JavaScript is required for this online form. You can still report directly to a ROAR Mentor Representative, faculty advisor, or another trusted school adult.</div>
         </noscript>
@@ -68,26 +43,18 @@
           <input type="hidden" name="time" id="reportTime">
           <input type="text" name="website" id="roarHoneypot" class="roar-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <fieldset class="roar-fieldset">
-            <legend>About this report</legend>
-            <div class="roar-field-grid two-col">
-              <label class="roar-field">
-                <span>Your name <em>optional</em></span>
-                <input type="text" name="reporter" id="reporter" autocomplete="name" maxlength="120" placeholder="Name of student, mentor, or reporter">
-                <small>You may leave this blank. If you want an adult to follow up directly, including your name can make that easier.</small>
-              </label>
-
-              <label class="roar-field">
-                <span>Student(s) experiencing the concern <em>optional</em></span>
-                <input type="text" name="reportingStudents" maxlength="500" placeholder="Names, if you know them">
-              </label>
-
-              <div class="roar-field roar-readonly-card">
-                <span>Report date and time</span>
-                <strong id="reportDateTimeDisplay">Set when the page loads</strong>
-                <small>The secure reporting system also records when the report is received.</small>
-              </div>
+          <fieldset class="roar-fieldset roar-safety-fieldset">
+            <legend>Is anyone in danger?</legend>
+            <p class="roar-field-help">This does not replace contacting an adult immediately when someone may be in danger.</p>
+            <div class="roar-radio-row" role="radiogroup" aria-label="Immediate safety concern">
+              <label><input type="radio" name="immediateSafety" value="No" checked> No immediate safety concern</label>
+              <label><input type="radio" name="immediateSafety" value="Yes"> Yes, there is or was an immediate safety concern</label>
             </div>
+            <p class="roar-danger-now" id="dangerNow" hidden><strong>If it is happening now, stop and get an adult.</strong> Call 911 if someone could be hurt. You can finish this form after everyone is safe.</p>
+            <label class="roar-field">
+              <span>Adult or school official contacted <em>if applicable</em></span>
+              <input type="text" name="adultContacted" maxlength="300" placeholder="Who was contacted, or who is helping now?">
+            </label>
           </fieldset>
 
           <fieldset class="roar-fieldset">
@@ -120,35 +87,45 @@
 
           <fieldset class="roar-fieldset">
             <legend>What happened?</legend>
-            <div class="roar-field-grid two-col">
-              <label class="roar-field">
-                <span>Individual(s) involved</span>
-                <input type="text" name="individualsInvolved" maxlength="500" placeholder="People involved or affected">
-              </label>
-              <label class="roar-field">
-                <span>Incident date(s)</span>
-                <input type="text" name="incidentDates" maxlength="300" placeholder="Date, dates, or approximate timeframe">
-              </label>
-            </div>
-
             <label class="roar-field">
               <span>Description of incident(s) <strong aria-hidden="true">*</strong></span>
               <textarea name="description" id="description" rows="10" maxlength="12000" required placeholder="Describe what happened in as much detail as you can. Include where it happened, who was involved, witnesses, messages/photos/video or other evidence that may exist, and whether anyone needs support right now."></textarea>
               <small><span id="descriptionCount">0</span> / 12,000 characters</small>
             </label>
+
+            <div class="roar-field-grid">
+              <label class="roar-field">
+                <span>Incident date(s)</span>
+                <input type="text" name="incidentDates" maxlength="300" placeholder="Date, dates, or approximate timeframe">
+              </label>
+            </div>
           </fieldset>
 
-          <fieldset class="roar-fieldset roar-safety-fieldset">
-            <legend>Immediate safety</legend>
-            <p class="roar-field-help">This does not replace contacting an adult immediately when someone may be in danger.</p>
-            <div class="roar-radio-row" role="radiogroup" aria-label="Immediate safety concern">
-              <label><input type="radio" name="immediateSafety" value="No" checked> No immediate safety concern</label>
-              <label><input type="radio" name="immediateSafety" value="Yes"> Yes — there is or was an immediate safety concern</label>
+          <fieldset class="roar-fieldset">
+            <legend>Who is involved?</legend>
+            <div class="roar-field-grid two-col">
+              <label class="roar-field">
+                <span>Your name <em>optional</em></span>
+                <input type="text" name="reporter" id="reporter" autocomplete="name" maxlength="120" placeholder="Name of student, mentor, or reporter">
+                <small>You may leave this blank. If you want an adult to follow up directly, including your name can make that easier.</small>
+              </label>
+
+              <label class="roar-field">
+                <span>Student(s) experiencing the concern <em>optional</em></span>
+                <input type="text" name="reportingStudents" maxlength="500" placeholder="Names, if you know them">
+              </label>
+
+              <label class="roar-field">
+                <span>Individual(s) involved</span>
+                <input type="text" name="individualsInvolved" maxlength="500" placeholder="People involved or affected">
+              </label>
+
+              <div class="roar-field roar-readonly-card">
+                <span>Report date and time</span>
+                <strong id="reportDateTimeDisplay">Set when the page loads</strong>
+                <small>The secure reporting system also records when the report is received.</small>
+              </div>
             </div>
-            <label class="roar-field">
-              <span>Adult or school official contacted <em>if applicable</em></span>
-              <input type="text" name="adultContacted" maxlength="300" placeholder="Who was contacted, or who is helping now?">
-            </label>
           </fieldset>
 
           <fieldset class="roar-fieldset roar-confirmation-fieldset">
@@ -172,66 +149,33 @@
           </div>
           <p class="roar-status" id="roarStatus" role="status" aria-live="polite"></p>
         </form>
-
-      </section>
-
-      <section class="docs-page-section resource-section" id="what-happens-next">
-        <div class="resource-section-heading">
-          <div>
-            <span class="resource-section-kicker">After reporting</span>
-            <h2>What Happens Next?</h2>
-          </div>
-        </div>
-        <div class="roar-process-grid">
-          <article><span>1</span><h3>Report</h3><p>The concern is received through an accessible channel and immediate safety needs are identified.</p></article>
-          <article><span>2</span><h3>Observe</h3><p>An appropriate adult listens without judgment and documents what is being reported rather than deciding the outcome immediately.</p></article>
-          <article><span>3</span><h3>Assess</h3><p>Qualified adults review severity, frequency, context, impact, safety, available evidence, and whether school procedures must control.</p></article>
-          <article><span>4</span><h3>Respond</h3><p>The appropriate support, protective action, parent/guardian involvement, school referral, or other response is used.</p></article>
-        </div>
-        <div class="resource-callout resource-callout-compact">
-          <strong>Student leader boundary:</strong> Student ROAR Leaders may listen and connect a student with an adult. They do not investigate, interview witnesses independently, decide guilt or discipline, or promise confidentiality.
-        </div>
-      </section>
-
-      <section class="docs-page-section resource-section" id="other-ways-to-report">
-        <div class="resource-section-heading">
-          <div>
-            <span class="resource-section-kicker">You have options</span>
-            <h2>Other Ways to Report</h2>
-          </div>
-        </div>
-        <div class="roar-option-grid">
-          <article><h3>Talk to a ROAR Mentor Representative</h3><p>You can report directly to an adult ROAR representative rather than using the website.</p></article>
-          <article><h3>Talk to the faculty advisor or a school adult</h3><p>Especially use a school reporting channel when the concern involves harassment, discrimination, sexual misconduct, threats, or safety.</p></article>
-          <article><h3>Talk to a Student ROAR Leader</h3><p>A student leader can listen and help connect you to an adult, but the student leader will not investigate the concern.</p></article>
-        </div>
-        <div class="roar-link-row">
-          <a class="resource-link" href="https://drive.google.com/file/d/1YVuil38c6Dj5Gs8GLbJni0KwHoFlZgmc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read the ROAR policy handbook <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
-      <section class="docs-page-section resource-section" id="mentor-admin">
-        <div class="resource-section-heading">
-          <div>
-            <span class="resource-section-kicker">Restricted record system</span>
-            <h2>Mentor / Administrator Access</h2>
-          </div>
-        </div>
-        <p>
-          Reports are stored in a private ROAR database. Only authorized adults with the admin password can view them. The form does not show submitted reports to students.
-        </p>
-        <a id="roarAdminLink" class="resource-link resource-link-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open ROAR admin reports <span aria-hidden="true">↗</span></a>
-      </section>
-
-    </main>
-
-    <footer class="roar-site-footer">
-      <div>
-        <strong>5041 CyBear Robotics</strong>
-        <span>Everyone has a place here.</span>
       </div>
-      <p>ROAR is a team-level reporting and support process. Immediate danger or serious safety concerns should be brought directly to an appropriate adult or emergency service.</p>
-    </footer>
+
+      <aside class="roar-side" aria-label="About ROAR reports">
+        <section>
+          <h2>Who will see this</h2>
+          <p>Reports go into a private database. Only authorized adults can open them. Students can't.</p>
+          <p>It is private, but not secret. Adults may need to share it for safety, support, required reporting, school procedures or a fair review, so we can't promise complete confidentiality.</p>
+        </section>
+        <section>
+          <h2>What happens next</h2>
+          <ol>
+            <li><strong>Report.</strong> We receive it and check whether anyone needs help right away.</li>
+            <li><strong>Observe.</strong> An adult listens without judgment and writes down what is reported.</li>
+            <li><strong>Assess.</strong> Qualified adults look at safety, impact and evidence, and whether school procedures apply.</li>
+            <li><strong>Respond.</strong> The right support, protection or referral is put in place.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Other ways to report</h2>
+          <p><strong>A ROAR Mentor Representative.</strong> You can talk to them directly instead.</p>
+          <p><strong>The faculty advisor or a school adult.</strong> Best for harassment, discrimination, sexual misconduct, threats or safety.</p>
+          <p><strong>A Student ROAR Leader.</strong> They can listen and connect you with an adult. They don't investigate, decide guilt or discipline, or promise confidentiality.</p>
+        </section>
+        <p><a href="https://drive.google.com/file/d/1YVuil38c6Dj5Gs8GLbJni0KwHoFlZgmc/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Read the ROAR policy handbook</a></p>
+        <p><a id="roarAdminLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Mentors: open submitted reports</a></p>
+      </aside>
+    </main>
 
     <script src="site-assets/js/roar-config.js"></script>
     <script src="site-assets/js/roar-report.js"></script>
