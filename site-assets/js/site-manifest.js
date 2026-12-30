@@ -347,33 +347,11 @@ window.TRAINING_SITE_MANIFEST = {
     }
   ],
   "resources": [
-    {
-      "program": "5041",
-      "slug": "5041-program-resources",
-      "title": "5041 Program Materials",
-      "description": "Team-specific 5041 program documents, safety materials, policies, annual reports, branding, and shared working resources.",
-      "path": "5041-resources.html"
-    },
-    {
-      "program": "FLL",
-      "slug": "lego-league-resources",
-      "title": "LEGO League Resources",
-      "description": "5041-created LEGO League season planning, robot-game, programming, Innovation Project, and research resources.",
-      "path": "LEGO-League-resources.html"
-    },
-    {
-      "program": "FTC",
-      "slug": "ftc-resources",
-      "title": "FTC Resource Library",
-      "description": "Evergreen online resources for FIRST Tech Challenge students, mentors, and teams.",
-      "path": "FTC-resources.html"
-    },
-    {
-      "program": "FRC",
-      "slug": "frc-resources",
-      "title": "FRC Resource Library",
-      "description": "Evergreen online resources for FIRST Robotics Competition students, mentors, and teams.",
-      "path": "FRC-resources.html"
-    }
+    { "title": "5041 team documents", "path": "resources.html?for=5041" },
+    { "title": "FRC resources", "path": "resources.html?for=FRC" },
+    { "title": "FTC resources", "path": "resources.html?for=FTC" },
+    { "title": "LEGO League resources", "path": "resources.html?for=FLL" },
+    { "title": "ROAR Report", "path": "roar-report.html" },
+    { "title": "Timeclock", "path": "https://5041cybears.github.io/Hours-Tracker-App/" }
   ]
 };

@@ -1,422 +1,56 @@
-:root {
-  --roar-red: #980000;
-  --roar-black: #000000;
-  --roar-gray: #666666;
-  --roar-light: #f3f3f3;
-  --roar-white: #ffffff;
-  --roar-border: #d7d7d7;
-  --roar-danger-bg: #fff1f1;
-}
+/* ROAR report form. Shared page styles are in site.css. */
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body.roar-standalone { margin: 0; background: #f6f6f6; color: #161616; font: 16px/1.55 "Droid Sans", Arial, sans-serif; }
-.roar-site-header { color: #fff; background: #000000; }
-.roar-header-inner { max-width: 1120px; margin: auto; display: flex; align-items: center; gap: 1.2rem; padding: 1rem; }
-.roar-team-logo { width: 92px; height: 92px; object-fit: contain; }
-.roar-header-copy h1 { margin: 0; font-family: "Audiowide", sans-serif; font-size: clamp(1.5rem, 3vw, 2.3rem); }
-.roar-header-copy p { margin: 0; } .roar-team-name { font-weight: 700; }
-.roar-header-stripe { height: 6px; background: #171717; }
-.roar-site-main { max-width: 1120px; margin: auto; padding: 1rem; }
-.docs-page-section { background: white; padding: clamp(1rem, 3vw, 2rem); margin: 1rem 0; border: 1px solid #ddd; border-radius: 8px; }
-.docs-page-title { font-family: "Audiowide", sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); margin: .2rem 0; }
-.resource-eyebrow, .resource-section-kicker { color: #980000; font-weight: 700; letter-spacing: .06em; font-size: .8rem; }
-.resource-section-heading h2 { margin: .2rem 0 1rem; }
-.resource-link { display: inline-block; background: #980000; color: white; padding: .75rem 1rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
-.resource-link:hover { background: #690000; }
-.resource-callout { padding: 1rem; margin-top: 1rem; background: #f3f3f3; border-left: 6px solid #980000; }
-.roar-site-footer { background: #171717; color: white; padding: 1.5rem max(1rem, calc((100vw - 1100px) / 2)); }
-.roar-site-footer span { display: block; }
-button, input, textarea { font: inherit; }
-#roarTurnstile { min-height: 65px; margin: .7rem 0; }
+.roar { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px 56px; align-items: start; }
+.roar-top { grid-column: 1 / -1; max-width: 70ch; }
+.roar-top p { margin-top: 12px; font: 400 1.05rem/1.6 "Droid Serif", Georgia, serif; }
+.roar-top .roar-danger, .roar-danger-now { padding: 14px 18px; background: var(--red); color: #fff; font: 400 1rem/1.5 "Droid Sans", Arial, sans-serif; }
+.roar-danger-now { margin: 0 0 16px; }
 
-.roar-hero {
-  position: relative;
-  overflow: hidden;
-}
+.roar-fieldset { min-width: 0; margin: 0 0 36px; padding: 0; border: 0; }
+.roar-fieldset legend { width: 100%; margin-bottom: 14px; padding: 0 0 6px; border-bottom: 4px solid var(--black); font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.roar-field { display: block; margin: 0 0 18px; }
+.roar-field > span { display: block; margin-bottom: 4px; font-weight: 700; }
+.roar-field em { color: #555; font-style: normal; font-weight: 400; }
+.roar-field small, .roar-field-help { display: block; margin-top: 4px; color: #555; font-size: .9rem; line-height: 1.45; }
+.roar-field-help { margin: 0 0 12px; }
+.roar-field :is(input[type="text"], textarea) { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #777; border-radius: 0; background: #fff; }
+.roar-field textarea { min-height: 200px; resize: vertical; }
+.roar-field-grid.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
+.roar-readonly-card strong { display: block; padding: 10px 0 0; font-weight: 400; }
 
-.roar-hero::after {
-  content: "";
-  position: absolute;
-  right: -80px;
-  top: 25px;
-  width: 260px;
-  height: 22px;
-  background: var(--roar-red);
-  transform: skewX(-34deg);
-  opacity: 0.08;
-  pointer-events: none;
-}
+.roar form input:is([type="checkbox"], [type="radio"]) { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--red); }
+.roar-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.roar-check-grid label, .roar-radio-row label, .roar-confirm-check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--light); cursor: pointer; }
+.roar-check-grid label:has(:checked), .roar-radio-row label:has(:checked) { background: #f3dada; }
+.roar-check-grid strong { display: block; }
+.roar-check-grid small { display: block; color: #444; font-size: .88rem; line-height: 1.4; }
+.roar-radio-row { display: grid; gap: 8px; margin-bottom: 16px; }
+.roar-suboptions { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 18px; }
+.roar-suboptions > strong { width: 100%; }
+.roar-suboptions label { display: flex; gap: 8px; min-height: 32px; cursor: pointer; }
 
-.roar-acronym {
-  margin: 0.45rem 0 1rem;
-  font: 700 1.15rem/1.35 "Droid Sans", Arial, sans-serif;
-  letter-spacing: 0.02em;
-}
+#roarTurnstile { min-height: 65px; margin-bottom: 14px; }
+.roar-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.roar-submit { min-height: 52px; padding: 10px 40px 10px 26px; border: 0; background: var(--red); color: #fff; font-size: 1.05rem; font-weight: 700; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%); cursor: pointer; }
+.roar-submit:hover { background: var(--dark-red); }
+.roar-submit:focus-visible { outline-color: #fff; outline-offset: -6px; }
+.roar-submit:disabled { background: #767676; cursor: not-allowed; }
+.roar-reset { min-height: 44px; padding: 0 6px; border: 0; background: none; color: #444; text-decoration: underline; cursor: pointer; }
+.roar-status { min-height: 1.6em; margin-top: 14px; font-weight: 700; }
+.roar-status.error { color: var(--red); }
+.roar-status.success { padding: 14px 18px; background: #1f6b32; color: #fff; }
+.roar-config-warning { margin-bottom: 14px; padding: 14px 18px; background: #fff1cf; }
+.roar-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; opacity: 0; pointer-events: none; }
 
-.roar-acronym strong {
-  color: var(--roar-red);
-  font-family: "Audiowide", "Droid Sans", sans-serif;
-}
+.roar-side { padding: 22px; background: var(--light); }
+.roar-side h2 { margin-bottom: 6px; font-size: 1.1rem; }
+.roar-side section { margin-bottom: 24px; }
+.roar-side p { margin-bottom: 8px; font-size: .95rem; }
+.roar-side ol { margin: 0; padding-left: 20px; font-size: .95rem; }
+.roar-side li { margin-bottom: 6px; }
 
-.roar-danger-callout {
-  margin: 1.25rem 0;
-  padding: 1rem 1.1rem;
-  border-left: 8px solid var(--roar-red);
-  background: var(--roar-danger-bg);
-  font-family: "Droid Sans", Arial, sans-serif;
-  line-height: 1.45;
-}
-
-.roar-info-grid,
-.roar-process-grid,
-.roar-option-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.roar-info-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1.25rem;
-}
-
-.roar-info-grid article,
-.roar-process-grid article,
-.roar-option-grid article {
-  background: var(--roar-light);
-  border-left: 7px solid var(--roar-red);
-  padding: 1rem;
-}
-
-.roar-info-grid h2,
-.roar-process-grid h3,
-.roar-option-grid h3 {
-  margin: 0.35rem 0 0.45rem;
-  font-family: "Droid Sans", Arial, sans-serif;
-}
-
-.roar-info-grid p,
-.roar-process-grid p,
-.roar-option-grid p {
-  margin: 0;
-}
-
-.roar-step {
-  display: inline-block;
-  background: var(--roar-black);
-  color: var(--roar-white);
-  padding: 0.32rem 0.55rem;
-  font: 700 0.7rem/1 "Droid Sans", Arial, sans-serif;
-  letter-spacing: 0.08em;
-}
-
-.roar-form {
-  max-width: 960px;
-}
-
-.roar-fieldset {
-  margin: 0 0 1.2rem;
-  padding: 1.1rem;
-  border: 1px solid var(--roar-border);
-  border-left: 8px solid var(--roar-red);
-  background: var(--roar-white);
-}
-
-.roar-fieldset legend {
-  padding: 0 0.45rem;
-  font: 700 1.08rem/1.25 "Droid Sans", Arial, sans-serif;
-  color: var(--roar-black);
-}
-
-.roar-field-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.roar-field-grid.two-col {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.roar-field {
-  display: block;
-  margin: 0.8rem 0;
-  font-family: "Droid Sans", Arial, sans-serif;
-}
-
-.roar-field > span {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-weight: 700;
-}
-
-.roar-field em {
-  color: var(--roar-gray);
-  font-style: normal;
-  font-weight: 400;
-}
-
-.roar-field small,
-.roar-field-help {
-  display: block;
-  margin-top: 0.35rem;
-  color: var(--roar-gray);
-  line-height: 1.4;
-}
-
-.roar-field input[type="text"],
-.roar-field textarea {
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid #b9b9b9;
-  border-radius: 0;
-  background: #fff;
-  padding: 0.72rem 0.78rem;
-  font: 1rem/1.45 "Droid Serif", Georgia, serif;
-}
-
-.roar-field textarea {
-  resize: vertical;
-  min-height: 190px;
-}
-
-.roar-field input:focus,
-.roar-field textarea:focus,
-.roar-check-grid label:focus-within,
-.roar-radio-row label:focus-within,
-.roar-confirm-check:focus-within {
-  outline: 3px solid rgba(152, 0, 0, 0.2);
-  outline-offset: 2px;
-}
-
-.roar-readonly-card {
-  background: var(--roar-light);
-  border-left: 5px solid var(--roar-black);
-  padding: 0.85rem;
-}
-
-.roar-readonly-card strong {
-  display: block;
-  margin-top: 0.2rem;
-}
-
-.roar-check-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin: 1rem 0;
-}
-
-.roar-check-grid > label {
-  display: flex;
-  gap: 0.65rem;
-  align-items: flex-start;
-  padding: 0.78rem;
-  background: var(--roar-light);
-  border-left: 5px solid var(--roar-gray);
-  cursor: pointer;
-}
-
-.roar-check-grid > label:has(input:checked) {
-  border-left-color: var(--roar-red);
-  background: #fff7f7;
-}
-
-.roar-check-grid input,
-.roar-radio-row input,
-.roar-confirm-check input {
-  accent-color: var(--roar-red);
-  margin-top: 0.18rem;
-  flex: 0 0 auto;
-}
-
-.roar-check-grid strong {
-  display: block;
-  font-family: "Droid Sans", Arial, sans-serif;
-}
-
-.roar-check-grid small {
-  display: block;
-  margin-top: 0.2rem;
-  color: #444;
-  line-height: 1.35;
-}
-
-.roar-suboptions {
-  margin: 0.8rem 0;
-  padding: 0.8rem;
-  background: var(--roar-light);
-  border-left: 5px solid var(--roar-red);
-  font-family: "Droid Sans", Arial, sans-serif;
-}
-
-.roar-suboptions > strong {
-  display: block;
-  margin-bottom: 0.55rem;
-}
-
-.roar-suboptions label {
-  margin-right: 1rem;
-}
-
-.roar-safety-fieldset {
-  border-left-color: var(--roar-black);
-}
-
-.roar-radio-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 0.8rem 0;
-}
-
-.roar-radio-row label {
-  padding: 0.65rem 0.75rem;
-  background: var(--roar-light);
-  font-family: "Droid Sans", Arial, sans-serif;
-  cursor: pointer;
-}
-
-.roar-confirmation-fieldset {
-  background: var(--roar-light);
-}
-
-.roar-confirm-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  font-family: "Droid Sans", Arial, sans-serif;
-  line-height: 1.45;
-  cursor: pointer;
-}
-
-.roar-form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.roar-submit,
-.roar-reset {
-  border: 0;
-  padding: 0.78rem 1rem;
-  font: 700 0.95rem/1 "Droid Sans", Arial, sans-serif;
-  cursor: pointer;
-}
-
-.roar-submit {
-  background: var(--roar-red);
-  color: #fff;
-}
-
-.roar-submit:hover,
-.roar-submit:focus {
-  background: var(--roar-black);
-}
-
-.roar-submit:disabled {
-  background: #999;
-  cursor: not-allowed;
-}
-
-.roar-reset {
-  background: var(--roar-gray);
-  color: #fff;
-}
-
-.roar-status {
-  min-height: 1.4rem;
-  margin-top: 0.8rem;
-  font: 700 0.92rem/1.4 "Droid Sans", Arial, sans-serif;
-}
-
-.roar-status.success {
-  color: #216c2e;
-}
-
-.roar-status.error {
-  color: var(--roar-red);
-}
-
-.roar-config-warning {
-  margin-top: 1rem;
-  padding: 0.85rem;
-  border-left: 6px solid #a86a00;
-  background: #fff5dd;
-  font-family: "Droid Sans", Arial, sans-serif;
-  line-height: 1.4;
-}
-
-.roar-process-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 1rem;
-}
-
-.roar-process-grid article > span {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  background: var(--roar-red);
-  color: #fff;
-  font: 700 1rem/1 "Droid Sans", Arial, sans-serif;
-}
-
-.roar-option-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.roar-link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.resource-link-secondary {
-  background: var(--roar-black) !important;
-}
-
-.resource-link-secondary:hover,
-.resource-link-secondary:focus {
-  background: var(--roar-red) !important;
-}
-
-.resource-item-priority {
-  border-left-color: var(--roar-black);
-  box-shadow: inset 6px 0 0 var(--roar-red);
-}
-
-.roar-submit-frame,
-.roar-honeypot {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  border: 0 !important;
-}
-
-@media (max-width: 900px) {
-  .roar-process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .roar-option-grid,
-  .roar-info-grid,
-  .roar-check-grid,
-  .roar-field-grid.two-col {
-    grid-template-columns: 1fr;
-  }
-}
-
+@media (max-width: 900px) { .roar { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
-  .roar-process-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .roar-fieldset {
-    padding: 0.85rem;
-  }
+  .roar-check-grid, .roar-field-grid.two-col { grid-template-columns: minmax(0, 1fr); }
+  .roar-side { margin-inline: -16px; }
 }
