@@ -25,18 +25,25 @@ window.TRAINING_LESSON = {
             { text: "Move a heavy load a short way and hold it there", bin: 2, why: "Slow, strong and hard to push back." },
             { text: "Push an intake out a short way and pull it in quickly", bin: 1, why: "Simple and direct in both directions." }
           ], explain: "Think about distance, speed, load and what happens when the power goes off." },
+        { type: "image", src: "5041/ursula-elevator.jpg", alt: "CAD of our 2025 robot with its elevator low and high. A red stage slides up out of black uprights", caption: "Ursula, our 2025 robot, drawn low and high from our CAD. The black uprights stay still, the red stage slides up them, and the gray carriage slides up the red stage." },
+        { type: "question", id: "kinds-2", prompt: "Look at the high position. Part of the red stage is still inside the black uprights. Why?",
+          options: [
+            { text: "The overlap keeps the stage straight and strong", correct: true },
+            { text: "The motor wasn't strong enough to lift it all the way", why: "It's a drawing. The overlap is on purpose." },
+            { text: "It leaves room for a third stage", why: "It has nothing to do with that." }
+          ], explain: "In the CAD, more than 10 inches still overlap. Pull it out too far, and it wobbles and jams." },
         { type: "text", html: "<h3>Two ways to rig stages</h3>" },
         { type: "cards", items: [
           { title: "Continuous", html: "One long line runs through all the stages. Stages may not move in the same order each time. The line moves farther, and the load on it is lower." },
           { title: "Cascade", html: "Each stage pulls the next one, so all the stages move <strong>together</strong>. It's quicker, but the first line carries more load." }
         ] },
-        { type: "question", id: "kinds-2", prompt: "In a two-stage cascade lift, the first stage goes up 10 inches. How far does the carriage on the next stage go up?",
+        { type: "question", id: "kinds-3", prompt: "In a two-stage cascade lift, the first stage goes up 10 inches. How far does the carriage on the next stage go up?",
           options: [
             { text: "About 20 inches", correct: true },
             { text: "About 10 inches", why: "It moves 10 with the stage, and 10 more along it." },
             { text: "About 5 inches", why: "It gains distance. It doesn't lose it." }
           ], explain: "Each stage adds its own travel. The cost is more load on the drive." },
-        { type: "question", id: "kinds-3", prompt: "You've found a good rigging diagram online. What do you do before cutting the line?",
+        { type: "question", id: "kinds-4", prompt: "You've found a good rigging diagram online. What do you do before cutting the line?",
           options: [
             { text: "Trace every section, and check that it moves the right way", correct: true },
             { text: "Copy it exactly, since it worked for them", why: "Your stages and pulleys may not match theirs." },

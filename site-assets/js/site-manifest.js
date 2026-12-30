@@ -58,6 +58,14 @@ window.TRAINING_SITE_MANIFEST = {
     },
     {
       "program": "FRC",
+      "slug": "swerve-drive",
+      "title": "Swerve Drive",
+      "description": "How a swerve robot moves, what's inside a module, gear ratios, steering and match checks.",
+      "category": "Robot Design",
+      "path": "FRC-trainings/modules/swerve-drive.html"
+    },
+    {
+      "program": "FRC",
       "slug": "flywheel-shooters",
       "title": "FRC Flywheel Shooters",
       "description": "One wheel or two, compression, speed and angle, recovery, and working safely around fast wheels.",
