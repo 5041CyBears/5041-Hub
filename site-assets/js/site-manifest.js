@@ -4,7 +4,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "frc-introduction",
       "title": "What is FIRST Robotics Competition?",
-      "description": "An overview of the FRC program, its structure, and its values.",
+      "description": "What FRC is, how a match and a season work, who does what on the team, and FIRST Core Values.",
       "category": "Foundations",
       "path": "FRC-trainings/modules/frc-introduction.html"
     },
@@ -28,7 +28,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "general-robot-design",
       "title": "General Robot Design",
-      "description": "Design process, CAD, load paths, strength, stiffness, weight distribution, impact preparation, and repair access.",
+      "description": "The 5041 design process, CAD habits, how loads travel, and designing for repair.",
       "category": "Robot Design",
       "path": "FRC-trainings/modules/general-robot-design.html"
     },
@@ -44,7 +44,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "gearing",
       "title": "Gearing and Gearboxes",
-      "description": "The basics of gearing, use cases in FRC, and gearbox creation.",
+      "description": "Gear ratios, speed and torque, gearbox stages, and fixing gears that grind.",
       "category": "Robot Design",
       "path": "FRC-trainings/modules/gearing.html"
     },
@@ -52,7 +52,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "belts-chains",
       "title": "Belts, Chains, and Custom Pulleys",
-      "description": "Timing belts, roller chain, ratios, center distance, tensioning, troubleshooting, and designing 3D-printed custom pulleys for 3 mm and 5 mm belt systems.",
+      "description": "Choosing belt or chain, matching pitch, planning tension, printed pulleys, and fixing skips.",
       "category": "Robot Design",
       "path": "FRC-trainings/modules/belts-chains.html"
     },
@@ -60,25 +60,23 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "flywheel-shooters",
       "title": "FRC Flywheel Shooters",
-      "description": "Design, physics, feeding, control, testing, and troubleshooting for reliable FRC flywheel shooters.",
+      "description": "One wheel or two, compression, speed and angle, recovery, and working safely around fast wheels.",
       "category": "Robot Design",
-      "path": "FRC-trainings/modules/flywheel-shooters.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/flywheel-shooters.html"
     },
     {
       "program": "FRC",
       "slug": "linear-motion-elevators",
       "title": "FRC Linear Motion & Elevators",
-      "description": "Linear mechanisms, elevator structure and rigging, force/speed calculations, sensing, motion profiles, gravity compensation, safety, and troubleshooting.",
+      "description": "Elevators and slides, rigging, binding, speed and force, limits, and safe service.",
       "category": "Robot Design",
-      "path": "FRC-trainings/modules/linear-motion-elevators.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/linear-motion-elevators.html"
     },
     {
       "program": "FRC",
       "slug": "electronics",
       "title": "Electronics, Sensors, and Wiring",
-      "description": "Power layout, wire routing, labeling, protection, motor controllers, sensors, and inspection-ready wiring.",
+      "description": "The power path, wire and breaker sizes, crimps, routing, labels, sensors, and troubleshooting.",
       "category": "Robot Design",
       "path": "FRC-trainings/modules/electronics.html"
     },
@@ -86,19 +84,17 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "frc-software-tools",
       "title": "FRC Software & Programming Tools",
-      "description": "An overview of the software used to develop, deploy, operate, configure, diagnose, and maintain an FRC robot, with a focus on the 2027 Systemcore control system and WPILib VS Code workflow.",
+      "description": "Which tool does which job, setting up a computer, deploying safely, dashboards, logs, and connection problems.",
       "category": "Programming",
-      "path": "FRC-trainings/modules/frc-software-tools.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/frc-software-tools.html"
     },
     {
       "program": "FRC",
       "slug": "command-based-java",
       "title": "FRC Command-Based Java Architecture",
-      "description": "Java-focused WPILib command-based architecture: subsystems, commands, requirements, triggers, scheduling, composition, RobotContainer, and maintainable robot code.",
+      "description": "Subsystems, commands, requirements, triggers, and building routines from small steps.",
       "category": "Programming",
-      "path": "FRC-trainings/modules/command-based-java.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/command-based-java.html"
     },
     {
       "program": "FRC",
@@ -112,16 +108,15 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "vision-targeting",
       "title": "FRC Vision Systems & Targeting",
-      "description": "FRC camera pipelines, PhotonVision/AprilTags, calibration, latency, pose fusion, target geometry, shooter/drive targeting, logging, and robust failure handling.",
+      "description": "When to use a camera, reading AprilTags, calibration, and small, safe movements.",
       "category": "Programming",
-      "path": "FRC-trainings/modules/vision-targeting.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/vision-targeting.html"
     },
     {
       "program": "FRC",
       "slug": "web-design-basics",
       "title": "Web Design",
-      "description": "Creation of web applications, web pages, and other web based tools using HTML, CSS, and JavaScript.",
+      "description": "HTML, CSS and JavaScript with a live editor, plus debugging and accessible pages.",
       "category": "Programming",
       "path": "FRC-trainings/modules/web-design-basics.html"
     },
@@ -129,7 +124,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "judging",
       "title": "Talking to Judges",
-      "description": "How to talk to judges in the pits.",
+      "description": "Claim, evidence and result, sharing the conversation, and matching stories to awards.",
       "category": "Team Operations",
       "path": "FRC-trainings/modules/judging.html"
     },
@@ -146,16 +141,15 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "submitted-awards",
       "title": "Submitted Awards",
-      "description": "FIRST Impact Award, FIRST Leadership Award, Woodie Flowers Award, submission writing, evidence, and interview preparation.",
+      "description": "Impact, Leadership and Woodie Flowers: evidence, writing, deadlines and the interview.",
       "category": "Team Operations",
-      "path": "FRC-trainings/modules/submitted-awards.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/submitted-awards.html"
     },
     {
       "program": "FRC",
       "slug": "media",
       "title": "Media Creation",
-      "description": "Best practices for media creation, use of the style guide, and outreach documentation.",
+      "description": "The 5041 look, photo privacy, planning event coverage, and posts that everyone can use.",
       "category": "Team Operations",
       "path": "FRC-trainings/modules/media.html"
     },
@@ -163,16 +157,15 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "fundraising",
       "title": "Fundraising",
-      "description": "How to help with fundraising, talking to sponsors, and supporting fiscal goals of the program.",
+      "description": "What the team spends money on, who can approve a promise, how to ask, and how to thank.",
       "category": "Team Operations",
-      "path": "FRC-trainings/modules/fundraising.html",
-      "comingSoon": true
+      "path": "FRC-trainings/modules/fundraising.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-foundations",
       "title": "What is FIRST Tech Challenge?",
-      "description": "An overview of the FTC program, its structure, and its values.",
+      "description": "What FTC is, what happens at an event, the Iowa season, and FIRST Core Values.",
       "category": "Foundations",
       "path": "FTC-training/modules/ftc-foundations.html"
     },
@@ -196,7 +189,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-drivetrain",
       "title": "Drivetrain Basics",
-      "description": "Common FTC drivetrains with a focus on differential/tank drives and mecanum drives.",
+      "description": "Matching the drivetrain to the game, tank or mecanum, speed and force, and testing.",
       "category": "Robot Design",
       "path": "FTC-training/modules/ftc-drivetrain.html"
     },
@@ -204,91 +197,81 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-electronics-wiring",
       "title": "FTC Electronics & Wiring",
-      "description": "Control Hub, Expansion Hub, configuration, wiring, sensors, USB, power reliability, and electrical troubleshooting.",
+      "description": "Hubs, ports and names, wiring that lasts, and finding a problem without guessing.",
       "category": "Robot Design",
-      "path": "FTC-training/modules/ftc-electronics-wiring.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-electronics-wiring.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-motors-servos-motion",
       "title": "FTC Motors, Servos & Motion Hardware",
-      "description": "Choosing and using DC motors, servos, encoders, gearing, mechanical advantage, and motion hardware.",
+      "description": "Choosing motors and servos, gear ratios, encoders, and avoiding stalls.",
       "category": "Robot Design",
-      "path": "FTC-training/modules/ftc-motors-servos-motion.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-motors-servos-motion.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-mechanism-design",
       "title": "FTC Mechanism Design",
-      "description": "Designing intakes, claws, arms, transfers, passive guides, and reliable game-piece mechanisms.",
+      "description": "Following the game piece, rollers, claws, arms and guides, fair tests, and clearing jams.",
       "category": "Robot Design",
-      "path": "FTC-training/modules/ftc-mechanism-design.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-mechanism-design.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-java-foundations",
       "title": "FTC Java Programming Foundations",
-      "description": "FTC SDK and Java foundations using TeamCode, LinearOpMode, hardwareMap, telemetry, gamepads, and clean code structure.",
+      "description": "Inside an OpMode, variables, decisions, loops, methods, and reading errors.",
       "category": "Programming",
-      "path": "FTC-training/modules/ftc-java-foundations.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-java-foundations.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-teleop-programming",
       "title": "FTC TeleOp Programming",
-      "description": "Driver-friendly TeleOp programming with deadbands, toggles, edge detection, states, interlocks, and recovery controls.",
+      "description": "Driving code, deadbands and curves, one press for one action, limits, and driver feedback.",
       "category": "Programming",
-      "path": "FTC-training/modules/ftc-teleop-programming.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-teleop-programming.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-autonomous-programming",
       "title": "FTC Autonomous Programming",
-      "description": "Encoders, IMU heading, state-based autonomous routines, timeouts, localization, pathing, and repeatable testing.",
+      "description": "Planning a routine, encoders and the IMU, time limits, state machines, and test data.",
       "category": "Programming",
-      "path": "FTC-training/modules/ftc-autonomous-programming.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-autonomous-programming.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-vision-apriltags",
       "title": "FTC Vision & AprilTags",
-      "description": "VisionPortal, AprilTags, camera setup, calibration, transforms, targeting, pose quality, and vision fallbacks.",
+      "description": "When to use a camera, reading AprilTags, calibration, and small, safe movements.",
       "category": "Programming",
-      "path": "FTC-training/modules/ftc-vision-apriltags.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-vision-apriltags.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-engineering-portfolio",
       "title": "FTC Engineering Portfolio",
-      "description": "Practical engineering-portfolio documentation, evidence, iteration, tradeoffs, data, and award-ready organization.",
+      "description": "This season's rules, showing your thinking, team evidence, and pages judges can read fast.",
       "category": "Team Operations",
-      "path": "FTC-training/modules/ftc-engineering-portfolio.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-engineering-portfolio.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-judging-pit-interviews",
       "title": "FTC Judging & Pit Interviews",
-      "description": "Practical FTC judging preparation, structured interviews, pit conversations, evidence, Q&A, and student ownership.",
+      "description": "How the interview works, claim, evidence and result, and matching stories to awards.",
       "category": "Team Operations",
-      "path": "FTC-training/modules/ftc-judging-pit-interviews.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-judging-pit-interviews.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-competition-readiness",
       "title": "FTC Competition Readiness",
-      "description": "Inspection, batteries, pit organization, software backups, match turnaround, spares, roles, and event change control.",
+      "description": "Packing, inspection, a calm pit, getting to matches, and looking after people.",
       "category": "Team Operations",
-      "path": "FTC-training/modules/ftc-competition-readiness.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-competition-readiness.html"
     },
     {
       "program": "FTC",
@@ -302,28 +285,25 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-linear-slides-elevators",
       "title": "FTC Linear Slides & Elevators",
-      "description": "Linear slides, elevator rigging, alignment, racking, spools, homing, limits, gravity control, and serviceability.",
+      "description": "Slides and lifts, rigging, binding, speed and force, limits, and safe service.",
       "category": "Robot Design",
-      "path": "FTC-training/modules/ftc-linear-slides-elevators.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-linear-slides-elevators.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-scouting-strategy",
       "title": "FTC Scouting & Match Strategy",
-      "description": "FTC scouting, match planning, metrics, reliability, autonomous compatibility, role fit, and evidence-based strategy.",
+      "description": "Collecting useful data, reading the numbers, match plans, and picking partners.",
       "category": "Team Operations",
-      "path": "FTC-training/modules/ftc-scouting-strategy.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-scouting-strategy.html"
     },
     {
       "program": "FTC",
       "slug": "ftc-reliability-maintainability",
       "title": "FTC Reliability & Maintainability",
-      "description": "Retention, serviceability, preventive inspection, risk prioritization, root-cause analysis, and competition reliability.",
+      "description": "Finding weak spots, fixing causes, designing for quick repairs, and repair logs.",
       "category": "Robot Design",
-      "path": "FTC-training/modules/ftc-reliability-maintainability.html",
-      "comingSoon": true
+      "path": "FTC-training/modules/ftc-reliability-maintainability.html"
     }
   ],
   "resources": [
