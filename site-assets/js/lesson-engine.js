@@ -212,10 +212,62 @@
       window.LessonWidgets[b.name](box, { el, program });
       return box;
     },
+    calc: (b) => calcBlock(b),
+    tryit: (b) => tryBlock(b),
     question: (b, done) => questionBlock(b, done),
     sort: (b, done) => sortBlock(b, done),
     order: (b, done) => orderBlock(b, done)
   };
+
+  /* ---------- Things to try (not graded) ---------- */
+
+  const tryShell = (title) => el("div", { class: "lesson-check lesson-widget" }, el("p", { class: "lesson-check-tag" }, "Try it"), el("h3", {}, title));
+
+  // Sliders feed the values v into each output's calc(v) and into say(v).
+  function calcBlock(block) {
+    const box = tryShell(block.title);
+    const values = {};
+    const outputs = block.outputs.map((o) => ({ ...o, node: el("strong") }));
+    const verdict = el("p", { class: "widget-verdict", role: "status" });
+    const update = () => {
+      for (const o of outputs) {
+        const result = o.calc(values);
+        o.node.textContent = typeof result === "number" ? result.toLocaleString([], { maximumFractionDigits: o.digits ?? 0 }) + (o.unit ? " " + o.unit : "") : result;
+      }
+      if (block.say) verdict.textContent = block.say(values);
+    };
+    const sliders = block.inputs.map((input) => {
+      values[input.id] = input.value;
+      const id = "calc-" + Math.random().toString(36).slice(2);
+      const shown = (v) => v + (input.unit ? " " + input.unit : "");
+      const out = el("output", { for: id }, shown(input.value));
+      return el("div", { class: "widget-slider" }, el("label", { for: id }, input.label),
+        el("input", { type: "range", id, min: input.min, max: input.max, step: input.step, value: input.value, oninput: (event) => {
+          values[input.id] = Number(event.target.value);
+          out.textContent = shown(values[input.id]);
+          update();
+        } }), out);
+    });
+    box.append(el("p", { html: block.intro }), ...sliders,
+      el("div", { class: "widget-readouts" }, outputs.map((o) => el("div", { class: "widget-readout" }, el("span", {}, o.label), o.node))),
+      ...(block.say ? [verdict] : []), ...(block.note ? [el("p", { class: "lesson-hint", html: block.note })] : []));
+    update();
+    return box;
+  }
+
+  // An editor with a live preview. The preview is sandboxed away from this page.
+  function tryBlock(block) {
+    const box = tryShell(block.title);
+    const id = "try-" + Math.random().toString(36).slice(2);
+    const editor = el("textarea", { id, class: "lesson-editor", spellcheck: "false", rows: Math.min(18, block.start.split("\n").length + 2) });
+    editor.value = block.start;
+    const preview = el("iframe", { class: "lesson-preview", title: "Preview", sandbox: "allow-scripts" });
+    const run = () => { preview.srcdoc = editor.value; };
+    box.append(el("p", { html: block.intro }), el("label", { for: id }, "Your code"), editor,
+      el("div", { class: "lesson-actions" }, button("Run", run), button("Start over", () => { editor.value = block.start; run(); }, "secondary")), preview);
+    run();
+    return box;
+  }
 
   /* ---------- Activities ---------- */
 

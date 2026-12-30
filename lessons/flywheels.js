@@ -1,0 +1,235 @@
+// Flywheel Shooters (FRC)
+window.TRAINING_LESSON = {
+  certificateTitle: "FRC Flywheel Shooters",
+  goals: [
+    "Choose between one flywheel and two.",
+    "Tune compression, wheel speed and angle with tests.",
+    "Explain why shots drop, and how to recover faster.",
+    "Know when the robot is ready to shoot.",
+    "Work safely around fast wheels."
+  ],
+
+  lessons: [
+    {
+      id: "parts", title: "How a flywheel shoots", minutes: 5,
+      blocks: [
+        { type: "text", html: "<p>A flywheel is a fast, heavy wheel. It grabs the game piece, speeds it up and lets go. Every shot takes some energy out of the wheel, so it slows down for a moment.</p>" },
+        { type: "image", src: "5041/kuruk-shooters.jpg", alt: "Two flywheel shooters side by side on our 2026 robot, with curved black hoods", caption: "Kuruk had two shooters side by side. Each had wheels and a curved hood that we printed." },
+        { type: "cards", items: [
+          { title: "One wheel and a hood", html: "The piece rolls between the wheel and a curved backplate. Simple, and it adds backspin." },
+          { title: "Two wheels", html: "A wheel on each side. Less spin, and the two speeds can be set separately." },
+          { title: "Feeder", html: "Pushes the piece into the wheel the same way each time." },
+          { title: "Hood", html: "Sets the launch angle. It can be fixed or adjustable." }
+        ] },
+        { type: "sort", id: "parts-1", prompt: "One wheel or two?", bins: ["One wheel", "Two wheels"],
+          items: [
+            { text: "Adds backspin that steadies the shot", bin: 0, why: "The piece rolls along the hood." },
+            { text: "Can add side spin by running one wheel faster", bin: 1, why: "You set each side's speed." },
+            { text: "Fewer moving parts to keep in tune", bin: 0, why: "There's only one wheel to control." },
+            { text: "Grips the piece evenly from both sides", bin: 1, why: "Neither side drags along a hood." }
+          ], explain: "Neither one is best for every game. The game piece decides." },
+        { type: "question", id: "parts-2", prompt: "One flywheel's surface moves at 60 ft/s, and the piece rolls along a fixed hood. About how fast does the piece leave?",
+          options: [
+            { text: "About half as fast, or 30 ft/s", correct: true },
+            { text: "The full 60 ft/s", why: "One side touches a hood that isn't moving." },
+            { text: "Twice as fast, or 120 ft/s", why: "It can't go faster than the wheel pushing it." }
+          ], explain: "One side moves at 60 and the other at 0, so the middle moves at 30. With two wheels at 60, it leaves close to 60." }
+      ]
+    },
+    {
+      id: "tune", title: "Compression, speed and angle", minutes: 7,
+      blocks: [
+        { type: "cards", items: [
+          { title: "Compression", html: "How much the piece is squeezed. Too little, and it slips. Too much, and it jams or tears." },
+          { title: "Speed", html: "How fast the wheel's surface moves." },
+          { title: "Angle", html: "How high the shot goes. Steeper is safer from close. Flatter reaches farther." }
+        ] },
+        { type: "calc", title: "Wheel surface speed",
+          intro: "The surface speed of the wheel sets how fast the piece can leave.",
+          inputs: [
+            { id: "d", label: "Wheel diameter", min: 2, max: 6, step: 0.5, value: 4, unit: "in" },
+            { id: "r", label: "Wheel speed", min: 500, max: 6000, step: 100, value: 3000, unit: "RPM" }
+          ],
+          outputs: [
+            { label: "Surface speed", unit: "ft/s", digits: 1, calc: (v) => Math.PI * v.d * v.r / 720 },
+            { label: "Best exit speed, one wheel", unit: "ft/s", digits: 1, calc: (v) => Math.PI * v.d * v.r / 1440 }
+          ],
+          say: () => "Real shots are slower, because the piece slips a little.",
+          note: "Check the wheel's top safe speed with the company that makes it. Some wheels grow or come apart when they spin too fast." },
+        { type: "image", src: "5041/shooter-prototype.jpg", alt: "A shooter layout on paper with a wheel, rollers and a curved hood", caption: "Before we cut anything, we laid out Kuruk's shooter on paper with real wheels." },
+        { type: "question", id: "tune-1", prompt: "Why lay it out on paper with real wheels first?",
+          options: [
+            { text: "You can move a wheel in seconds and check the compression", correct: true },
+            { text: "It's what the judges want to see", why: "They like it, but that isn't why." },
+            { text: "You don't need CAD after that", why: "You still do. Now you know what to draw." }
+          ], explain: "Paper is the cheapest prototype there is." },
+        { type: "order", id: "tune-2", prompt: "Tune a new shooter.",
+          steps: [
+            "Add a guard and safety glasses for everyone",
+            "Feed the pieces the same way every time",
+            "Try a few compressions at one speed",
+            "Pick the most consistent one",
+            "Then change the speed and angle for each distance",
+            "Write down what worked"
+          ],
+          hint: "Make it safe, then make it consistent, then make it accurate.", explain: "Change one thing at a time. Shoot at least ten each time." },
+        { type: "question", id: "tune-3", prompt: "Your shots land in a tight group, but 2 feet short. What do you change?",
+          options: [
+            { text: "A little more speed or angle", correct: true },
+            { text: "The compression", why: "The group is tight, so the grip is already good." },
+            { text: "The feeder", why: "It's feeding the same way each time." }
+          ], explain: "Tight but off target is easy to fix. Spread out is the hard problem." },
+        { type: "question", id: "tune-4", prompt: "Your shots land everywhere. What do you look at first?",
+          options: [
+            { text: "Whether each piece goes in the same way, at the same wheel speed", correct: true },
+            { text: "The aim", why: "You can't aim something that isn't consistent." },
+            { text: "The launch angle", why: "It didn't change from one shot to the next." }
+          ], explain: "Same feed, same speed, same grip. Then aim." }
+      ]
+    },
+    {
+      id: "recover", title: "Recovery and “ready”", minutes: 6,
+      blocks: [
+        { type: "text", html: "<p>After each shot, the wheel slows down. <strong>Recovery</strong> is getting back to speed. If the next piece goes in too soon, it falls short.</p>" },
+        { type: "cards", items: [
+          { title: "More inertia", html: "A heavier wheel slows down less. But it takes longer to spin up." },
+          { title: "More power", html: "Brings the speed back sooner. Uses more current." },
+          { title: "Better control", html: "<strong>Feedforward</strong> gives about the right voltage. <strong>Feedback</strong> fixes the rest." }
+        ] },
+        { type: "question", id: "recover-1", prompt: "You fire three fast. The first goes in, and the other two fall short. What's the best fix in code?",
+          options: [
+            { text: "Wait until the wheel is back at speed before you feed", correct: true },
+            { text: "Set a much higher speed for all three", why: "The first one would go long." },
+            { text: "Feed them faster, before the wheel slows down", why: "The wheel slows on each shot, so it gets worse." }
+          ], explain: "Let the sensor decide, not a timer." },
+        { type: "question", id: "recover-2", prompt: "Which “ready to shoot” check is best?",
+          options: [
+            { text: "Wheel at speed, aimed, and both steady for a moment", correct: true },
+            { text: "The wheel has been on for 2 seconds", why: "A low battery may need longer." },
+            { text: "The driver thinks that it sounds right", why: "It's hard to hear in a loud arena." }
+          ], explain: "“At speed” should be a range, such as within 50 RPM. It'll never be perfect." },
+        { type: "code", code: "// The idea, in plain code\nboolean atSpeed = Math.abs(targetRpm - measuredRpm) < 50;\nboolean ready   = atSpeed && aimed;\n\nif (ready) {\n  feeder.run();\n}" },
+        { type: "sort", id: "recover-3", prompt: "What does it help most?", bins: ["Recovery", "Accuracy at a distance"],
+          items: [
+            { text: "Adding weight to the wheel", bin: 0, why: "It slows down less on each shot." },
+            { text: "An adjustable hood", bin: 1, why: "You can change the arc." },
+            { text: "A table of speeds for each distance", bin: 1, why: "The robot picks the right shot." },
+            { text: "Good feedforward and feedback", bin: 0, why: "The speed comes back quickly." }
+          ], explain: "Fix recovery first. A table of speeds only works if the wheel reaches them." }
+      ]
+    },
+    {
+      id: "safe", title: "Safety and service", minutes: 4,
+      blocks: [
+        { type: "note", warning: true, title: "A flywheel keeps spinning after you turn it off", html: "<p>Wait until it has stopped completely. Then unplug the battery before you reach in.</p>" },
+        { type: "list", title: "Before you test", items: [
+          "Everyone nearby wears safety glasses.",
+          "Nobody stands in front of the shooter, or in line with the edge of the wheel.",
+          "There's a guard around fast wheels.",
+          "One person is ready to disable, and says “shooting!” out loud.",
+          "You start slow, and listen for wobble."
+        ] },
+        { type: "question", id: "safe-1", prompt: "At 4,000 RPM the shooter begins to shake, and it didn't yesterday. What do you do?",
+          options: [
+            { text: "Stop, and check the wheel, screws and bearings", correct: true },
+            { text: "Go faster to get past the shaking", why: "If something is coming loose, more speed makes it worse." },
+            { text: "Finish the test, then write it down", why: "A loose wheel can come apart at speed." }
+          ], explain: "New noise or shaking means stop." },
+        { type: "question", id: "safe-2", prompt: "A piece is stuck against the wheel. The robot is disabled, but the wheel is still turning. What next?",
+          options: [
+            { text: "Wait until it stops, unplug the battery, then clear it", correct: true },
+            { text: "Slow the wheel with a gloved hand", why: "It can pull your glove in." },
+            { text: "Run the feeder backward to push it out", why: "Good idea on the field, but not while hands are close." }
+          ], explain: "Disabled isn't the same as stopped." },
+        { type: "links", title: "Go deeper", items: [
+          { text: "WPILib: tuning a flywheel", url: "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html" },
+          { text: "ReCalc flywheel calculator", url: "https://www.reca.lc/" }
+        ] }
+      ]
+    }
+  ],
+
+  finalCheck: {
+    ask: 10,
+    questions: [
+      { id: "f1", lesson: "parts", prompt: "What does the hood do?",
+        options: [
+          { text: "Guides the piece and sets the angle", correct: true },
+          { text: "Adds extra power to each shot", why: "It doesn't move. It adds friction, if anything." },
+          { text: "Cools the motor", why: "That isn't its job." }
+        ], explain: "It's the other half of a one-wheel shooter." },
+      { id: "f2", lesson: "parts", prompt: "What's an advantage of two flywheels?",
+        options: [
+          { text: "You can set each side's speed", correct: true },
+          { text: "They use only one motor's worth of power", why: "They usually need more." },
+          { text: "They never need tuning", why: "They need it on both sides." }
+        ], explain: "Different speeds put side spin on the piece." },
+      { id: "f3", lesson: "parts", prompt: "Why does a flywheel slow down when it shoots?",
+        options: [
+          { text: "It gives some of its energy to the piece", correct: true },
+          { text: "The battery cuts off for a moment to rest", why: "The voltage may dip, but that isn't the main cause." },
+          { text: "The code tells it to", why: "The code is trying to keep the speed up." }
+        ], explain: "The energy has to come from somewhere." },
+      { id: "f4", lesson: "tune", prompt: "What happens with too little compression?",
+        options: [
+          { text: "The piece slips, and shots vary", correct: true },
+          { text: "The piece tears", why: "That's too much compression." },
+          { text: "The wheel spins too slowly to shoot", why: "It'll spin freely. It just can't grip." }
+        ], explain: "It has to grip without crushing." },
+      { id: "f5", lesson: "tune", prompt: "Your group is tight but lands to the left every time. What do you adjust?",
+        options: [
+          { text: "The aim", correct: true },
+          { text: "The compression", why: "It's consistent already." },
+          { text: "The wheel's weight", why: "That's about recovery." }
+        ], explain: "Consistent errors are easy to correct." },
+      { id: "f6", lesson: "tune", prompt: "How many shots should you take before you judge a setting?",
+        options: [
+          { text: "At least ten", correct: true },
+          { text: "One good one", why: "It could be luck." },
+          { text: "As many as it takes to get one in", why: "That tells you how lucky you are." }
+        ], explain: "Look at the whole group." },
+      { id: "f7", lesson: "recover", prompt: "What does a heavier flywheel do?",
+        options: [
+          { text: "Slows down less per shot, but spins up slower", correct: true },
+          { text: "Spins up faster and slows down less", why: "More weight takes longer to spin up." },
+          { text: "Shoots pieces twice as fast", why: "The speed depends on RPM, not on weight." }
+        ], explain: "It stores more energy." },
+      { id: "f8", lesson: "recover", prompt: "When should the feeder run?",
+        options: [
+          { text: "When the wheel is at speed and the robot is aimed", correct: true },
+          { text: "As soon as the driver presses shoot", why: "The wheel may not be ready." },
+          { text: "Exactly one second after the wheel starts to spin", why: "The time changes with the battery." }
+        ], explain: "Use a sensor." },
+      { id: "f9", lesson: "recover", prompt: "What does feedforward do for a flywheel?",
+        options: [
+          { text: "Gives the voltage that should hold the speed", correct: true },
+          { text: "Pushes the piece into the wheel", why: "That's the feeder." },
+          { text: "Measures the speed and fixes small errors", why: "That's feedback." }
+        ], explain: "Feedforward does most of the work. Feedback cleans up." },
+      { id: "f10", lesson: "recover", prompt: "Why use a range for “at speed”?",
+        options: [
+          { text: "The speed always moves around a little", correct: true },
+          { text: "The motor can't be measured", why: "It can." },
+          { text: "It makes the shot go farther each time", why: "It doesn't." }
+        ], explain: "Too narrow, and it never says ready. Too wide, and shots miss." },
+      { id: "f11", lesson: "safe", prompt: "You've disabled the robot. Can you reach into the shooter?",
+        options: [
+          { text: "Not until it has stopped and the battery is unplugged", correct: true },
+          { text: "Yes, because a disabled robot can't move anything", why: "The wheel can spin for many seconds." },
+          { text: "Yes, with gloves", why: "Gloves can get caught." }
+        ], explain: "Stopped and unplugged." },
+      { id: "f12", lesson: "safe", prompt: "Where is it safe to stand during a test?",
+        options: [
+          { text: "Behind or beside it, away from the line of the wheel's edge", correct: true },
+          { text: "In front, but far away", why: "It may shoot farther than you think." },
+          { text: "Right next to the wheel, so that you can hear any problems", why: "A loose part could hit you." }
+        ], explain: "Things fly off along the edge of the wheel." },
+      { id: "f13", lesson: "safe", prompt: "Which test speed comes first?",
+        options: [
+          { text: "A slow one", correct: true },
+          { text: "Full speed, to find problems early", why: "You'd find them the dangerous way." },
+          { text: "Whatever the last game used", why: "The shooter is different." }
+        ], explain: "Work up in steps." }
+    ]
+  }
+};

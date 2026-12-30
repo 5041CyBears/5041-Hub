@@ -10,7 +10,7 @@ A module is one content file in `lessons/`. You write the words and questions.
 - **Questions about decisions**, not definitions. Use situations from our shop.
 - **Wrong answers that sound reasonable.** Each needs a `why` that teaches something.
 - **Answers of similar length.** If the longest one is always right, students notice.
-- **A final question pool** of at least 15, with some from every lesson. Each try draws 10.
+- **A final question pool** of at least 13, with some from every lesson. Each try draws 10.
 
 ## Make a new module
 
@@ -37,6 +37,8 @@ Every lesson has a list of `blocks`, shown in order.
 | `code` | A code sample | `code` |
 | `links` | A list of links | `items: [{ text, url }]`, or `file` for `shared/assets/`, or `page` for our site |
 | `widget` | An interactive lab | `name` (from `lesson-widgets.js`), `title` |
+| `calc` | Sliders that work out an answer | `title`, `intro`, `inputs`, `outputs`, `say`, `note` (example below) |
+| `tryit` | A small HTML editor with a preview | `title`, `intro`, `start` (the starting code) |
 | `question` | Multiple choice | `id`, `prompt`, `options`, `explain`, `multi: true` for more than one answer |
 | `sort` | Sort into groups | `id`, `prompt`, `bins`, `items: [{ text, bin, why }]`, `explain` |
 | `order` | Put steps in order | `id`, `prompt`, `steps` (in the right order), `hint`, `explain` |
@@ -52,10 +54,30 @@ In a `sort`, `bin` counts from 0. The engine mixes the order of answers, items a
   explain: "No guard means no use until it's fixed." }
 ```
 
+A `calc` block isn't graded. `v` holds the slider values by `id`:
+
+```js
+{ type: "calc", title: "Find the ratio",
+  inputs: [
+    { id: "a", label: "Driver gear", min: 12, max: 60, step: 1, value: 20, unit: "teeth" },
+    { id: "b", label: "Driven gear", min: 12, max: 80, step: 1, value: 60, unit: "teeth" }
+  ],
+  outputs: [{ label: "Ratio", unit: ": 1", digits: 2, calc: (v) => v.b / v.a }],
+  say: (v) => v.b > v.a ? "Slower and stronger." : "Faster and weaker." }
+```
+
+Titles, labels and link text are plain text. HTML tags only work in `html`, `prompt`, `explain`,
+`why`, options, items and steps.
+
+## Look
+
+Follow the 5041 Style Guide: Red Berry `#980000`, black, gray and white, with sharp corners.
+`lesson.css` already does this, so don't add colors or fonts in a lesson.
+
 ## FRC and FTC from one file
 
 Add `only: "FRC"` or `only: "FTC"` to a block, card, list item or question to show it in
-one program. Safety, Team Culture and PID work this way.
+one program. Safety, Team Culture, PID, Judging and Linear Motion work this way.
 
 ## Rules to keep
 
@@ -64,3 +86,21 @@ one program. Safety, Team Culture and PID work this way.
 - Final questions need a `lesson` that matches a lesson `id`.
 - Every image needs `alt` text that says what it shows.
 - Say where facts come from in a comment at the top. Check safety content with a mentor.
+
+## Check these every season
+
+| When | File | What changes |
+| --- | --- | --- |
+| September | `ftc-foundations.js`, `ftc-portfolio.js`, `judging.js` | FTC game, Iowa dates, portfolio and interview rules |
+| October | `awards.js` | FRC award deadlines and character limits |
+| January | `frc-introduction.js`, `electronics.js` | FRC game, wire and breaker rules |
+| January | `frc-tools.js`, `command-based.js`, `frc-vision.js` | WPILib versions, tools and code samples |
+| Each fall | `ftc-a301.js`, `ftc-motors-servos.js` | FTC control system rules, A301 prices and ratios |
+| Each summer | `fundraising.js` | Budget and fundraising totals, from the annual report |
+| When 37123's code changes | `ftc-turret.js`, `ftc-vision.js`, `ftc-electronics.js` | Limits, gains and port map |
+| When the handbook changes | `safety.js`, `team-culture.js`, `fundraising.js`, `media.js` | Training, ROAR, money and photo rules |
+
+## Photos
+
+Put team photos in `shared/assets/5041/`. Crop to the mechanism, leave faces out unless there's a
+photo release, keep them under 300 KB, and save a fresh copy so the phone's location data is gone.

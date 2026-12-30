@@ -2,8 +2,8 @@
 
 > **Making a new module? Use the lesson format.** See `LESSON-AUTHORING-GUIDE.md`.
 > You write lessons and questions in one content file, and the shared engine handles
-> saving, grading, certificates and phone layout. The notes below describe the
-> older modules that haven't moved yet.
+> saving, grading, certificates and phone layout. The notes below describe
+> the one page that still uses the old format, FRC Scouting.
 
 This site keeps the original Reveal-style `<section>` module structure, but it is displayed as vertically scrolling documentation instead of a slide deck.
 
@@ -52,7 +52,7 @@ FRC and FTC modules currently live two folders below the site root, so they shou
 
 ```html
 <link rel="stylesheet" href="../../site-assets/css/docs-site.css">
-<link rel="stylesheet" href="../../site-assets/css/docs-module.css">
+<link rel="stylesheet" href="../../site-assets/css/native-module.css">
 <script src="../../site-assets/js/reveal-compat.js"></script>
 ```
 

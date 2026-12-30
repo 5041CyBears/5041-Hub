@@ -1,9 +1,9 @@
 // Safety & Pit Readiness, shared by FRC and FTC.
 // Sources: FIRST Safety Manual (Oct 2025), 5041 Safety Agreement, 5041 battery
-// cleanup instructions, 5041 tool posters. Update this file when those change.
+// cleanup instructions, 5041 tool posters, Program Handbook 2026-27 section 8. Update this file when those change.
 window.TRAINING_LESSON = {
   certificateTitle: { FRC: "FRC Safety & Pit Readiness", FTC: "FTC Safety & Pit Readiness" },
-  passNote: { type: "note", title: "Before you use a tool", html: "<p>Passing this module does not clear you to use a tool. You still need a mentor's permission, with the mentor present, every time.</p>" },
+  passNote: { type: "note", title: "Before you use a tool", html: "<p>Passing this module does not clear you to use every tool. You also need any training for that tool, and a mentor's permission with the mentor present, every time.</p>" },
   goals: [
     "Get ready for the shop: signed agreement, right clothes, right eye protection.",
     "Decide when gloves protect you and when they put you in danger.",
@@ -45,7 +45,7 @@ window.TRAINING_LESSON = {
     {
       id: "tools", title: "Hand and power tools", minutes: 8,
       blocks: [
-        { type: "text", html: "<p>Two rules cover every power tool at 5041:</p><ul><li><strong>A mentor has given permission and is present.</strong> Being experienced does not change this.</li><li><strong>The tool is in good shape and its guards are on.</strong> If it isn't, take it out of service and tell a mentor. Don't put it back on the shelf for the next person to find.</li></ul>" },
+        { type: "text", html: "<p>Three rules cover every power tool at 5041:</p><ul><li><strong>You've been trained on that tool.</strong> This module is general training. It doesn't clear you for every machine, and a mentor can ask you to train again.</li><li><strong>A mentor has given permission and is present.</strong> Being experienced does not change this.</li><li><strong>The tool is in good shape and its guards are on.</strong> If it isn't, take it out of service and tell a mentor. Don't put it back on the shelf for the next person to find.</li></ul><p><strong>Not sure? Stop and ask.</strong> That goes for a tool, a material, the robot or an instruction that isn't clear.</p>" },
         { type: "list", title: "Every cut, every hole", numbered: true, items: [
           "Check the tool, the guards and your protective gear.",
           "Clamp the material. Never hold it in your hand.",
@@ -82,6 +82,12 @@ window.TRAINING_LESSON = {
           ],
           hint: "Think about what must be true before the motor starts, and what must be true before your hands go near the bit.",
           explain: "Permission, gear, clamp, drill, full stop, clean up." },
+        { type: "question", id: "tools-trained", prompt: "You passed this module and you've used the drill press. A mentor is in the room. Can you use the band saw today?",
+          options: [
+            { text: "Not until a mentor has trained you on it", correct: true },
+            { text: "Yes, since the drill press is just as dangerous", why: "Each machine has its own hazards. One doesn't teach you the other." },
+            { text: "Yes, because a mentor is in the room", why: "They need to train you and give permission, not only be nearby." }
+          ], explain: "General training, then training on that tool, then permission." },
         { type: "question", id: "tools-broken", prompt: "You pick up a chop saw blade and see a cracked tooth. Build season is behind schedule. What do you do?",
           options: [
             { text: "Take it out of service and tell a mentor", correct: true },
@@ -151,7 +157,7 @@ window.TRAINING_LESSON = {
             "Move people back and get a mentor",
             "Put on safety glasses and rubber gloves",
             "Cover the acid with baking soda until the fizzing stops",
-            "Bag the battery and place it in the thick plastic bin",
+            "Place the battery in the leak-proof plastic bin",
             "Neutralize the area again and wipe it up",
             "Bag the used towels and gloves for disposal"
           ],
@@ -174,7 +180,7 @@ window.TRAINING_LESSON = {
     {
       id: "speakup", title: "Speaking up and the pit", minutes: 5,
       blocks: [
-        { type: "text", html: "<p>Anyone can stop unsafe work: a rookie, a senior, a parent in the pit. You don't need to be sure. Say <strong>“Stop”</strong>, then explain.</p><h3>Injuries and near misses</h3><p>Report every injury to a mentor or the Safety Captain, even a small one, and get it treated. Then fill out an Injury Report Form. Use the same form for a <strong>near miss</strong>, when something almost hurt someone. That is how we fix a hazard before it gets a second chance.</p>" },
+        { type: "text", html: "<p>Anyone can stop unsafe work: a rookie, a senior, a parent in the pit. You don't need to be sure. Say <strong>“Stop”</strong>, then explain.</p><h3>Injuries and near misses</h3><p>Report every injury to a mentor or the Safety Captain, even a small one, and get it treated. Then fill out an Injury Report Form. Use the same form for a <strong>near miss</strong>, when something almost hurt someone. That is how we fix a hazard before it gets a second chance. For anything serious, tell the supervising adult <strong>right away</strong>. The form comes after.</p>" },
         { type: "question", id: "speak-cut", prompt: "You nick your finger on sheet metal. It has nearly stopped bleeding. What do you do?",
           options: [
             { text: "Tell a mentor, get it treated and fill out the form", correct: true },

@@ -1,4 +1,5 @@
 // Creating an Inclusive and Productive Culture, shared by FRC and FTC.
+// ROAR rules: Program Handbook 2026-27, section 7.
 window.TRAINING_LESSON = {
   certificateTitle: "Inclusive & Productive Team Culture",
   goals: [
@@ -109,8 +110,20 @@ window.TRAINING_LESSON = {
           ], explain: "Decide how you'll judge it before you test, so that nobody can move the goalposts." },
         { type: "text", html: "<h3>Some things aren't conflict</h3><p>Bullying, harassment, threats, and comments about someone's race, religion, body, disability, gender or sexuality are not disagreements, and you don't have to work them out yourself. The same goes for anyone who makes you feel unsafe, <strong>including an adult</strong>.</p><p>If you see it happen and it's safe to, step in with something short, such as “That's not okay here.” Check on the person it was aimed at. Then tell a mentor or another adult you trust.</p>" },
         { type: "note", warning: true, title: "If someone may be in danger", html: "<p>Tell an adult in person right now, or call 911. Don't wait on a form.</p>" },
-        { type: "text", html: "<h3>ROAR reports</h3><p><strong>ROAR</strong> stands for Report, Observe, Assess, Respond. Use the online form to report something that happened to you or that you saw. Authorized adults read the reports. Other students can't see them. You don't need proof, and you can choose “Other / unsure.”</p>" },
+        { type: "text", html: "<h3>ROAR reports</h3><p><strong>ROAR</strong> stands for Report, Observe, Assess, Respond. Use the online form to report something that happened to you or that you saw. You don't need proof, and you can choose “Other / unsure.” A report made in good faith is always okay, even if it turns out that nothing was wrong.</p>" },
         { type: "links", items: [{ page: "roar-report.html", text: "Open the ROAR report form" }] },
+        { type: "cards", items: [
+          { title: "Other ways to report", html: "Tell a ROAR Mentor Representative, the faculty advisor or another school adult you trust. A Student ROAR Leader can listen and take you to an adult." },
+          { title: "Who finds out", html: "Only people who need to know, so that they can help. Nobody can promise to keep it completely secret." },
+          { title: "What happens next", html: "Adults look at how serious it is, and choose what to do. It could be a talk, support, a safety plan or a school process." },
+          { title: "No payback", html: "Nobody may punish, pressure or gossip about someone for reporting." }
+        ] },
+        { type: "question", id: "conflict-secret", prompt: "A teammate says, “I'll tell you what happened, but promise you won't tell anyone.” What do you say?",
+          options: [
+            { text: "“I can't promise that, but I'll listen, and I'll help you find an adult.”", correct: true },
+            { text: "“I promise.” Then you tell a mentor later", why: "Telling a mentor is right, but breaking a promise costs you their trust. Be honest first." },
+            { text: "“I promise.” Then you keep it to yourself", why: "If they're being hurt, keeping it secret leaves them alone with it." }
+          ], explain: "Listen, don't judge, don't investigate. Your job is to get them to an adult." },
         { type: "sort", id: "conflict-sort", prompt: "Can you work it out together, or should you get an adult?", bins: ["Work it out", "Get an adult"],
           items: [
             { text: "Two students both want to drive at the next event", bin: 0, why: "It's a fair disagreement. Agree on tryouts or a schedule." },
@@ -164,7 +177,11 @@ window.TRAINING_LESSON = {
       { id: "f15", lesson: "conflict", prompt: "What is the ROAR form for?", explain: "You can report something you saw, even if you're unsure what to call it.",
         options: [{ text: "Reporting concerns to authorized adults", correct: true }, { text: "Getting help fast when someone is in danger", why: "In danger, tell an adult in person or call 911. A form is too slow." }, { text: "Settling disagreements about robot design", why: "Test the designs instead." }] },
       { id: "f16", lesson: "conflict", prompt: "The person making you uncomfortable is an adult on the team. What do you do?", explain: "The rules are the same for adults.",
-        options: [{ text: "Tell another adult you trust, or file a ROAR report", correct: true }, { text: "Give them another chance, since adults know the rules", why: "Knowing the rules doesn't mean they're following them." }, { text: "Skip meetings when you know they'll be there", why: "You have a place here. They're the one who needs to stop." }] }
+        options: [{ text: "Tell another adult you trust, or file a ROAR report", correct: true }, { text: "Give them another chance, since adults know the rules", why: "Knowing the rules doesn't mean they're following them." }, { text: "Skip meetings when you know they'll be there", why: "You have a place here. They're the one who needs to stop." }] },
+      { id: "f17", lesson: "conflict", prompt: "What can a Student ROAR Leader do?", explain: "Listening and connecting is the job. Adults do the rest.",
+        options: [{ text: "Listen, and help you reach an adult", correct: true }, { text: "Question witnesses and decide who's right", why: "Students don't investigate. Adults do." }, { text: "Promise that nobody else will ever know", why: "Nobody can promise that. Some things have to be shared to keep people safe." }] },
+      { id: "f18", lesson: "conflict", prompt: "You report something, and it turns out to be a misunderstanding. Are you in trouble?", explain: "If you aren't sure whether it counts, report it anyway.",
+        options: [{ text: "No, because you reported it in good faith", correct: true }, { text: "Yes, because you needed proof first", why: "You don't need proof. Adults look into it." }, { text: "Only if the other person is upset about it", why: "Nobody may punish you for an honest report." }] }
     ]
   }
 };

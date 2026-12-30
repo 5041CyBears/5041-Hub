@@ -1,0 +1,221 @@
+// Command-Based Java with Commands v3 (FRC). 5041 is starting on v3 in 2027.
+// API checked against wpilibsuite/allwpilib (org.wpilib.command3) in December 2026.
+// WPILib 2027 is still in beta, so check the names again after Kickoff.
+window.TRAINING_LESSON = {
+  certificateTitle: "FRC Command-Based Java (Commands v3)",
+  goals: [
+    "Split a robot into mechanisms and commands.",
+    "Write a command that does its job a little at a time.",
+    "Make sure that a motor stops, however the command ends.",
+    "Explain what happens when two commands want the same mechanism.",
+    "Build an autonomous routine from small commands."
+  ],
+
+  lessons: [
+    {
+      id: "idea", title: "Mechanisms and commands", minutes: 5,
+      blocks: [
+        { type: "note", title: "We're using v3", html: "<p>5041 is moving to <strong>Commands v3</strong> in 2027. Our older robots use v2, and so do most videos. If an example says <code>extends SubsystemBase</code>, it's v2, and it won't work in our project.</p>" },
+        { type: "text", html: "<p>A big robot program gets messy fast. Command-based code keeps it tidy.</p>" },
+        { type: "cards", items: [
+          { title: "Mechanism", html: "A part of the robot. It owns the hardware. <em>Intake, arm, drivetrain</em>" },
+          { title: "Command", html: "Something that a mechanism does. <em>Run the intake, raise the arm</em>" },
+          { title: "Trigger", html: "What starts a command. <em>A button, a limit switch</em>" },
+          { title: "Scheduler", html: "Runs about 50 times a second. It decides which commands get a turn." }
+        ] },
+        { type: "sort", id: "idea-1", prompt: "Mechanism, command or trigger?", bins: ["Mechanism", "Command", "Trigger"],
+          items: [
+            { text: "The elevator", bin: 0, why: "It's a part that owns motors." },
+            { text: "Go to the high position", bin: 1, why: "It's an action." },
+            { text: "The right bumper is held", bin: 2, why: "It starts an action." },
+            { text: "The shooter wheels and their encoder", bin: 0, why: "It's hardware that belongs together." },
+            { text: "A limit switch is pressed", bin: 2, why: "A sensor can start a command too." }
+          ], explain: "Things are mechanisms. Actions are commands." },
+        { type: "image", src: "5041/kuruk-hopper.jpg", alt: "Inside our 2026 robot Kuruk, with intake rollers, hopper walls and feeder wheels", caption: "Kuruk, our 2026 robot. How many mechanisms can you count?" },
+        { type: "question", id: "idea-2", prompt: "You're writing code for Kuruk. Which is the best way to split it?",
+          options: [
+            { text: "Drivetrain, intake arm, intake rollers, feeder and shooter", correct: true },
+            { text: "One mechanism for everything, so that it can share variables", why: "Then only one thing on the whole robot can run at a time." },
+            { text: "One mechanism for each motor, 16 in all", why: "Motors that always work together belong together." }
+          ], explain: "Ask: could these two parts need to do different things at the same time? If so, split them." }
+      ]
+    },
+    {
+      id: "mechanism", title: "Write a mechanism", minutes: 6,
+      blocks: [
+        { type: "code", code: "public class Intake implements Mechanism {\n  // CAN bus S0, CAN ID 12, NEO motor\n  private final SparkMax motor =\n      new SparkMax(CANPort.CAN_S0, 12, MotorType.kBrushless);\n  private final DigitalInput pieceSwitch = new DigitalInput(0);\n\n  public boolean hasPiece() {\n    return !pieceSwitch.get();     // reads false when pressed. Check yours!\n  }\n\n  public Command collect() {\n    return run(coroutine -> {\n          while (!hasPiece()) {\n            motor.setThrottle(0.8);\n            coroutine.yield();     // let everything else have a turn\n          }\n        })\n        .whenExited(() -> motor.setThrottle(0))\n        .named(\"Collect\");\n  }\n}" },
+        { type: "cards", items: [
+          { title: "run(…)", html: "Makes a command that owns this mechanism." },
+          { title: "coroutine.yield()", html: "“I've done my bit. Come back to me in the next loop.”" },
+          { title: "whenExited(…)", html: "Runs when the command ends for <strong>any</strong> reason." },
+          { title: "named(…)", html: "Every v3 command needs a name. You'll see it in the logs." }
+        ] },
+        { type: "question", id: "mechanism-1", prompt: "What happens if you forget <code>coroutine.yield()</code> in that loop?",
+          options: [
+            { text: "The whole robot program freezes", correct: true },
+            { text: "The intake runs faster, because it doesn't wait", why: "Nothing else can run, not even the driving." },
+            { text: "Only the intake stops", why: "All commands share the same loop." }
+          ], explain: "Every <code>while</code> loop in a v3 command needs a <code>yield</code>. Look for this first when the robot freezes." },
+        { type: "question", id: "mechanism-2", prompt: "The driver lets go of the button before there's a piece. What stops the motor?",
+          options: [
+            { text: "<code>whenExited</code>", correct: true },
+            { text: "The end of the <code>while</code> loop", why: "The command was canceled, so the code never gets there." },
+            { text: "<code>named</code>", why: "It only gives the command its name." }
+          ], explain: "If you stop the motor on the line after the loop, it only stops when the job is finished." },
+        { type: "question", id: "mechanism-3", prompt: "Why is the motor <code>private</code>?",
+          options: [
+            { text: "So other code has to go through the mechanism's own safe commands", correct: true },
+            { text: "So the program runs faster", why: "It doesn't change the speed." },
+            { text: "So other teams can't read our code", why: "It's public on GitHub. <code>private</code> is about classes." }
+          ], explain: "The mechanism can check its limit switches every time, and nobody can skip it." },
+        { type: "order", id: "mechanism-4", prompt: "The driver holds the button until there's a piece. Put it in order.",
+          steps: [
+            "The button is pressed, and the scheduler starts the command",
+            "The motor turns on",
+            "The command yields, and the rest of the robot gets a turn",
+            "The loop checks again, and now there's a piece",
+            "<code>whenExited</code> turns the motor off"
+          ],
+          hint: "Start, do a little, let the others go, check, clean up.", explain: "Do a little, then yield. That's the rhythm of every v3 command." }
+      ]
+    },
+    {
+      id: "share", title: "Who gets the mechanism?", minutes: 5,
+      blocks: [
+        { type: "text", html: "<p>Only <strong>one command at a time</strong> can own a mechanism. When a new one wants it, the old one is canceled.</p>" },
+        { type: "code", code: "driver.rightBumper().whileTrue(intake.collect());   // runs while held\ndriver.leftBumper().onTrue(arm.goToHigh());         // one press starts it\n\nintake.setDefaultCommand(intake.idle());            // when nothing else needs it" },
+        { type: "question", id: "share-1", prompt: "“Collect” is running. The driver presses “eject,” which also needs the intake. What happens?",
+          options: [
+            { text: "Collect is canceled, and eject runs", correct: true },
+            { text: "They take turns", why: "Two commands can't own the same mechanism." },
+            { text: "Eject waits until collect is done", why: "With the same priority, the new one takes over." }
+          ], explain: "So a driver can always change their mind. You can also give a command a higher <strong>priority</strong> if it must not be interrupted." },
+        { type: "sort", id: "share-2", prompt: "Which one fits?", bins: ["whileTrue", "onTrue", "Default command"],
+          items: [
+            { text: "Run the intake only while the button is held", bin: 0, why: "It's canceled when you let go." },
+            { text: "Send the arm up with one tap", bin: 1, why: "It keeps going until it gets there." },
+            { text: "Drive with the sticks whenever nothing else is driving", bin: 2, why: "It comes back by itself after an automatic move." }
+          ], explain: "Say it out loud: “while I hold it,” “when I press it,” or “the rest of the time.”" },
+        { type: "question", id: "share-3", prompt: "An arm command ends when the arm reaches the top. Then the arm slowly falls. Why?",
+          options: [
+            { text: "Nothing is holding it up any more", correct: true },
+            { text: "The encoder lost its count", why: "It would still know where it is." },
+            { text: "The scheduler is too slow", why: "It's gravity, not timing." }
+          ], explain: "End the command with <code>coroutine.park()</code>. The command stays in charge and holds the arm until another one takes over." }
+      ]
+    },
+    {
+      id: "combine", title: "Build a routine", minutes: 6,
+      blocks: [
+        { type: "code", code: "public static Command scoreAndLeave(Drivetrain drive, Arm arm, Intake intake) {\n  return Command.requiring(drive, arm, intake)\n      .executing(coroutine -> {\n        // drive and raise the arm together, and wait for both\n        coroutine.awaitAll(drive.toGoal(), arm.goToHigh());\n\n        coroutine.await(intake.eject());      // then drop the piece\n        coroutine.wait(Seconds.of(0.3));      // give it time to fall\n        coroutine.await(drive.backUp());\n      })\n      .named(\"Score and Leave\");\n}" },
+        { type: "cards", items: [
+          { title: "await", html: "Run this command, and wait until it's done." },
+          { title: "awaitAll", html: "Run these together. Go on when <strong>all</strong> are done." },
+          { title: "awaitAny", html: "Run these together. Go on when the <strong>first</strong> is done." },
+          { title: "fork", html: "Start it, and don't wait." }
+        ] },
+        { type: "sort", id: "combine-1", prompt: "Which one do you use?", bins: ["await", "awaitAll", "awaitAny"],
+          items: [
+            { text: "Raise the arm, then drop the piece", bin: 0, why: "One after the other." },
+            { text: "Drive and raise the arm, and go on when both are done", bin: 1, why: "Both have to finish." },
+            { text: "Look for a piece, but give up after 3 seconds", bin: 2, why: "Whichever comes first." }
+          ], explain: "“Then,” “and,” “or.” Say the sentence, and you'll know which one." },
+        { type: "question", id: "combine-2", prompt: "In a test, the arm never quite reaches its target, so autonomous gets stuck. How do you protect the rest?",
+          options: [
+            { text: "Add <code>.withTimeout(…)</code>, then find out why it doesn't get there", correct: true },
+            { text: "Take the arm step out", why: "You'd lose the points." },
+            { text: "Make the target exact, with no tolerance", why: "It would get stuck more often." }
+          ], explain: "The timeout saves the match. A good tolerance and tuning fix the cause." },
+        { type: "links", title: "Official docs and examples", items: [
+          { text: "WPILib's Commands v3 example robot", url: "https://github.com/wpilibsuite/allwpilib/tree/main/wpilibjExamples/src/main/java/org/wpilib/examples/hatchbotcmdv3" },
+          { text: "New for 2027 (all changes)", url: "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html" },
+          { text: "FRCSoftware.org: write your first 2027 robot program", url: "https://frcsoftware.org/learning-course/stage1/stage1a/kitbot-drivetrain/" }
+        ] }
+      ]
+    }
+  ],
+
+  finalCheck: {
+    ask: 10,
+    questions: [
+      { id: "f1", lesson: "idea", prompt: "What's a mechanism in Commands v3?",
+        options: [
+          { text: "A part of the robot that owns its hardware", correct: true },
+          { text: "A list of the buttons on the driver's gamepad", why: "Those are triggers." },
+          { text: "One step in the autonomous routine, such as a turn", why: "That's a command." }
+        ], explain: "In v2 it was called a subsystem." },
+      { id: "f2", lesson: "idea", prompt: "An example says <code>extends SubsystemBase</code>. What do you know?",
+        options: [
+          { text: "It's v2, so it won't work in our v3 project", correct: true },
+          { text: "It's newer than our code", why: "v3 is the newer one." },
+          { text: "It's for a different robot, but you can paste it in", why: "v2 and v3 commands don't mix." }
+        ], explain: "Look for <code>org.wpilib.command3</code> at the top of the file." },
+      { id: "f3", lesson: "idea", prompt: "What does the scheduler do?",
+        options: [
+          { text: "Gives each running command its turn", correct: true },
+          { text: "Sets the order that code is deployed in", why: "That's not its job." },
+          { text: "Plans when the team meets", why: "Wrong schedule!" }
+        ], explain: "About 50 times a second." },
+      { id: "f4", lesson: "mechanism", prompt: "What does <code>coroutine.yield()</code> do?",
+        options: [
+          { text: "Lets the rest of the robot run, then comes back", correct: true },
+          { text: "Ends the command and stops its motors", why: "The command goes on in the next loop." },
+          { text: "Waits one full second before the next line", why: "It waits only until the next loop, about 20 ms." }
+        ], explain: "No yield, no robot." },
+      { id: "f5", lesson: "mechanism", prompt: "Which one runs even when a command is canceled?",
+        options: [
+          { text: "<code>whenExited</code>", correct: true },
+          { text: "The line right after the <code>while</code> loop", why: "A canceled command never gets there." },
+          { text: "<code>named</code>", why: "It only sets the name." }
+        ], explain: "Turn motors off there." },
+      { id: "f6", lesson: "mechanism", prompt: "How do you make a SPARK MAX run a NEO at 80%?",
+        options: [
+          { text: "<code>motor.setThrottle(0.8)</code>", correct: true },
+          { text: "<code>motor.set(80)</code>", why: "It was <code>set</code> before 2027, and the range is −1 to 1." },
+          { text: "<code>motor.setVoltage(\"80%\")</code>", why: "That takes a number of volts." }
+        ], explain: "−1 is full reverse, and 1 is full forward." },
+      { id: "f7", lesson: "mechanism", prompt: "Two commands need to know if we have a piece. Where does the check go?",
+        options: [
+          { text: "In the intake mechanism, as <code>hasPiece()</code>", correct: true },
+          { text: "Copied into both commands, so that each one has it", why: "You'd have two copies to fix." },
+          { text: "On the driver's dashboard", why: "That only shows it." }
+        ], explain: "Write it once." },
+      { id: "f8", lesson: "share", prompt: "Two commands with the same priority want the arm. Who gets it?",
+        options: [
+          { text: "The newer one", correct: true },
+          { text: "The one that started first", why: "It's canceled." },
+          { text: "Both, half of the time each", why: "Only one can own it." }
+        ], explain: "The driver's last request wins." },
+      { id: "f9", lesson: "share", prompt: "What's a default command?",
+        options: [
+          { text: "What a mechanism does when nothing else needs it", correct: true },
+          { text: "The first command to run in autonomous", why: "You choose that one yourself." },
+          { text: "The command that can never be canceled", why: "It gives way to any other command." }
+        ], explain: "Driving with the sticks is a good one." },
+      { id: "f10", lesson: "share", prompt: "An arm has to stay up after it gets there. What do you use?",
+        options: [
+          { text: "<code>coroutine.park()</code>", correct: true },
+          { text: "A longer timeout on the command", why: "It still ends in the end." },
+          { text: "<code>coroutine.yield()</code>, just once", why: "It gives you only one more loop." }
+        ], explain: "The command stays in charge until another one takes over." },
+      { id: "f11", lesson: "combine", prompt: "What does <code>coroutine.await(…)</code> do?",
+        options: [
+          { text: "Runs a command and waits for it to finish", correct: true },
+          { text: "Starts a command and goes straight on", why: "That's <code>fork</code>." },
+          { text: "Waits for the driver to press a button", why: "That's a trigger." }
+        ], explain: "“Do this, then go on.”" },
+      { id: "f12", lesson: "combine", prompt: "You want to drive and raise the arm at the same time, and wait for both. What do you use?",
+        options: [
+          { text: "<code>awaitAll</code>", correct: true },
+          { text: "<code>await</code> twice, one after the other", why: "The arm would wait for the drive." },
+          { text: "<code>awaitAny</code>", why: "It goes on when the first one is done." }
+        ], explain: "“And” means all." },
+      { id: "f13", lesson: "combine", prompt: "Why add a timeout to an autonomous step?",
+        options: [
+          { text: "So one stuck step can't ruin the rest", correct: true },
+          { text: "So every step takes exactly the same time", why: "It can end sooner." },
+          { text: "So the motors use less power", why: "It isn't about power." }
+        ], explain: "Hope for the best. Plan for a jam." }
+    ]
+  }
+};
