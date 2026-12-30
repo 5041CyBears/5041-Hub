@@ -77,7 +77,7 @@ Follow the 5041 Style Guide: Red Berry `#980000`, black, gray and white, with sh
 ## FRC and FTC from one file
 
 Add `only: "FRC"` or `only: "FTC"` to a block, card, list item or question to show it in
-one program. Safety, Team Culture, PID, Judging, Vision and Linear Motion work this way.
+one program. Safety, Team Culture, PID, Judging and Linear Motion work this way.
 
 ## Rules to keep
 
@@ -94,5 +94,13 @@ one program. Safety, Team Culture, PID, Judging, Vision and Linear Motion work t
 | September | `ftc-foundations.js`, `ftc-portfolio.js`, `judging.js` | FTC game, Iowa dates, portfolio and interview rules |
 | October | `awards.js` | FRC award deadlines and character limits |
 | January | `frc-introduction.js`, `electronics.js` | FRC game, wire and breaker rules |
-| January | `frc-tools.js`, `command-based.js`, `vision.js` | WPILib versions, tools and code samples |
+| January | `frc-tools.js`, `command-based.js`, `frc-vision.js` | WPILib versions, tools and code samples |
+| Each fall | `ftc-a301.js`, `ftc-motors-servos.js` | FTC control system rules, A301 prices and ratios |
+| Each summer | `fundraising.js` | Budget and fundraising totals, from the annual report |
+| When 37123's code changes | `ftc-turret.js`, `ftc-vision.js`, `ftc-electronics.js` | Limits, gains and port map |
 | When the handbook changes | `safety.js`, `team-culture.js`, `fundraising.js`, `media.js` | Training, ROAR, money and photo rules |
+
+## Photos
+
+Put team photos in `shared/assets/5041/`. Crop to the mechanism, leave faces out unless there's a
+photo release, keep them under 300 KB, and save a fresh copy so the phone's location data is gone.

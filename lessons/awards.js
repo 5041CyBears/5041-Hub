@@ -53,13 +53,14 @@ window.TRAINING_LESSON = {
           { title: "Output", html: "What we can count. “About 120 people came, and we stayed three hours.”" },
           { title: "Impact", html: "What changed. “Six of them joined a robotics team that fall.”" }
         ] },
-        { type: "sort", id: "evidence-1", prompt: "Activity, output or impact?", bins: ["Activity", "Output", "Impact"],
+        { type: "text", html: "<p>Here's a real one from 5041: our LEGO League program grew from <strong>1 team with 9 students</strong> to <strong>7 teams with 53 students</strong> in about two years. In fall 2026 we also started <strong>3 FTC teams</strong>.</p>" },
+        { type: "sort", id: "evidence-1", prompt: "Activity, output or impact? These are all ours.", bins: ["Activity", "Output", "Impact"],
           items: [
-            { text: "We visited an elementary school", bin: 0, why: "It says what we did." },
-            { text: "85 students drove a robot", bin: 1, why: "It's a count." },
-            { text: "The school started its own LEGO League team", bin: 2, why: "Something changed and lasted." },
-            { text: "Our members gave 40 hours", bin: 1, why: "It's a number of hours." },
-            { text: "A camper came back the next year as a helper", bin: 2, why: "It shows growth." }
+            { text: "We ran a robotics badge camp for Girl Scouts", bin: 0, why: "It says what we did." },
+            { text: "About 98 students came to our 2025 STEM camps", bin: 1, why: "It's a count." },
+            { text: "LEGO League grew from 9 students to 53", bin: 2, why: "Something changed and lasted." },
+            { text: "We gave robot demonstrations at the Iowa State Fair", bin: 0, why: "It says what we did, not what changed." },
+            { text: "Our school added a robotics class that earns credit", bin: 2, why: "It will still be there after we graduate." }
           ], explain: "Judges remember impact. Outputs make them believe it. You need all three." },
         { type: "list", title: "After each event, write down", items: [
           "the date, the place and who ran it",
@@ -74,7 +75,14 @@ window.TRAINING_LESSON = {
             { text: "“150,” since you probably missed some", why: "That's making up a number." },
             { text: "“Hundreds of people”", why: "It isn't true, and it's vague." }
           ], explain: "An honest estimate is fine when you say how you made it." },
-        { type: "question", id: "evidence-3", prompt: "A nearby team says you “started” their team. You really lent them parts and visited twice. What do you claim?",
+        { type: "text", html: "<h3>FIRST has rules for words</h3><p>FIRST publishes a list of <strong>definitions</strong> for words such as Started, Mentored, Hosted, Supported and Reached. A judge will hold you to them.</p>" },
+        { type: "sort", id: "evidence-3", prompt: "Which word is safest?", bins: ["Started", "Mentored", "Supported"],
+          items: [
+            { text: "We helped a LEGO League team every week, all season", bin: 1, why: "It was regular help over time." },
+            { text: "Two of us helped all day at another team's event", bin: 2, why: "You helped at something that someone else ran." },
+            { text: "We found the coach, got the money and set up a brand-new team", bin: 0, why: "It wouldn't exist without you." }
+          ], explain: "Look up the exact wording before you write. Some words count only after the team has competed." },
+        { type: "question", id: "evidence-4", prompt: "A nearby team says you “started” their team. You really lent them parts and visited twice. What do you claim?",
           options: [
             { text: "That you supported them, and exactly what you did", correct: true },
             { text: "That you started them, since they said so", why: "<em>FIRST</em> has clear definitions for words like “started” and “mentored.”" },
@@ -102,19 +110,25 @@ window.TRAINING_LESSON = {
             { text: "It's longer", why: "Long and empty is still empty." },
             { text: "It uses the word “noticed”", why: "One word doesn't do it." }
           ], explain: "You could cut every adjective and it would still work." },
-        { type: "question", id: "write-2", prompt: "Your draft is 5,200 characters. The limit is 4,000. What do you cut first?",
+        { type: "question", id: "write-2", prompt: "Your essay says “four troops.” Your summary says “five troops.” What's the problem?",
+          options: [
+            { text: "A judge who sees both may doubt all of your numbers", correct: true },
+            { text: "Nothing. It's only one off", why: "Judges read both, and they notice." },
+            { text: "You should use the bigger one", why: "Use the true one." }
+          ], explain: "Keep one shared list of numbers. Everyone copies from it, and nobody types a number from memory." },
+        { type: "question", id: "write-3", prompt: "Your draft is 5,200 characters. The limit is 4,000. What do you cut first?",
           options: [
             { text: "Repeated ideas, and sentences that prove nothing", correct: true },
             { text: "The numbers, because they're boring", why: "They're the proof." },
             { text: "Every space between words", why: "Nobody could read it." }
           ], explain: "Keep your best three stories. A list of 15 events tells the judges less." },
-        { type: "question", id: "write-3", prompt: "You use an AI tool to tidy up an essay, and it adds “reached over 1,000 students.” What do you do?",
+        { type: "question", id: "write-4", prompt: "You use an AI tool to tidy up an essay, and it adds “reached over 1,000 students.” What do you do?",
           options: [
             { text: "Take it out, and check every other fact", correct: true },
             { text: "Keep it, if it sounds about right", why: "It made that up. You'd be the one to sign it." },
             { text: "Change it to “nearly 1,000”", why: "It's still not a real number." }
           ], explain: "You're responsible for each word." },
-        { type: "order", id: "write-4", prompt: "Write an essay.",
+        { type: "order", id: "write-5", prompt: "Write an essay.",
           steps: [
             "Read the question and the guidelines",
             "Gather your evidence, and pick the best stories",

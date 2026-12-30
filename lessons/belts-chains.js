@@ -20,18 +20,26 @@ window.TRAINING_LESSON = {
         ] },
         { type: "text", html: "<p>The ratio works just like gears: <strong>driven teeth ÷ driver teeth</strong>. A 25-tooth pulley driving a 50-tooth pulley is 2:1, so the output has half the speed and about twice the torque. Unlike a gear pair, both shafts turn the <strong>same way</strong>.</p>" },
         { type: "image", src: "belts-chains/ratio-examples.png", alt: "Examples of belt and chain ratios" },
+        { type: "text", html: "<h3>Read the belt</h3><p>Most belts tell you what they are. This one, on 37123's intake, says <strong>HTD 425-5M-9</strong> and <strong>85T</strong>.</p>" },
+        { type: "image", src: "5041/ftc-37123-belt.jpg", alt: "A black timing belt with the printed label HTD 425-5M-9 on Team 37123's intake", caption: "425 mm around, 5 mm pitch, 9 mm wide, 85 teeth." },
+        { type: "question", id: "how-1", prompt: "You need a spare for that belt. Which one do you order?",
+          options: [
+            { text: "HTD, 5 mm pitch, 85 teeth, 9 mm wide", correct: true },
+            { text: "HTD, 5 mm pitch, 9 mm wide, any length", why: "A belt is a closed loop. The length has to match too." },
+            { text: "GT2, 5 mm pitch, 85 teeth, 9 mm wide", why: "The tooth shape is different, so it won't fit the pulley well." }
+          ], explain: "Check: 85 teeth × 5 mm = 425 mm. Four things have to match: tooth shape, pitch, length and width." },
         { type: "cards", items: [
           { title: "Pitch", html: "The distance between teeth or chain pins. Parts only work together if it matches." },
           { title: "Center distance", html: "How far apart the shafts are." },
           { title: "Wrap", html: "How many teeth are touching. More wrap means less skipping." }
         ] },
-        { type: "question", id: "how-1", prompt: "An 18-tooth sprocket drives a 54-tooth sprocket. What happens at the output?",
+        { type: "question", id: "how-2", prompt: "An 18-tooth sprocket drives a 54-tooth sprocket. What happens at the output?",
           options: [
             { text: "One-third of the speed, about three times the torque", correct: true },
             { text: "Three times the speed, one-third of the torque", why: "That's a big sprocket driving a small one." },
             { text: "The same speed, but in the opposite direction", why: "Chain keeps the direction the same, and the ratio isn't 1:1." }
           ], explain: "54 ÷ 18 = 3." },
-        { type: "question", id: "how-2", prompt: "A tiny pulley drives a big one that is very close to it. The belt skips on the small pulley. Why there?",
+        { type: "question", id: "how-3", prompt: "A tiny pulley drives a big one that is very close to it. The belt skips on the small pulley. Why there?",
           options: [
             { text: "Few teeth are touching, so each one carries more load", correct: true },
             { text: "The small pulley turns faster, so the belt can't keep up", why: "Speed isn't the problem. Contact is." },
@@ -105,27 +113,35 @@ window.TRAINING_LESSON = {
       id: "fix", title: "Printed pulleys and fixing problems", minutes: 5,
       blocks: [
         { type: "text", html: "<p>A <strong>3D-printed pulley</strong> gives you any tooth count or shape overnight. It's great for prototypes and light rollers.</p>" },
+        { type: "image", src: "5041/kuruk-belts.jpg", alt: "Two black 3D-printed pulleys joined by timing belts on our 2026 robot", caption: "Pulleys that we printed for Kuruk. We make our own in both 3 mm and 5 mm pitch." },
+        { type: "image", src: "5041/ftc-36378-intake.jpg", alt: "Team 36378's intake with a purple printed pulley and a pink one marked 28", caption: "Team 36378 prints the <strong>tooth count</strong> on each pulley. That saves a lot of counting." },
+        { type: "question", id: "fix-1", prompt: "36378 has printed 26-tooth and 28-tooth pulleys. They swap the 26 on the roller for the 28. What changes?",
+          options: [
+            { text: "The roller turns a little slower and stronger", correct: true },
+            { text: "The roller turns a little faster", why: "A bigger driven pulley slows it down." },
+            { text: "Nothing, because two teeth is too little to matter", why: "It's about 8%. You'd also need to check the belt's tension." }
+          ], explain: "Printing makes small changes cheap. Try both, and count the jams." },
         { type: "list", title: "Make it last", items: [
           "Use the right tooth profile. “Close enough” will skip.",
           "Bolt it to a metal hub, so that plastic isn't gripping the shaft.",
           "Add flanges if the belt can walk sideways.",
           "Test it under a real load, and print spares."
         ] },
-        { type: "question", id: "fix-1", multi: true, prompt: "You want to use a printed pulley on the intake at competition. What should you do?",
+        { type: "question", id: "fix-2", multi: true, prompt: "You want to use a printed pulley on the intake at competition. What should you do?",
           options: [
             { text: "Test it with a real game piece and a full-speed motor", correct: true },
             { text: "Bolt it to a metal hub", correct: true },
             { text: "Bring spares", correct: true },
             { text: "Use whichever tooth shape is quickest to print", why: "The wrong profile will skip and wear." }
           ], explain: "Printed parts are fine when you've proven them and can replace them." },
-        { type: "sort", id: "fix-2", prompt: "What's the likely cause?", bins: ["Loose", "Out of line", "Overloaded"],
+        { type: "sort", id: "fix-3", prompt: "What's the likely cause?", bins: ["Loose", "Out of line", "Overloaded"],
           items: [
             { text: "The belt slowly walks off the edge of the pulley", bin: 1, why: "The pulleys or shafts aren't parallel." },
             { text: "The chain sags and slaps the frame", bin: 0, why: "It needs more tension." },
             { text: "Teeth shear off a tight, straight belt", bin: 2, why: "It needs a wider belt or a bigger pulley." },
             { text: "The chain climbs off one sprocket", bin: 1, why: "The sprockets aren't in the same plane." }
           ], explain: "Check tension, then alignment, then load. It's usually one of the first two." },
-        { type: "question", id: "fix-3", prompt: "The intake belt skips when it grabs a game piece. What do you try first?",
+        { type: "question", id: "fix-4", prompt: "The intake belt skips when it grabs a game piece. What do you try first?",
           options: [
             { text: "Check the tension, alignment and wrap", correct: true },
             { text: "Raise the motor power to push through", why: "More torque makes it skip more." },

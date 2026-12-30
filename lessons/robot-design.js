@@ -49,7 +49,15 @@ window.TRAINING_LESSON = {
             { text: "Build a sturdier version and test it against the criteria", correct: true },
             { text: "Cut the final version out of aluminum", why: "A design that is still changing is expensive in metal." },
             { text: "Start over, because it missed one time", why: "One miss is useful data. Find out why it happened." }
-          ], explain: "That's step 4. Wood is still easy to change." }
+          ], explain: "That's step 4. Wood is still easy to change." },
+        { type: "text", html: "<h3>What it looked like in 2026</h3>" },
+        { type: "image", src: "5041/strategy-board.jpg", alt: "Whiteboard titled Game Strategy, with priorities and the words Short, Light, Fast", caption: "Our strategy board for Kuruk. “Climbing” is written as the <strong>last</strong> priority." },
+        { type: "question", id: "process-4", prompt: "In week four, someone has a great idea for a climber. The board says “climbing last priority.” What do you do?",
+          options: [
+            { text: "Ask whether shooting and collecting work well yet", correct: true },
+            { text: "Start on it, since it's a good idea", why: "It takes time away from what the team chose." },
+            { text: "Take it off the board so nobody asks again", why: "It may still be worth doing later." }
+          ], explain: "Kuruk did a few things well: floor intake, two shooters and room for about 30 balls. A clear strategy makes it easier to say “not yet.”" }
       ]
     },
     {
@@ -76,7 +84,26 @@ window.TRAINING_LESSON = {
         { type: "links", title: "Start learning CAD", items: [
           { text: "Onshape for FIRST teams", url: "https://www.onshape.com/en/education/first-robotics" },
           { text: "FRCDesign.org guided course", url: "https://www.frcdesign.org/" }
-        ] }
+        ] },
+        { type: "text", html: "<h3>How we make parts</h3>" },
+        { type: "cards", items: [
+          { title: "3D printing", image: "5041/printers.jpg", alt: "Our row of Bambu Lab 3D printers", html: "Curved or odd shapes: pulleys, hoods, brackets, camera holders." },
+          { title: "CNC cutting", image: "5041/cnc-cutting.jpg", alt: "Our X-Carve CNC cutting polycarbonate", html: "Flat plates of polycarbonate or aluminum: side panels, gearbox plates." }
+        ] },
+        { type: "sort", id: "cad-2", prompt: "Print it or cut it?", bins: ["3D print", "CNC cut"],
+          items: [
+            { text: "A curved hood for the shooter", bin: 0, why: "It isn't flat." },
+            { text: "A side panel, 20 inches long and ¼ inch thick", bin: 1, why: "It's big and flat." },
+            { text: "A pulley with 56 teeth", bin: 0, why: "It has fine teeth and flanges." },
+            { text: "A plate that holds two bearings an exact distance apart", bin: 1, why: "Flat, stiff and accurate." }
+          ], explain: "Flat and big goes to the X-Carve. Small and shaped goes to the printers." },
+        { type: "image", src: "5041/cad-intake-panel.jpg", alt: "CAD drawing of an intake side panel with rows of triangular holes", caption: "Kuruk's intake panel, before we cut it. A DXF file from Onshape goes to the X-Carve's software." },
+        { type: "question", id: "cad-3", prompt: "Why does the panel have triangles cut out of it?",
+          options: [
+            { text: "It gets much lighter, and stays stiff", correct: true },
+            { text: "It's easier to see through", why: "It's clear plastic already." },
+            { text: "It takes less time to cut", why: "It takes longer." }
+          ], explain: "The strips between the holes work like a truss. Keep solid material around bearings and bolts." }
       ]
     },
     {

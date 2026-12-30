@@ -43,6 +43,7 @@ window.TRAINING_LESSON = {
           { title: "Tank (differential)", image: "drivetrain/tank-drive.png", alt: "Diagram of a tank drivetrain", html: "Left side and right side. Simple, strong and easy to code. Can't slide sideways." },
           { title: "Mecanum", image: "drivetrain/mecanum-drive-directions.png", alt: "Diagram of the directions that a mecanum drive can move", html: "Angled rollers let it slide sideways. Needs four motors, and good weight balance." }
         ] },
+        { type: "note", title: "What we use", html: "<p>All three of our FTC robots have a <strong>goBILDA Strafer</strong> chassis: four mecanum wheels, each with its own 312 RPM motor.</p>" },
         { type: "text", html: "<p><strong>X-drive</strong>, <strong>H-drive</strong> and <strong>tracks</strong> exist too. Pick them only if the game gives you a clear reason.</p>" },
         { type: "sort", id: "types-1", prompt: "Tank or mecanum?", bins: ["Tank", "Mecanum"],
           items: [

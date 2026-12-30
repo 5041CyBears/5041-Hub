@@ -14,6 +14,7 @@ window.TRAINING_LESSON = {
       id: "path", title: "Follow the game piece", minutes: 5,
       blocks: [
         { type: "text", html: "<p>Don't start with “let's build a claw.” Start with the game piece. Where is it, and where does it need to go?</p><p class=\"lesson-chain\">Pick up → Hold → Move → Place → Let go</p><p>Most robots fail at the arrows, when one part hands the piece to the next.</p>" },
+        { type: "image", src: "5041/cad-36378-robot.jpg", alt: "CAD model of Team 36378's robot with a gold ramp, pink roller ends and a purple shooter", caption: "Team 36378's first CAD model. Follow a ball: rollers pull it up the gold ramp, and the purple shooter launches it." },
         { type: "order", id: "path-1", prompt: "Put the design steps in order.",
           steps: [
             "Decide what the robot has to do with the game piece",
@@ -49,6 +50,19 @@ window.TRAINING_LESSON = {
             { text: "Pieces come in crooked and need to be straight", bin: 2, why: "Walls can straighten them for free." },
             { text: "Grab one piece from between two others", bin: 1, why: "A claw can be narrow and exact." }
           ], explain: "Try a guide before you add another motor. A shape can't break down." },
+        { type: "text", html: "<h3>Three teams, one game</h3><p>All three of our FTC teams built roller intakes for BIOBUZZ. They don't look the same.</p>" },
+        { type: "cards", items: [
+          { title: "36378", image: "5041/ftc-36378-intake.jpg", alt: "Rubber bands stretched between printed discs", html: "Rubber bands between printed discs. Soft, cheap and quick to replace." },
+          { title: "36409", image: "5041/ftc-36409-intake.jpg", alt: "Rubber band roller with purple discs, driven by a belt", html: "Rubber bands too, with the motor up high and out of the way." },
+          { title: "37123", image: "5041/ftc-37123-intake.jpg", alt: "Gray wheels and rubber tubes on two shafts", html: "Grippy wheels first, then rubber tubes that sweep the balls up." }
+        ] },
+        { type: "image", src: "5041/cad-36378-roller-end.jpg", alt: "CAD model of a pink disc with hooks around the edge", caption: "One of 36378's discs. The hooks hold the rubber bands." },
+        { type: "question", id: "types-2", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
+          options: [
+            { text: "They unhook it and stretch on a new one", correct: true },
+            { text: "The other bands do the work for the rest of the season", why: "They'd wear out faster. Replace it." },
+            { text: "Rubber bands can't break in a match", why: "They can, and they do." }
+          ], explain: "They designed for the repair. Rubber bands are on their packing list." },
         { type: "calc", title: "How hard is it to hold an arm up?",
           intro: "Change the length, weight and angle.",
           inputs: [
@@ -59,7 +73,7 @@ window.TRAINING_LESSON = {
           outputs: [{ label: "Torque to hold it", unit: "in·lb", digits: 1, calc: (v) => v.w * v.l * Math.cos(v.g * Math.PI / 180) }],
           say: (v) => v.g === 0 ? "Level is the hardest position." : v.g === 90 ? "Straight up takes almost nothing." : "It gets easier as the arm goes up.",
           note: "This leaves out the weight of the arm itself." },
-        { type: "question", id: "types-2", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
+        { type: "question", id: "types-3", prompt: "Your arm can't lift its claw. Which change helps the most for the least work?",
           options: [
             { text: "Make the claw lighter", correct: true },
             { text: "Make the arm longer to get more leverage", why: "A longer arm makes it harder." },

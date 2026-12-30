@@ -23,6 +23,7 @@ window.TRAINING_LESSON = {
         ] },
         { type: "text", html: "<p>Each port number has a name in the <strong>robot configuration</strong>. Your code asks for that exact name.</p>" },
         { type: "code", code: "// The name in quotes must match the configuration exactly.\nDcMotor leftDrive = hardwareMap.get(DcMotor.class, \"leftDrive\");" },
+        { type: "image", src: "5041/ftc-37123-hubs.jpg", alt: "The Control Hub and Expansion Hub on Team 37123's robot, with bundled motor and encoder wires", caption: "Team 37123's Control Hub and Expansion Hub. Each bundle is tied, and the cable to the turret is wrapped." },
         { type: "question", id: "parts-1", prompt: "The Driver Station says it can't find “leftDrive.” The motor is plugged in. What's the most likely cause?",
           options: [
             { text: "The name in the configuration doesn't match the code", correct: true },
@@ -111,15 +112,21 @@ window.TRAINING_LESSON = {
     {
       id: "doc", title: "Write it down", minutes: 4,
       blocks: [
-        { type: "text", html: "<p>Make a <strong>port map</strong>. Keep a copy in the pit.</p>" },
-        { type: "code", code: "Hub        Port      Name in code   What it does\nControl    Motor 0   leftDrive      Left wheels\nControl    Motor 1   rightDrive     Right wheels\nControl    Servo 0   claw           Opens and closes the claw\nExpansion  Motor 0   lift           Raises the lift" },
-        { type: "question", id: "doc-1", prompt: "You swap two motor plugs during a repair, and the robot drives in circles. What would have prevented it?",
+        { type: "text", html: "<p>Make a <strong>port map</strong>. Keep a copy in the pit. This is Team 37123's:</p>" },
+        { type: "code", code: "Hub        Port      Name in code   Encoder?   What it does\nControl    Motor 0   frontLeft      optional   Front left wheel\nControl    Motor 1   frontRight     optional   Front right wheel\nControl    Motor 2   backLeft       optional   Back left wheel\nControl    Motor 3   backRight      optional   Back right wheel\nExpansion  Motor 0   turret         YES        Turns the turret\nExpansion  Motor 1   shooter        YES        Spins the flywheel\nExpansion  Motor 2   intake         no         Picks up balls\nExpansion  Motor 3   feeder         no         Pushes balls into the flywheel\nControl    USB       turretCam      -          Webcam on the turret" },
+        { type: "question", id: "doc-1", prompt: "The intake has no encoder cable. Is that a mistake?",
+          options: [
+            { text: "No. It just runs, so the code never needs to count its turns", correct: true },
+            { text: "Yes. Every motor needs one", why: "Only if the code uses it." },
+            { text: "Yes, because it will run backward without one", why: "Direction is set in the code." }
+          ], explain: "The turret and the shooter need one: one goes to an angle, and the other holds a speed." },
+        { type: "question", id: "doc-2", prompt: "You swap two motor plugs during a repair, and the robot drives in circles. What would have prevented it?",
           options: [
             { text: "Labels that match the port map", correct: true },
             { text: "Longer wires", why: "They'd reach even more wrong ports." },
             { text: "Writing the code to expect it", why: "The code should be able to trust the wiring." }
           ], explain: "With labels, anyone can put it back the right way." },
-        { type: "question", id: "doc-2", prompt: "When do you update the port map?",
+        { type: "question", id: "doc-3", prompt: "When do you update the port map?",
           options: [
             { text: "As soon as a wire moves", correct: true },
             { text: "At the end of the season", why: "It would be wrong until then." },

@@ -92,7 +92,7 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "command-based-java",
       "title": "FRC Command-Based Java Architecture",
-      "description": "Subsystems, commands, requirements, triggers, and building routines from small steps.",
+      "description": "Commands v3 for 2027: mechanisms, commands that yield, requirements, triggers and routines.",
       "category": "Programming",
       "path": "FRC-trainings/modules/command-based-java.html"
     },
@@ -107,8 +107,8 @@ window.TRAINING_SITE_MANIFEST = {
     {
       "program": "FRC",
       "slug": "vision-targeting",
-      "title": "FRC Vision Systems & Targeting",
-      "description": "When to use a camera, reading AprilTags, calibration, and small, safe movements.",
+      "title": "FRC Vision & AprilTags on Systemcore",
+      "description": "Plug a USB webcam into Systemcore, find an AprilTag, and turn the robot to face it.",
       "category": "Programming",
       "path": "FRC-trainings/modules/vision-targeting.html"
     },
@@ -211,6 +211,14 @@ window.TRAINING_SITE_MANIFEST = {
     },
     {
       "program": "FTC",
+      "slug": "ftc-a301-control-system",
+      "title": "FTC A301 & the New Control System",
+      "description": "Next year's smart motor, Motioncore and Systemcore: what changes, what doesn't, and how to get ready.",
+      "category": "Robot Design",
+      "path": "FTC-training/modules/ftc-a301-control-system.html"
+    },
+    {
+      "program": "FTC",
       "slug": "ftc-mechanism-design",
       "title": "FTC Mechanism Design",
       "description": "Following the game piece, rollers, claws, arms and guides, fair tests, and clearing jams.",
@@ -245,9 +253,17 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-vision-apriltags",
       "title": "FTC Vision & AprilTags",
-      "description": "When to use a camera, reading AprilTags, calibration, and small, safe movements.",
+      "description": "Webcams and the Limelight 3A: setup, reading a tag, choosing a target, and small, safe movements.",
       "category": "Programming",
       "path": "FTC-training/modules/ftc-vision-apriltags.html"
+    },
+    {
+      "program": "FTC",
+      "slug": "ftc-turret-targeting",
+      "title": "FTC Turret Targeting",
+      "description": "How Team 37123's robot aims itself: turret control, staying on target, shot tables and when to fire.",
+      "category": "Programming",
+      "path": "FTC-training/modules/ftc-turret-targeting.html"
     },
     {
       "program": "FTC",

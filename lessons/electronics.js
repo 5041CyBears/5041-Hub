@@ -41,7 +41,14 @@ window.TRAINING_LESSON = {
             { text: "Its breaker, wires and controller", correct: true },
             { text: "The battery and the main breaker", why: "If they had failed, everything would be off." },
             { text: "The radio", why: "The other motors are getting commands just fine." }
-          ], explain: "Start where that motor's path splits off from the rest." }
+          ], explain: "Start where that motor's path splits off from the rest." },
+        { type: "image", src: "5041/kuruk-pdh.jpg", alt: "REV Power Distribution Hub with orange WAGO levers, numbered channels and a CAN terminator switch", caption: "The power distribution hub on Kuruk. Each channel has a number. Big levers at the bottom take the battery wires." },
+        { type: "question", id: "power-3", prompt: "Look at the photo. What do the yellow and green levers near the top connect?",
+          options: [
+            { text: "The CAN bus", correct: true },
+            { text: "The battery", why: "That's the two big levers, marked + and −." },
+            { text: "A motor", why: "Motors get power from the red and black numbered channels." }
+          ], explain: "Yellow is CAN High, and green is CAN Low. The switch below it turns the end-of-line terminator on." }
       ]
     },
     {
@@ -126,6 +133,7 @@ window.TRAINING_LESSON = {
           { title: "Gyro", html: "Which way the robot is facing." },
           { title: "Camera", html: "Where a target is." }
         ] },
+        { type: "note", title: "What 5041 has used", html: "<p>We've used <strong>limit switches</strong> and a <strong>navX gyro</strong>. In 2027, Systemcore has a gyro built in. The newest navX (navX3) has 2027 software. If we want to use an older navX, test it on Systemcore first.</p>" },
         { type: "sort", id: "sensors-1", prompt: "Which sensor fits?", bins: ["Limit switch", "Beam break", "Absolute encoder", "Gyro"],
           items: [
             { text: "Know the arm's angle as soon as the robot turns on", bin: 2, why: "It remembers the angle without homing." },

@@ -50,13 +50,29 @@ window.TRAINING_LESSON = {
           ],
           say: (v) => 17 * v.b / v.a >= 24 ? "It can hold the arm level: that takes 12 × 2 = 24 in·lb." : "Not enough. Holding the arm level takes 12 × 2 = 24 in·lb.",
           note: "These are example numbers. Look up your own motor. A real arm also has its own weight and friction." },
-        { type: "question", id: "gears-1", prompt: "Your arm lifts slowly and the motor gets hot. What do you change first?",
+        { type: "text", html: "<h3>Our motors: goBILDA Yellow Jackets</h3><p>They all have the same motor inside. The gearbox makes the difference.</p>" },
+        { type: "cards", items: [
+          { title: "1,150 RPM", html: "7.9 kg·cm. Fast rollers." },
+          { title: "435 RPM", html: "18.7 kg·cm. Intakes, fast drivetrains." },
+          { title: "312 RPM", html: "24.3 kg·cm. Our Strafer drivetrains and 37123's turret." },
+          { title: "223 RPM", html: "38 kg·cm. Lifts." },
+          { title: "117 RPM", html: "68.4 kg·cm. Arms." },
+          { title: "6,000 RPM (no gearbox)", html: "1.47 kg·cm. Flywheels." }
+        ] },
+        { type: "text", html: "<p>1 kg·cm means that it can just hold 1 kilogram on an arm 1 centimeter long. That's the <strong>stall</strong> limit, so plan to use a quarter of it or less.</p>" },
+        { type: "question", id: "gears-1", prompt: "You need a motor for a flywheel. Which Yellow Jacket fits?",
+          options: [
+            { text: "The 6,000 RPM one", correct: true },
+            { text: "The 117 RPM one, because it has the most torque", why: "A flywheel needs speed. It would barely spin." },
+            { text: "The 312 RPM one, because we have plenty", why: "You'd have to gear it up about 15 times." }
+          ], explain: "Speed jobs get little or no gearbox. Heavy jobs get a big one." },
+        { type: "question", id: "gears-2", prompt: "Your arm lifts slowly and the motor gets hot. What do you change first?",
           options: [
             { text: "Add gear reduction, or make the load lighter", correct: true },
             { text: "Tell the driver to push the stick harder", why: "The motor is already at its limit." },
             { text: "Use less reduction so it moves faster", why: "It would have even less torque, and get hotter." }
           ], explain: "Let the gears do some of the work." },
-        { type: "question", id: "gears-2", prompt: "A 20-tooth gear drives a 60-tooth gear. What do you get?",
+        { type: "question", id: "gears-3", prompt: "A 20-tooth gear drives a 60-tooth gear. What do you get?",
           options: [
             { text: "Three times the torque, one-third of the speed", correct: true },
             { text: "Three times the speed, one-third of the torque", why: "That's the big gear driving the small one." },
@@ -107,6 +123,7 @@ window.TRAINING_LESSON = {
             { text: "Buy a stronger servo right away", why: "It would do the same thing with more force." },
             { text: "Turn the servo off while driving", why: "It would drop the game piece." }
           ], explain: "A bit of squeeze is enough. A soft pad helps too." },
+        { type: "note", title: "Next year", html: "<p>From 2027–28, teams can also use a new system with one smart motor, the <strong>A301</strong>, for everything. We have a whole module on it.</p>" },
         { type: "links", title: "References", items: [
           { text: "Game Manual 0: hardware", url: "https://gm0.org/en/latest/docs/hardware-components/index.html" },
           { text: "REV DUO documentation", url: "https://docs.revrobotics.com/docs/duo" }

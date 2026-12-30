@@ -45,7 +45,15 @@ window.TRAINING_LESSON = {
             { text: "The output turns the other way, and the ratio stays 5:1", correct: true },
             { text: "The ratio goes up, because there are more teeth", why: "The idler's teeth cancel out." },
             { text: "The output slows down by another 30 teeth", why: "Only the first and last gears set the ratio." }
-          ], explain: "Idlers change direction and fill space. That's all." }
+          ], explain: "Idlers change direction and fill space. That's all." },
+        { type: "image", src: "5041/kuruk-gears-18-72.jpg", alt: "A small 18-tooth gear between two large 72-tooth gears on our 2026 robot", caption: "A real gearbox from Kuruk. The small gear has 18 teeth. The big ones have 72." },
+        { type: "question", id: "basics-3", prompt: "The motor drives the 18-tooth gear. What happens at each 72-tooth gear?",
+          options: [
+            { text: "It turns at one-quarter of the speed, with about four times the torque", correct: true },
+            { text: "It turns four times as fast, with one-quarter of the torque", why: "That's a big gear driving a small one." },
+            { text: "One goes at one-quarter, the other at one-sixteenth", why: "Both are driven by the same small gear, so both get 4:1." }
+          ], explain: "72 ÷ 18 = 4. Both big gears turn the same way as each other, and opposite to the small one." },
+        { type: "image", src: "5041/cad-gearbox-panel.jpg", alt: "CAD model of the same gearbox built into a plate", caption: "The same gearbox in CAD. We build gearboxes straight into our CNC-cut panels." }
       ]
     },
     {

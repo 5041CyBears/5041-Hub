@@ -21,15 +21,15 @@ window.TRAINING_LESSON = {
           { title: "Elastic", html: "A dashboard for drivers during a match." },
           { title: "Glass", html: "Live graphs and tuning at practice." },
           { title: "AdvantageScope", html: "Look at logs after a match." },
-          { title: "Vendor apps", html: "REV Hardware Client and Phoenix Tuner X set up motor controllers: IDs, firmware, tests." }
+          { title: "REV Hardware Client", html: "Sets up our SPARK MAX controllers and NEO motors: IDs, firmware, tests." }
         ] },
-        { type: "sort", id: "map-1", prompt: "Which tool do you open?", bins: ["VS Code", "Driver Station", "Vendor app", "AdvantageScope"],
+        { type: "sort", id: "map-1", prompt: "Which tool do you open?", bins: ["VS Code", "Driver Station", "REV Hardware Client", "AdvantageScope"],
           items: [
-            { text: "Set a new motor controller's CAN ID", bin: 2, why: "Device settings live in the vendor's app." },
+            { text: "Set a new motor controller's CAN ID", bin: 2, why: "SPARK MAX settings live there." },
             { text: "Find out why the arm stopped in match 14", bin: 3, why: "The log has the answer." },
             { text: "Turn the robot on for practice", bin: 1, why: "Only the Driver Station can enable it." },
             { text: "Fix a typo in the intake code", bin: 0, why: "That's where the code is." },
-            { text: "Update the firmware on a motor controller", bin: 2, why: "Use the app made for that brand." }
+            { text: "Update the firmware on a SPARK MAX", bin: 2, why: "REV's app does that." }
           ], explain: "If you open the wrong tool, you'll spend an hour looking in the wrong place." },
         { type: "question", id: "map-2", prompt: "A video from 2025 says to use Shuffleboard. What do you do in 2027?",
           options: [
@@ -96,7 +96,8 @@ window.TRAINING_LESSON = {
             { text: "Save it for later, unless it fixes something that's broken", correct: true },
             { text: "Deploy it, since it's small", why: "Small changes have lost many matches." },
             { text: "Deploy it, and test it during the match", why: "There's no going back." }
-          ], explain: "The best competition code is the code that you've tested." }
+          ], explain: "The best competition code is the code that you've tested." },
+        { type: "text", html: "<h3>Systemcore has its own web page</h3><p>Connect to the robot and open <code>robot.local</code> in a browser. You can update Systemcore, see the devices on each CAN bus, and set up USB cameras.</p>" }
       ]
     },
     {
@@ -171,7 +172,7 @@ window.TRAINING_LESSON = {
         options: [
           { text: "Looking at logs after a match", correct: true },
           { text: "Writing code", why: "That's VS Code." },
-          { text: "Setting CAN IDs on new devices", why: "That's a vendor app." }
+          { text: "Setting CAN IDs on new devices", why: "That's the REV Hardware Client." }
         ], explain: "Match replays, with data." },
       { id: "f3", lesson: "map", prompt: "Which controller do FRC robots use in 2027?",
         options: [

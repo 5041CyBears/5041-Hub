@@ -14,6 +14,7 @@ window.TRAINING_LESSON = {
       id: "parts", title: "How a flywheel shoots", minutes: 5,
       blocks: [
         { type: "text", html: "<p>A flywheel is a fast, heavy wheel. It grabs the game piece, speeds it up and lets go. Every shot takes some energy out of the wheel, so it slows down for a moment.</p>" },
+        { type: "image", src: "5041/kuruk-shooters.jpg", alt: "Two flywheel shooters side by side on our 2026 robot, with curved black hoods", caption: "Kuruk had two shooters side by side. Each had wheels and a curved hood that we printed." },
         { type: "cards", items: [
           { title: "One wheel and a hood", html: "The piece rolls between the wheel and a curved backplate. Simple, and it adds backspin." },
           { title: "Two wheels", html: "A wheel on each side. Less spin, and the two speeds can be set separately." },
@@ -55,7 +56,14 @@ window.TRAINING_LESSON = {
           ],
           say: () => "Real shots are slower, because the piece slips a little.",
           note: "Check the wheel's top safe speed with the company that makes it. Some wheels grow or come apart when they spin too fast." },
-        { type: "order", id: "tune-1", prompt: "Tune a new shooter.",
+        { type: "image", src: "5041/shooter-prototype.jpg", alt: "A shooter layout on paper with a wheel, rollers and a curved hood", caption: "Before we cut anything, we laid out Kuruk's shooter on paper with real wheels." },
+        { type: "question", id: "tune-1", prompt: "Why lay it out on paper with real wheels first?",
+          options: [
+            { text: "You can move a wheel in seconds and check the compression", correct: true },
+            { text: "It's what the judges want to see", why: "They like it, but that isn't why." },
+            { text: "You don't need CAD after that", why: "You still do. Now you know what to draw." }
+          ], explain: "Paper is the cheapest prototype there is." },
+        { type: "order", id: "tune-2", prompt: "Tune a new shooter.",
           steps: [
             "Add a guard and safety glasses for everyone",
             "Feed the pieces the same way every time",
@@ -65,13 +73,13 @@ window.TRAINING_LESSON = {
             "Write down what worked"
           ],
           hint: "Make it safe, then make it consistent, then make it accurate.", explain: "Change one thing at a time. Shoot at least ten each time." },
-        { type: "question", id: "tune-2", prompt: "Your shots land in a tight group, but 2 feet short. What do you change?",
+        { type: "question", id: "tune-3", prompt: "Your shots land in a tight group, but 2 feet short. What do you change?",
           options: [
             { text: "A little more speed or angle", correct: true },
             { text: "The compression", why: "The group is tight, so the grip is already good." },
             { text: "The feeder", why: "It's feeding the same way each time." }
           ], explain: "Tight but off target is easy to fix. Spread out is the hard problem." },
-        { type: "question", id: "tune-3", prompt: "Your shots land everywhere. What do you look at first?",
+        { type: "question", id: "tune-4", prompt: "Your shots land everywhere. What do you look at first?",
           options: [
             { text: "Whether each piece goes in the same way, at the same wheel speed", correct: true },
             { text: "The aim", why: "You can't aim something that isn't consistent." },

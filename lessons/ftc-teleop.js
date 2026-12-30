@@ -137,6 +137,14 @@ window.TRAINING_LESSON = {
             { text: "“Can you get used to it?”", why: "Fix it instead." },
             { text: "“Weird how? The code is right.”", why: "It can be right and still hard to drive." }
           ], explain: "The driver is the one who uses it. Listen." },
+        { type: "text", html: "<h3>One place for every number</h3><p>Team 37123 keeps all its names and tuning numbers in one file, <code>RobotConstants</code>. Nothing else has to change at an event.</p>" },
+        { type: "code", code: "public static double DRIVE_DEADBAND   = 0.05;\npublic static double DRIVE_SLOW_SCALE = 0.35;   // left bumper: precision mode\npublic static double DRIVE_TURN_SCALE = 0.85;   // soften turning a little" },
+        { type: "question", id: "safe-5", prompt: "The driver wants slow mode to be a bit faster. Where do you change it?",
+          options: [
+            { text: "<code>DRIVE_SLOW_SCALE</code>, in one place", correct: true },
+            { text: "In every line that uses 0.35", why: "You'd miss one." },
+            { text: "In the gamepad's settings", why: "It doesn't know about slow mode." }
+          ], explain: "A number with a name can be found, explained and changed safely." },
         { type: "links", title: "References", items: [
           { text: "Game Manual 0: mecanum TeleOp", url: "https://gm0.org/en/latest/docs/software/tutorials/mecanum-drive.html" },
           { text: "Game Manual 0: using gamepads", url: "https://gm0.org/en/latest/docs/software/tutorials/gamepad.html" }

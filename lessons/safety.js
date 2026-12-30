@@ -157,7 +157,7 @@ window.TRAINING_LESSON = {
             "Move people back and get a mentor",
             "Put on safety glasses and rubber gloves",
             "Cover the acid with baking soda until the fizzing stops",
-            "Bag the battery and place it in the thick plastic bin",
+            "Place the battery in the leak-proof plastic bin",
             "Neutralize the area again and wipe it up",
             "Bag the used towels and gloves for disposal"
           ],

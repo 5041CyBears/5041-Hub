@@ -29,6 +29,10 @@ window.TRAINING_LESSON = {
           { title: "Paper", html: "Rosters and forms, portfolio, port map, checklists" },
           { title: "People", html: "Safety glasses, water, food, layers, medicine from home" }
         ] },
+        { type: "text", html: "<h3>Our checklists</h3><p>You don't have to remember it all. Print our event checklists and tick things off. They're based on the lists that our three teams used this fall.</p>" },
+        { type: "links", title: "Print these", items: [
+          { text: "5041 event and battery checklists", file: "pdfs/5041-event-checklists.pdf" }
+        ] },
         { type: "question", id: "before-2", prompt: "You have room for one more box. What goes in?",
           options: [
             { text: "Spare motors, servos and cables", correct: true },
@@ -107,7 +111,22 @@ window.TRAINING_LESSON = {
     {
       id: "people", title: "Matches and people", minutes: 6,
       blocks: [
-        { type: "order", id: "people-1", prompt: "You're up in two matches. Put it in order.",
+        { type: "text", html: "<h3>A real pre-match list</h3><p>This is what Team 37123 checks before each match:</p>" },
+        { type: "list", items: [
+          "The battery is plugged in <strong>and strapped down</strong>.",
+          "The turret faces forward <strong>before</strong> INIT, with its cable in front.",
+          "Four balls are loaded for autonomous.",
+          "The gamepad is connected as number 1: Options and X together.",
+          "The right alliance is chosen: Square for blue, Circle for red.",
+          "The number signs are the right color."
+        ] },
+        { type: "question", id: "people-1", prompt: "Which of those would be the worst to forget?",
+          options: [
+            { text: "Turning the turret forward before INIT", correct: true },
+            { text: "Changing the number signs", why: "You'd be told to fix it, but the robot would still work." },
+            { text: "Loading four balls", why: "You'd lose a few points, but the rest still works." }
+          ], explain: "Everything after it depends on it: the aim is wrong all match, and the cable could be pulled out. Put a star next to items like that on your list." },
+        { type: "order", id: "people-2", prompt: "You're up in two matches. Put it in order.",
           steps: [
             "Find your alliance partner and make a plan",
             "Check the battery and the selected autonomous",
@@ -117,13 +136,13 @@ window.TRAINING_LESSON = {
             "Listen for the start"
           ],
           hint: "Talk, check, go, place, connect, listen.", explain: "Say your plan in one sentence: “You start left, we start right.”" },
-        { type: "question", id: "people-2", prompt: "You lose a match because of a driving mistake. What helps most?",
+        { type: "question", id: "people-3", prompt: "You lose a match because of a driving mistake. What helps most?",
           options: [
             { text: "“What did you see? What do we try next time?”", correct: true },
             { text: "“It's fine. Don't think about it.”", why: "It's kind, but you miss the lesson." },
             { text: "“We practiced that!”", why: "They know. It only adds pressure." }
           ], explain: "Keep it short, kind and about the next match." },
-        { type: "question", id: "people-3", prompt: "Your drivers haven't had lunch, and it's 2:00. What do you do?",
+        { type: "question", id: "people-4", prompt: "Your drivers haven't had lunch, and it's 2:00. What do you do?",
           options: [
             { text: "Trade off, so that they can eat and rest", correct: true },
             { text: "Let them wait until after the playoffs", why: "Tired, hungry drivers make mistakes." },
@@ -136,7 +155,7 @@ window.TRAINING_LESSON = {
           "Write down the top three things to fix.",
           "Celebrate something."
         ] },
-        { type: "question", id: "people-4", prompt: "When's the best time to write down what to fix?",
+        { type: "question", id: "people-5", prompt: "When's the best time to write down what to fix?",
           options: [
             { text: "Before you leave, while you remember", correct: true },
             { text: "At the next meeting", why: "You'll have forgotten the details." },

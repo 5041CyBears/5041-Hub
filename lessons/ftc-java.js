@@ -15,6 +15,7 @@ window.TRAINING_LESSON = {
       blocks: [
         { type: "text", html: "<p>Each FTC program is called an <strong>OpMode</strong>. You choose it on the Driver Station, press INIT, then press START.</p>" },
         { type: "code", code: "@TeleOp(name = \"First Drive\")                      // its name on the Driver Station\npublic class FirstDrive extends LinearOpMode {\n\n  @Override\n  public void runOpMode() {\n    DcMotor left = hardwareMap.get(DcMotor.class, \"leftDrive\");\n\n    telemetry.addData(\"Status\", \"Ready\");\n    telemetry.update();\n\n    waitForStart();                                // wait here for START\n\n    while (opModeIsActive()) {                     // repeat until STOP\n      left.setPower(-gamepad1.left_stick_y);\n    }\n  }\n}" },
+        { type: "note", title: "Where do you type it?", html: "<p>We mostly use <strong>OnBot Java</strong>. Connect your laptop to the robot's Wi-Fi and open <code>192.168.43.1:8080</code> in a browser. You write the code there, press the wrench to build it, and it's on the robot. There's nothing to install.</p>" },
         { type: "order", id: "opmode-1", prompt: "Put what happens in order.",
           steps: [
             "The driver chooses the OpMode and presses INIT",
@@ -125,7 +126,14 @@ window.TRAINING_LESSON = {
             { text: "The lift stops halfway with no error", bin: 2, why: "Show the position and the target." },
             { text: "“';' expected”", bin: 0, why: "Something is missing at the end of a line." }
           ], explain: "The message usually tells you where to look." },
-        { type: "order", id: "debug-3", prompt: "Fix a bug.",
+        { type: "note", warning: true, title: "OnBot Java lives on the robot", html: "<p>If the Control Hub is reset, your code goes with it. Download your files after each meeting, and save them in the team's Drive.</p>" },
+        { type: "question", id: "debug-3", prompt: "Two people edit the same OnBot Java file at the same time, from two laptops. What can happen?",
+          options: [
+            { text: "One person's changes overwrite the other's", correct: true },
+            { text: "The robot runs both versions, one after the other", why: "There's only one file." },
+            { text: "Java joins them together", why: "It doesn't." }
+          ], explain: "One person types, and the other reads and checks. Then swap." },
+        { type: "order", id: "debug-4", prompt: "Fix a bug.",
           steps: [
             "Make it happen again",
             "Read the error, or show the values",

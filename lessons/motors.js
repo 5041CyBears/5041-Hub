@@ -101,6 +101,14 @@ window.TRAINING_LESSON = {
             { text: "It goes up, because the motor spins faster", why: "It does spin faster, but current follows torque, and torque went down." },
             { text: "It stays the same, because the load is the same", why: "The arm's load is the same, but the gears share the work." }
           ], explain: "The gears multiply the motor's torque, so the motor doesn't have to twist as hard." },
+        { type: "text", html: "<h3>What we use</h3><p>Most of our mechanisms have a <strong>NEO</strong>, a <strong>SPARK MAX</strong> controller and a REV <strong>MAXPlanetary</strong> gearbox. The gearbox is a stack of <strong>cartridges</strong>. Each one slows the motor down, and the ratios multiply: a 4:1 and a 5:1 make 20:1.</p>" },
+        { type: "image", src: "5041/kuruk-neo-gearbox.jpg", alt: "Two NEO motors driving a flywheel shooter on our 2026 robot", caption: "NEO motors on Kuruk's shooter. A flywheel needs speed, so they have very little reduction." },
+        { type: "question", id: "gearing-cartridges", prompt: "Your arm needs about 60:1. You have 3:1, 4:1 and 5:1 cartridges. What do you stack?",
+          options: [
+            { text: "3:1, 4:1 and 5:1", correct: true },
+            { text: "5:1 and 5:1, plus a 4:1", why: "That multiplies to 100:1. The arm would be slower than you need." },
+            { text: "Twelve 5:1 cartridges, because 12 × 5 is 60", why: "Ratios multiply. They don't add. Twelve would be far too much." }
+          ], explain: "3 × 4 × 5 = 60. Check REV's load ratings before you stack for a heavy arm." },
         { type: "question", id: "gearing-toohigh", prompt: "So why not gear everything 200:1?",
           options: [
             { text: "The mechanism would be too slow to be useful in a match", correct: true },
