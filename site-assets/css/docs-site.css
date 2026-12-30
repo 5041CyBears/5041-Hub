@@ -121,14 +121,17 @@ body[data-page="home"] > #docs-home-content {
   flex: 1;
 }
 
-.docs-program-pill {
-  font: 700 0.75rem "Droid Sans", Arial, sans-serif;
-
-  border: 1px solid #777;
-  padding: 7px 10px;
-  border-radius: 999px;
+.home-return {
+  flex: none;
+  padding: 10px 0;
 
   color: #fff;
+  font: 700 0.95rem "Droid Sans", Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.home-return:hover {
+  text-decoration-thickness: 3px;
 }
 
 .docs-menu-button {
@@ -317,11 +320,6 @@ body[data-page="home"] > #docs-home-content {
 
 .docs-nav-module-link {
   padding-left: 18px;
-  font-weight: 400;
-}
-
-.docs-nav-resource-link {
-  padding-left: 9px;
   font-weight: 400;
 }
 
@@ -719,10 +717,6 @@ body[data-page="home"] > #docs-home-content {
     display: block;
   }
 
-  .docs-program-pill {
-    display: none;
-  }
-
   .docs-main {
     padding: 20px 15px 55px;
   }
@@ -916,6 +910,10 @@ body[data-page="home"] > #docs-home-content {
 @media (max-width: 560px) {
   .docs-header-inner { gap: 10px; padding: 0 12px; }
   .docs-brand-subtitle { display: none; }
+  .home-return { font-size: 0.85rem; }
+  .home-return span { display: none; }
+  .docs-menu-button ~ .docs-brand .docs-brand-copy { display: none; }
+  .account-button { max-width: 30vw; }
 }
 
 .account-button:hover { background: #fff; color: #111; }
