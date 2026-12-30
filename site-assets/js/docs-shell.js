@@ -27,9 +27,6 @@
   const manifest =
     (window.TRAINING_SITE_MANIFEST || {}).modules || [];
 
-  const resourceManifest =
-    (window.TRAINING_SITE_MANIFEST || {}).resources || [];
-
   const isHomePage =
     document.body.dataset.page === "home";
 
@@ -443,16 +440,6 @@
 
 
     /* -------------------------------------------------------
-       Header Status Pill
-       ------------------------------------------------------- */
-
-    const pillText =
-      isHomePage
-        ? "Training Home"
-        : program + " Training";
-
-
-    /* -------------------------------------------------------
        Assemble Header
        ------------------------------------------------------- */
 
@@ -462,11 +449,6 @@
       make(
         "span",
         "docs-header-spacer"
-      ),
-      make(
-        "span",
-        "docs-program-pill",
-        pillText
       )
     );
 
@@ -476,6 +458,20 @@
     if (accountButton) {
       inner.append(accountButton);
     }
+
+    const homeReturn =
+      makeLink(
+        new URL("index.html", root),
+        "home-return"
+      );
+
+    homeReturn.append(
+      "Return ",
+      make("span", "", "to "),
+      "home"
+    );
+
+    inner.append(homeReturn);
 
     header.append(inner);
 
@@ -904,39 +900,6 @@
 
 
     /* -------------------------------------------------------
-       Resources and Other 5041 Pages
-       Drawn in the order they appear in site-manifest.js.
-       These links stay permanently visible.
-       ------------------------------------------------------- */
-
-    if (resourceManifest.length) {
-      const resourcesGroup =
-        make(
-          "nav",
-          "docs-nav-group docs-nav-resource-group"
-        );
-
-      resourcesGroup.append(
-        make(
-          "div",
-          "docs-nav-heading",
-          "Resources"
-        ),
-        ...resourceManifest.map(
-          (item) =>
-            makeLink(
-              new URL(item.path, root),
-              "docs-nav-link docs-nav-resource-link",
-              item.title
-            )
-        )
-      );
-
-      sidebar.append(resourcesGroup);
-    }
-
-
-    /* -------------------------------------------------------
        Search Filtering
        Matching categories are automatically opened while the
        user searches. Clearing the search restores the saved
@@ -964,45 +927,6 @@
 
         homeGroup.hidden =
           searching && !homeMatches;
-
-
-        /* Resources */
-
-        const resourcesGroup =
-          sidebar.querySelector(
-            ".docs-nav-resource-group"
-          );
-
-        if (resourcesGroup) {
-          const resourcesHeadingMatches =
-            "resources".includes(query);
-
-          let visibleResources = 0;
-
-          resourcesGroup
-            .querySelectorAll(
-              ".docs-nav-resource-link"
-            )
-            .forEach((resourceLink) => {
-              const matches =
-                !searching ||
-                resourcesHeadingMatches ||
-                resourceLink.textContent
-                  .toLowerCase()
-                  .includes(query);
-
-              resourceLink.hidden =
-                !matches;
-
-              if (matches) {
-                visibleResources += 1;
-              }
-            });
-
-          resourcesGroup.hidden =
-            searching &&
-            visibleResources === 0;
-        }
 
 
         /* Program Categories */

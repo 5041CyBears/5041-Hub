@@ -178,3 +178,4 @@
 .lesson-bug .lesson-option.wrong:has(input) { background: #5c1010; box-shadow: inset 5px 0 0 #ff8a8a; }
 .lesson-bug-fix { margin: 16px 0 6px; font-weight: 700; }
 .lesson-bug .lesson-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson-option > span { min-width: 0; overflow-wrap: anywhere; }

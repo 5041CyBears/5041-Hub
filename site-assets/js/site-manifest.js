@@ -345,13 +345,5 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Robot Design",
       "path": "FTC-training/modules/ftc-reliability-maintainability.html"
     }
-  ],
-  "resources": [
-    { "title": "5041 team documents", "path": "resources.html?for=5041" },
-    { "title": "FRC resources", "path": "resources.html?for=FRC" },
-    { "title": "FTC resources", "path": "resources.html?for=FTC" },
-    { "title": "LEGO League resources", "path": "resources.html?for=FLL" },
-    { "title": "ROAR Report", "path": "roar-report.html" },
-    { "title": "Timeclock", "path": "https://5041cybears.github.io/Hours-Tracker-App/" }
   ]
 };
