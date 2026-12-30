@@ -1592,13 +1592,7 @@
         " / "
       ),
 
-      makeLink(
-        new URL(
-          "training.html#" +
-          program.toLowerCase(),
-          root
-        ),
-        "",
+      document.createTextNode(
         program
       ),
 
