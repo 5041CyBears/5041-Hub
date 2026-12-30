@@ -25,18 +25,25 @@ window.TRAINING_LESSON = {
             { text: "Move a heavy load a short way and hold it there", bin: 2, why: "Slow, strong and hard to push back." },
             { text: "Push an intake out a short way and pull it in quickly", bin: 1, why: "Simple and direct in both directions." }
           ], explain: "Think about distance, speed, load and what happens when the power goes off." },
+        { type: "image", src: "5041/ursula-elevator.jpg", alt: "CAD of our 2025 robot with its elevator low and high. A red stage slides up out of black uprights", caption: "Ursula, our 2025 robot, drawn low and high from our CAD. The black uprights stay still, the red stage slides up them, and the gray carriage slides up the red stage." },
+        { type: "question", id: "kinds-2", prompt: "Look at the high position. Part of the red stage is still inside the black uprights. Why?",
+          options: [
+            { text: "The overlap keeps the stage straight and strong", correct: true },
+            { text: "The motor wasn't strong enough to lift it all the way", why: "It's a drawing. The overlap is on purpose." },
+            { text: "It leaves room for a third stage", why: "It has nothing to do with that." }
+          ], explain: "In the CAD, more than 10 inches still overlap. Pull it out too far, and it wobbles and jams." },
         { type: "text", html: "<h3>Two ways to rig stages</h3>" },
         { type: "cards", items: [
           { title: "Continuous", html: "One long line runs through all the stages. Stages may not move in the same order each time. The line moves farther, and the load on it is lower." },
           { title: "Cascade", html: "Each stage pulls the next one, so all the stages move <strong>together</strong>. It's quicker, but the first line carries more load." }
         ] },
-        { type: "question", id: "kinds-2", prompt: "In a two-stage cascade lift, the first stage goes up 10 inches. How far does the carriage on the next stage go up?",
+        { type: "question", id: "kinds-3", prompt: "In a two-stage cascade lift, the first stage goes up 10 inches. How far does the carriage on the next stage go up?",
           options: [
             { text: "About 20 inches", correct: true },
             { text: "About 10 inches", why: "It moves 10 with the stage, and 10 more along it." },
             { text: "About 5 inches", why: "It gains distance. It doesn't lose it." }
           ], explain: "Each stage adds its own travel. The cost is more load on the drive." },
-        { type: "question", id: "kinds-3", prompt: "You've found a good rigging diagram online. What do you do before cutting the line?",
+        { type: "question", id: "kinds-4", prompt: "You've found a good rigging diagram online. What do you do before cutting the line?",
           options: [
             { text: "Trace every section, and check that it moves the right way", correct: true },
             { text: "Copy it exactly, since it worked for them", why: "Your stages and pulleys may not match theirs." },
@@ -111,7 +118,26 @@ window.TRAINING_LESSON = {
           "<strong>Smooth moves.</strong> Ramp the speed up and down."
         ] },
         { type: "note", warning: true, title: "Never trust a raised lift", html: "<p>A motor can't be trusted to hold it. A line can snap. Before hands go near it, lower it or put in a solid block, then unplug the battery.</p>" },
-        { type: "order", id: "safe-1", prompt: "Get a new lift ready to run fast.",
+        { type: "text", html: "<h3>Ursula's heights</h3><p>Ursula's code had a name for each height in 2025. The numbers are <strong>motor turns</strong> from the bottom.</p>" },
+        { type: "cards", items: [
+          { title: "Start and L1", html: "2 turns" },
+          { title: "L2", html: "38 turns" },
+          { title: "L3", html: "98 turns" },
+          { title: "L4", html: "180 turns" }
+        ] },
+        { type: "question", id: "safe-1", prompt: "Someone turns Ursula on while the elevator is halfway up. The driver presses L4. What can happen?",
+          options: [
+            { text: "It tries to go too high, because the code thinks that halfway is zero", correct: true },
+            { text: "It goes to L4 as usual, since the encoder remembers", why: "A motor's own encoder starts at zero each time." },
+            { text: "It stays still, since it's already near L4", why: "It'll do all 180 turns from wherever it is." }
+          ], explain: "That's why you home it first. Add a switch at the bottom, and set the count to zero there." },
+        { type: "question", id: "safe-2", prompt: "For most heights, Ursula's code moved the <strong>coral arm</strong> first and then the elevator. Why does the order matter?",
+          options: [
+            { text: "The arm has to be out of the way before the elevator moves", correct: true },
+            { text: "The arm's motor needs time to warm up", why: "Motors don't need that." },
+            { text: "The elevator can't lift while the arm is down", why: "It can. It might hit something, though." }
+          ], explain: "Look closely, and there's a catch: the code <em>started</em> the arm and went straight on. It never checked that the arm had arrived. It's better to wait for it." },
+        { type: "order", id: "safe-3", prompt: "Get a new lift ready to run fast.",
           steps: [
             "Slide it by hand through its full range",
             "Check the hard stops and the overlap",
@@ -121,13 +147,13 @@ window.TRAINING_LESSON = {
             "Raise the speed, and check the line for wear"
           ],
           hint: "Hands first, then slow power, then limits, then speed.", explain: "If it isn't smooth by hand, power will only break it faster." },
-        { type: "question", id: "safe-2", prompt: "A lift's current goes up at the same height every time. What does it tell you?",
+        { type: "question", id: "safe-4", prompt: "A lift's current goes up at the same height every time. What does it tell you?",
           options: [
             { text: "Something is rubbing or binding there", correct: true },
             { text: "The battery is getting low", why: "It would affect every height." },
             { text: "The lift is moving faster there", why: "Friction or a bind is more likely." }
           ], explain: "Log it. It's an early warning, before something breaks." },
-        { type: "question", id: "safe-3", prompt: "You need to fix a pulley at the top of a raised lift. What do you do?",
+        { type: "question", id: "safe-5", prompt: "You need to fix a pulley at the top of a raised lift. What do you do?",
           options: [
             { text: "Block or lower it, then unplug the battery", correct: true },
             { text: "Set the motors to brake mode", why: "They slow it down, but they may not hold it." },

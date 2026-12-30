@@ -85,12 +85,24 @@ window.TRAINING_LESSON = {
           { text: "Onshape for FIRST teams", url: "https://www.onshape.com/en/education/first-robotics" },
           { text: "FRCDesign.org guided course", url: "https://www.frcdesign.org/" }
         ] },
+        { type: "text", html: "<h3>One intake, three versions</h3><p>This is how Ursula's coral intake changed in CAD in 2025.</p>" },
+        { type: "cards", items: [
+          { title: "Version 1", image: "5041/coral-intake-v1.jpg", alt: "A simple bent polycarbonate box on two arms", html: "A bent polycarbonate box on two arms." },
+          { title: "Version 2", image: "5041/coral-intake-v2.jpg", alt: "The box with a stiff frame, two red cross bars and a gearbox plate", html: "A stiffer frame, cross bars, and a plate for a motor." },
+          { title: "Final", image: "5041/coral-intake-final.jpg", alt: "An open intake with a black wheel, a red shaft and curved sides", html: "Open and curved, with a wheel that grips." }
+        ] },
+        { type: "question", id: "cad-2", prompt: "What's the best reason to keep the old versions?",
+          options: [
+            { text: "You can see what you tried, and why you changed it", correct: true },
+            { text: "You can go back to version 1 if the final one looks strange", why: "Looks aren't a reason to go back." },
+            { text: "Onshape charges you for deleting files", why: "It doesn't." }
+          ], explain: "It also gives you real evidence for judges: “We made three versions, and here's what each one taught us.”" },
         { type: "text", html: "<h3>How we make parts</h3>" },
         { type: "cards", items: [
           { title: "3D printing", image: "5041/printers.jpg", alt: "Our row of Bambu Lab 3D printers", html: "Curved or odd shapes: pulleys, hoods, brackets, camera holders." },
           { title: "CNC cutting", image: "5041/cnc-cutting.jpg", alt: "Our X-Carve CNC cutting polycarbonate", html: "Flat plates of polycarbonate or aluminum: side panels, gearbox plates." }
         ] },
-        { type: "sort", id: "cad-2", prompt: "Print it or cut it?", bins: ["3D print", "CNC cut"],
+        { type: "sort", id: "cad-3", prompt: "Print it or cut it?", bins: ["3D print", "CNC cut"],
           items: [
             { text: "A curved hood for the shooter", bin: 0, why: "It isn't flat." },
             { text: "A side panel, 20 inches long and ¼ inch thick", bin: 1, why: "It's big and flat." },
@@ -98,7 +110,7 @@ window.TRAINING_LESSON = {
             { text: "A plate that holds two bearings an exact distance apart", bin: 1, why: "Flat, stiff and accurate." }
           ], explain: "Flat and big goes to the X-Carve. Small and shaped goes to the printers." },
         { type: "image", src: "5041/cad-intake-panel.jpg", alt: "CAD drawing of an intake side panel with rows of triangular holes", caption: "Kuruk's intake panel, before we cut it. A DXF file from Onshape goes to the X-Carve's software." },
-        { type: "question", id: "cad-3", prompt: "Why does the panel have triangles cut out of it?",
+        { type: "question", id: "cad-4", prompt: "Why does the panel have triangles cut out of it?",
           options: [
             { text: "It gets much lighter, and stays stiff", correct: true },
             { text: "It's easier to see through", why: "It's clear plastic already." },

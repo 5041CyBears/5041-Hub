@@ -129,5 +129,57 @@ window.LessonWidgets = (function () {
     update();
   }
 
-  return { motorLab, pidLab, simulateElevator };
+  /* Swerve from above. Forward is up, + strafe is left, + turn is counterclockwise.
+     Each wheel's motion = the robot's motion + the turning motion at that corner. */
+  function swerveStates(fwd, left, turn) {
+    const corners = [["Front left", 1, 1], ["Front right", 1, -1], ["Back left", -1, 1], ["Back right", -1, -1]];
+    const wheels = corners.map(([name, x, y]) => {
+      const vx = fwd - turn * y * Math.SQRT1_2, vy = left + turn * x * Math.SQRT1_2;
+      return { name, x, y, vx, vy, speed: Math.hypot(vx, vy) };
+    });
+    const top = Math.max(1, ...wheels.map((w) => w.speed));
+    for (const w of wheels) { w.vx /= top; w.vy /= top; w.speed /= top; }
+    return { wheels, limited: top > 1.001 };
+  }
+
+  function swerveLab(box, { el }) {
+    const pct = (v) => v + "%";
+    const s = {
+      fwd: slider(el, "Forward / back", -100, 100, 10, 50, pct, update),
+      left: slider(el, "Left / right (+ is left)", -100, 100, 10, 0, pct, update),
+      turn: slider(el, "Turn (+ is counterclockwise)", -100, 100, 10, 0, pct, update)
+    };
+    const plot = el("div", { class: "widget-plot" });
+    const verdict = el("p", { class: "widget-verdict", role: "status" });
+    const preset = (text, f, l, t) => el("button", { type: "button", class: "lesson-button secondary", onclick: () => {
+      s.fwd.value = f; s.left.value = l; s.turn.value = t; update();
+    } }, text);
+    box.append(
+      el("p", {}, "This is the robot from above. Each arrow shows where a wheel points and how fast it goes."),
+      plot, verdict, ...Object.values(s).map((x) => x.node),
+      el("div", { class: "lesson-actions" }, preset("Straight", 60, 0, 0), preset("Sideways", 0, 60, 0), preset("Spin", 0, 0, 60), preset("Drive and spin", 60, 0, 60)));
+    function update() {
+      const r = swerveStates(s.fwd.value / 100, s.left.value / 100, s.turn.value / 100);
+      const wheel = (w) => {
+        const cx = 300 - w.y * 90, cy = 150 - w.x * 80;
+        const angle = w.speed < 0.01 ? 0 : Math.atan2(-w.vy, w.vx) * 180 / Math.PI;
+        const len = w.speed * 58;
+        return '<g transform="translate(' + cx + " " + cy + ") rotate(" + angle.toFixed(1) + ')"><rect x="-9" y="-20" width="18" height="40" fill="#222"/>'
+          + (len > 1 ? '<line x1="0" x2="0" y1="0" y2="' + (-len).toFixed(1) + '" stroke="#980000" stroke-width="5"/><polygon points="-9,' + (-len).toFixed(1) + " 9," + (-len).toFixed(1) + " 0," + (-len - 14).toFixed(1) + '" fill="#980000"/>' : "") + "</g>"
+          + '<text x="' + (cx - w.y * 72) + '" y="' + (cy + 5) + '" text-anchor="middle">' + Math.round(w.speed * 100) + "%</text>";
+      };
+      plot.innerHTML = '<svg viewBox="0 0 600 300" role="img" aria-label="' + r.wheels.map((w) => w.name + " " + Math.round(w.speed * 100) + " percent").join(", ") + '">'
+        + '<rect x="210" y="70" width="180" height="160" fill="#f3f3f3" stroke="#666" stroke-width="3"/><text x="300" y="155" text-anchor="middle">front is up</text>'
+        + r.wheels.map(wheel).join("") + "</svg>";
+      const f = s.fwd.value, l = s.left.value, t = s.turn.value;
+      verdict.textContent = !f && !l && !t ? "Not moving."
+        : r.limited ? "You asked for more than 100%, so every wheel slows down by the same share. The path stays the same."
+        : !t ? "No turning, so all four wheels match."
+        : !f && !l ? "Spinning in place. The wheels point around a circle, all at the same speed."
+        : "Moving and turning at once, so each wheel gets its own direction and speed.";
+    }
+    update();
+  }
+
+  return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates };
 })();

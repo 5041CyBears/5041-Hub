@@ -102,14 +102,33 @@ window.TRAINING_LESSON = {
             { text: "Set a much higher speed for all three", why: "The first one would go long." },
             { text: "Feed them faster, before the wheel slows down", why: "The wheel slows on each shot, so it gets worse." }
           ], explain: "Let the sensor decide, not a timer." },
-        { type: "question", id: "recover-2", prompt: "Which “ready to shoot” check is best?",
+        { type: "text", html: "<h3>What Kuruk did</h3><p>Kuruk's four shooter motors all ran at one setting: <code>set(0.4)</code>. That means <strong>40% of whatever the battery has</strong>. Nothing measured the wheel.</p>" },
+        { type: "calc", title: "40% of what?",
+          intro: "A NEO turns about 473 RPM for each volt when nothing is slowing it down.",
+          inputs: [
+            { id: "p", label: "Setting", min: 10, max: 100, step: 5, value: 40, unit: "%" },
+            { id: "b", label: "Battery", min: 9, max: 13, step: 0.1, value: 12.6, unit: "V" }
+          ],
+          outputs: [
+            { label: "Volts to the motor", unit: "V", digits: 1, calc: (v) => v.p / 100 * v.b },
+            { label: "Motor speed", unit: "RPM", calc: (v) => v.p / 100 * v.b * 473 }
+          ],
+          say: (v) => v.b < 11.5 ? "A tired battery gives a slower wheel and a shorter shot. The code didn't change." : "Now slide the battery down to 10.5, like at the end of a hard match.",
+          note: "A real wheel is a little slower, because of friction and the balls." },
+        { type: "question", id: "recover-2", prompt: "In match 1, a robot like Kuruk scores from its favorite spot. By match 9, with an older battery, the same shot falls short. What's the best fix?",
+          options: [
+            { text: "Measure the wheel's speed, and let the controller hold a target RPM", correct: true },
+            { text: "Change 0.4 to 0.45", why: "Then it shoots long with a fresh battery." },
+            { text: "Always use a brand-new battery", why: "We can't, and it drops during a match anyway." }
+          ], explain: "Ask for a <strong>speed</strong>, not a percentage. NEOs have an encoder inside, and the SPARK MAX can do the rest." },
+        { type: "question", id: "recover-3", prompt: "Which “ready to shoot” check is best?",
           options: [
             { text: "Wheel at speed, aimed, and both steady for a moment", correct: true },
             { text: "The wheel has been on for 2 seconds", why: "A low battery may need longer." },
             { text: "The driver thinks that it sounds right", why: "It's hard to hear in a loud arena." }
           ], explain: "“At speed” should be a range, such as within 50 RPM. It'll never be perfect." },
         { type: "code", code: "// The idea, in plain code\nboolean atSpeed = Math.abs(targetRpm - measuredRpm) < 50;\nboolean ready   = atSpeed && aimed;\n\nif (ready) {\n  feeder.run();\n}" },
-        { type: "sort", id: "recover-3", prompt: "What does it help most?", bins: ["Recovery", "Accuracy at a distance"],
+        { type: "sort", id: "recover-4", prompt: "What does it help most?", bins: ["Recovery", "Accuracy at a distance"],
           items: [
             { text: "Adding weight to the wheel", bin: 0, why: "It slows down less on each shot." },
             { text: "An adjustable hood", bin: 1, why: "You can change the arc." },

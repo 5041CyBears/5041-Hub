@@ -54,6 +54,10 @@ In a `sort`, `bin` counts from 0. The engine mixes the order of answers, items a
   explain: "No guard means no use until it's fixed." }
 ```
 
+To make a **Find the bug** activity, add `code: true` to a `question`. Each option is one line of the
+program, in order, and the line with the bug is the `correct` one. Add `fix` to show the repaired code
+afterward. `debugging.js` has examples. Write `&lt;` for `<` and `&gt;` for `>`.
+
 A `calc` block isn't graded. `v` holds the slider values by `id`:
 
 ```js
@@ -104,3 +108,7 @@ one program. Safety, Team Culture, PID, Judging and Linear Motion work this way.
 
 Put team photos in `shared/assets/5041/`. Crop to the mechanism, leave faces out unless there's a
 photo release, keep them under 300 KB, and save a fresh copy so the phone's location data is gone.
+
+The `swerve-*`, `cad-37123-*`, `cad-36378-ball-path`, `cad-36378-gate-*`, `coral-intake-*`, `ursula-elevator` and
+`pulleys-*` pictures were rendered in December 2026 from our Onshape files (2025 Robot - Ursula,
+37123 Rebuild, 36378 Robot, 5mm Pulley Generator FTC). Replace them if a design changes.

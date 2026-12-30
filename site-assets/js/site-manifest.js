@@ -58,6 +58,14 @@ window.TRAINING_SITE_MANIFEST = {
     },
     {
       "program": "FRC",
+      "slug": "swerve-drive",
+      "title": "Swerve Drive",
+      "description": "How a swerve robot moves, what's inside a module, gear ratios, steering and match checks.",
+      "category": "Robot Design",
+      "path": "FRC-trainings/modules/swerve-drive.html"
+    },
+    {
+      "program": "FRC",
       "slug": "flywheel-shooters",
       "title": "FRC Flywheel Shooters",
       "description": "One wheel or two, compression, speed and angle, recovery, and working safely around fast wheels.",
@@ -95,6 +103,14 @@ window.TRAINING_SITE_MANIFEST = {
       "description": "Commands v3 for 2027: mechanisms, commands that yield, requirements, triggers and routines.",
       "category": "Programming",
       "path": "FRC-trainings/modules/command-based-java.html"
+    },
+    {
+      "program": "FRC",
+      "slug": "debugging-practice",
+      "title": "FRC Debugging Practice",
+      "description": "Find real bugs from Kuruk and Ursula, then four planted ones in Commands v3.",
+      "category": "Programming",
+      "path": "FRC-trainings/modules/debugging-practice.html"
     },
     {
       "program": "FRC",
@@ -240,6 +256,14 @@ window.TRAINING_SITE_MANIFEST = {
       "description": "Driving code, deadbands and curves, one press for one action, limits, and driver feedback.",
       "category": "Programming",
       "path": "FTC-training/modules/ftc-teleop-programming.html"
+    },
+    {
+      "program": "FTC",
+      "slug": "ftc-debugging-practice",
+      "title": "FTC Debugging Practice",
+      "description": "Find nine planted bugs in names, loops, buttons, sensors and math.",
+      "category": "Programming",
+      "path": "FTC-training/modules/ftc-debugging-practice.html"
     },
     {
       "program": "FTC",

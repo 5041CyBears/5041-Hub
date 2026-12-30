@@ -14,10 +14,23 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "parts", title: "Five jobs", minutes: 5,
+      id: "parts", title: "Five jobs", minutes: 6,
       blocks: [
         { type: "text", html: "<p>Team 37123's robot aims itself. The driver holds one button, and the robot decides <strong>when</strong> to shoot. This module uses their real code.</p>" },
         { type: "image", src: "5041/ftc-37123-turret.jpg", alt: "Team 37123's turret: a webcam above a flywheel, on a large ring gear driven by a yellow gear", caption: "The webcam and flywheel turn together. The small gear on the right turns the big ring." },
+        { type: "image", src: "5041/cad-37123-ball-path.jpg", alt: "Side view of Team 37123's CAD with a red line from the floor, up a ramp, through the turret, in front of the flywheel and out", caption: "The ball's path, from their CAD. The black sweepers push it up the ramp and through the hole in the turret. It passes in <strong>front</strong> of the flywheel and shoots out." },
+        { type: "question", id: "parts-1", prompt: "Look at the path. Why does the turret need a big hole in the middle?",
+          options: [
+            { text: "So a ball can get in, whichever way the turret points", correct: true },
+            { text: "So the turret weighs less and turns faster", why: "It helps a little, but a solid turret would still have no way in." },
+            { text: "So the drivers can see whether a ball is loaded", why: "They're too far away to see it." }
+          ], explain: "The center is the only place that doesn't move when the turret turns." },
+        { type: "question", id: "parts-2", prompt: "Many shooters send the ball over the top of the wheel. 37123 sends it up the front. Why?",
+          options: [
+            { text: "Over the top gives the ball backspin, and they don't want that", correct: true },
+            { text: "The flywheel can turn at a lower speed that way", why: "The speed depends on how far they shoot." },
+            { text: "It keeps the ball away from the camera", why: "The camera is above, and it looks over the wheel." }
+          ], explain: "The wheel drags the side of the ball that it touches. When the wheel is underneath, the ball spins backward. Some robots want backspin. This one doesn't." },
         { type: "cards", items: [
           { title: "Vision", html: "Finds the HIVE CELL and says how far away it is, and in which direction." },
           { title: "AimController", html: "Decides where the turret should point." },
@@ -25,14 +38,14 @@ window.TRAINING_LESSON = {
           { title: "Shooter", html: "Spins the flywheel at the right speed." },
           { title: "FireControl", html: "Lets balls through only when everything is ready." }
         ] },
-        { type: "sort", id: "parts-1", prompt: "Whose job is it?", bins: ["Vision", "AimController", "Turret", "FireControl"],
+        { type: "sort", id: "parts-3", prompt: "Whose job is it?", bins: ["Vision", "AimController", "Turret", "FireControl"],
           items: [
             { text: "“The CELL is 62 inches away.”", bin: 0, why: "It measures." },
             { text: "“Point at 35 degrees.”", bin: 1, why: "It decides." },
             { text: "“I'm at 34.2. A little more power.”", bin: 2, why: "It moves." },
             { text: "“Not yet. The wheel is too slow.”", bin: 3, why: "It holds the balls back." }
           ], explain: "Each file has one job. When something goes wrong, you know which file to open." },
-        { type: "question", id: "parts-2", prompt: "The turret points at the right place, but the balls fall short. Where do you look first?",
+        { type: "question", id: "parts-4", prompt: "The turret points at the right place, but the balls fall short. Where do you look first?",
           options: [
             { text: "The shooter's speed for that distance", correct: true },
             { text: "The turret's motor power", why: "It's already pointing the right way." },
@@ -41,15 +54,22 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "turn", title: "Turn the turret", minutes: 7,
+      id: "turn", title: "Turn the turret", minutes: 8,
       blocks: [
-        { type: "text", html: "<p>The code thinks in degrees. The motor counts in <strong>ticks</strong>. A 9-tooth gear turns a 25-tooth gear, so the motor turns 25/9 times for one full turn of the turret.</p>" },
+        { type: "text", html: "<p>The code thinks in degrees. The motor counts in <strong>ticks</strong>. A 36-tooth gear turns a 100-tooth ring gear, so the motor turns 100/36, or about 2.8 times, for one full turn of the turret. The code writes the same ratio as 25/9.</p>" },
+        { type: "image", src: "5041/cad-37123-turret-parts.jpg", alt: "The turret pulled apart: shooter head, black ring gear with a red drive gear beside it, a light ring, a green mounting plate and the motor below", caption: "The turret, pulled apart. The motor hangs under the green plate. Its shaft comes up through the small hole and turns the red gear. The yellow arm guides the camera's cable." },
+        { type: "question", id: "turn-1", prompt: "Which parts turn with the turret?",
+          options: [
+            { text: "The black ring gear and everything bolted on top of it", correct: true },
+            { text: "The red gear and the motor under it", why: "They stay in place on the robot. The red gear spins, but it doesn't travel around." },
+            { text: "Only the flywheel", why: "The camera, flywheel, its motor and the cable arm all turn together." }
+          ], explain: "Every wire to something on top has to survive the turn. That's what the yellow arm is for." },
         { type: "calc", title: "Ticks per degree",
           intro: "37123 uses a 312 RPM Yellow Jacket, which gives 537.7 ticks per turn.",
           inputs: [
             { id: "t", label: "Motor ticks per turn", min: 28, max: 1500, step: 0.1, value: 537.7, unit: "" },
-            { id: "a", label: "Motor gear", min: 8, max: 40, step: 1, value: 9, unit: "teeth" },
-            { id: "b", label: "Turret gear", min: 8, max: 100, step: 1, value: 25, unit: "teeth" }
+            { id: "a", label: "Motor gear", min: 10, max: 60, step: 1, value: 36, unit: "teeth" },
+            { id: "b", label: "Turret gear", min: 20, max: 150, step: 1, value: 100, unit: "teeth" }
           ],
           outputs: [
             { label: "Ticks per degree", digits: 2, unit: "", calc: (v) => v.t * v.b / v.a / 360 },
@@ -58,20 +78,20 @@ window.TRAINING_LESSON = {
           say: (v) => Math.abs(v.t * v.b / v.a / 360 - 4.15) < 0.02 ? "That's 37123's turret: about 4.15." : "More ticks per degree means finer control.",
           note: "Always check it: turn the turret exactly 90°, and see whether the ticks agree." },
         { type: "code", code: "double err = targetDeg - getAngleDeg();\n\nif (Math.abs(err) < 0.3) {\n  power = 0;                                    // close enough\n} else {\n  power = kP * err                              // farther away, push harder\n        - kD * getVelocityDegPerSec()           // moving fast, ease off\n        + Math.signum(err) * kS;                // just enough to beat friction\n}" },
-        { type: "sort", id: "turn-1", prompt: "Which number do you change?", bins: ["kP", "kD", "kS"],
+        { type: "sort", id: "turn-2", prompt: "Which number do you change?", bins: ["kP", "kD", "kS"],
           items: [
             { text: "It moves too slowly toward the target", bin: 0, why: "More push for each degree." },
             { text: "It goes past the target and comes back", bin: 1, why: "More braking as it moves fast." },
             { text: "It stops half a degree short and won't move", bin: 2, why: "It needs a bit more to beat friction." }
           ], explain: "Raise kP until it overshoots a little. Then raise kD until it stops doing that. Fix kS last." },
         { type: "text", html: "<h3>Don't break the cable</h3><p>The webcam's cable turns with the turret, so it can't spin forever. 37123's turret stops at <strong>−280°</strong> and <strong>+85°</strong>. Those limits are in the code.</p>" },
-        { type: "question", id: "turn-2", prompt: "The target is at +120°, past the limit of +85°. What can the turret do?",
+        { type: "question", id: "turn-3", prompt: "The target is at +120°, past the limit of +85°. What can the turret do?",
           options: [
             { text: "Go the other way, to −240°, which is the same direction", correct: true },
             { text: "Go to +120° quickly, before the cable notices", why: "It would pull the plug out." },
             { text: "Nothing. It can't aim there", why: "It can, the long way around." }
           ], explain: "120 − 360 = −240. That's inside the limits. The code tries each option and picks one that fits." },
-        { type: "question", id: "turn-3", prompt: "Why must the turret face forward when you press INIT?",
+        { type: "question", id: "turn-4", prompt: "Why must the turret face forward when you press INIT?",
           options: [
             { text: "The encoder calls wherever it is “zero”", correct: true },
             { text: "So the camera can see the driver", why: "It has nothing to do with that." },
@@ -83,6 +103,10 @@ window.TRAINING_LESSON = {
       id: "hold", title: "Stay on target while you drive", minutes: 6,
       blocks: [
         { type: "text", html: "<p>The camera gives a new picture only some of the time, and the robot is moving. So the code doesn't remember the turret's angle. It remembers the target's <strong>direction on the field</strong>.</p><p class=\"lesson-chain\">Field direction = robot heading + turret angle + camera bearing</p><p>Then, in every loop:</p><p class=\"lesson-chain\">Turret angle = field direction − robot heading</p>" },
+        { type: "posters", items: [
+          { image: "5041/cad-37123-aim-0.jpg", alt: "Robot from above, facing up, with its red turret turned left toward a target", html: "The robot faces 0°. The target is at 35°, so the turret points <strong>35° left</strong>." },
+          { image: "5041/cad-37123-aim-40.jpg", alt: "The same robot turned left, with its turret still pointing at the target", html: "The robot turns to 40°. The turret turns back to <strong>5° right</strong>, and still points at the target." }
+        ] },
         { type: "calc", title: "Spin the robot",
           intro: "The camera saw the target straight ahead of the turret. Now turn the robot, and see where the turret has to go. Left is positive.",
           inputs: [

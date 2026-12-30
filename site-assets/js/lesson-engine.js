@@ -282,17 +282,21 @@
   }
 
   function questionBlock(block, done) {
-    const shell = checkShell(block, "Check yourself");
+    // With code: true, the options are the lines of a program. They stay in order.
+    const shell = checkShell(block, block.code ? "Find the bug" : "Check yourself");
     const finished = isDone(block);
-    const options = shuffle(block.options);
+    const options = block.code ? block.options : shuffle(block.options);
+    if (block.code) shell.box.classList.add("lesson-bug");
+    const showFix = () => { if (block.fix) shell.box.append(el("p", { class: "lesson-bug-fix" }, "One way to fix it"), el("pre", { class: "lesson-code", tabindex: "0" }, el("code", {}, block.fix))); };
     const inputs = options.map((option, i) => el("input", {
       type: block.multi ? "checkbox" : "radio", name: block.id, value: i, checked: finished && Boolean(option.correct), disabled: finished
     }));
     shell.body.append(el("fieldset", {},
       el("legend", { html: block.prompt }),
       block.multi ? el("p", { class: "lesson-hint" }, "Choose all that apply.") : null,
+      block.code ? el("p", { class: "lesson-hint" }, "Choose the line that has to change.") : null,
       options.map((option, i) => el("label", { class: "lesson-option" + (finished && option.correct ? " right" : "") }, inputs[i], el("span", { html: option.text })))));
-    if (finished) { shell.say(true, block.explain); return shell.box; }
+    if (finished) { shell.say(true, block.explain); showFix(); return shell.box; }
 
     const check = button("Check answer", () => {
       const chosen = options.filter((_, i) => inputs[i].checked);
@@ -310,6 +314,7 @@
       check.remove();
       shell.box.classList.add("done");
       shell.say(true, "<strong>Right.</strong> " + block.explain);
+      showFix();
       done(block.id);
     });
     shell.actions.append(check);
