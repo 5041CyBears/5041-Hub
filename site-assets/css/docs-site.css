@@ -893,7 +893,7 @@ body[data-page="home"] > #docs-home-content {
 
 .account-button {
   flex: none;
-  max-width: 45vw;
+  max-width: min(45vw, 200px);
   min-height: 40px;
   padding: 7px 14px;
   overflow: hidden;
@@ -907,13 +907,22 @@ body[data-page="home"] > #docs-home-content {
   cursor: pointer;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .docs-header-inner { gap: 10px; padding: 0 12px; }
   .docs-brand-subtitle { display: none; }
   .home-return { font-size: 0.85rem; }
-  .home-return span { display: none; }
-  .docs-menu-button ~ .docs-brand .docs-brand-copy { display: none; }
-  .account-button { max-width: 30vw; }
+  .home-return span:not(.home-return-word) { display: none; }
+  .home-return-word { display: inline-block; text-decoration: underline; }
+  .home-return-word::first-letter { text-transform: uppercase; }
+
+  /* Training pages also have a menu and two logins to fit. The Home link does the logo's job. */
+  .docs-menu-button ~ .docs-brand { display: none; }
+  .docs-menu-button ~ .home-return, .docs-menu-button ~ .account-button { font-size: 0.8rem; }
+  .account-button { max-width: 34vw; padding: 7px 10px; }
+}
+
+@media (max-width: 350px) {
+  .docs-header-inner { gap: 5px; }
 }
 
 .account-button:hover { background: #fff; color: #111; }

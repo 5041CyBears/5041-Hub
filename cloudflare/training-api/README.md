@@ -49,7 +49,7 @@ Open `https://5041-training-api.YOUR-SUBDOMAIN.workers.dev/health`. You should s
 ## 6. Connect the site
 
 Put the Worker's address in `site-assets/js/training-config.js`, with no slash at the end.
-A **Sign in** button then appears on every training page.
+A **Student login** button then appears on every training page.
 
 ## 7. Add students
 
