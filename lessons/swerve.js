@@ -78,19 +78,19 @@ window.TRAINING_LESSON = {
         { type: "cards", items: [
           { title: "L1, 8.14:1", html: "25-tooth and 19-tooth gears. Slowest, most push." },
           { title: "L2, 6.75:1", html: "27-tooth and 17-tooth gears. In the middle." },
-          { title: "L3, 6.12:1", html: "28-tooth and 16-tooth gears. Fastest, least push." }
+          { title: "L3, 6.12:1", html: "28-tooth and 16-tooth gears. Fastest, least push. <strong>Kuruk used this one.</strong>" }
         ] },
         { type: "calc", title: "How fast would it go?",
           intro: "This is a NEO with nothing to push. A real robot reaches a bit less.",
           inputs: [
-            { id: "r", label: "Drive ratio", min: 5, max: 9, step: 0.01, value: 6.75, unit: ":1" },
+            { id: "r", label: "Drive ratio", min: 5, max: 9, step: 0.01, value: 6.12, unit: ":1" },
             { id: "d", label: "Wheel diameter", min: 3.5, max: 4, step: 0.05, value: 4, unit: "in" }
           ],
           outputs: [
             { label: "Wheel speed", unit: "RPM", calc: (v) => 5676 / v.r },
             { label: "Top speed", unit: "ft/s", digits: 1, calc: (v) => 5676 / v.r * Math.PI * v.d / 12 / 60 }
           ],
-          say: (v) => v.d < 3.9 ? "A worn wheel is smaller, so the robot goes slower and drives less far than the code thinks." : "Set it to 8.14, 6.75 and 6.12 to compare the three ratios.",
+          say: (v) => v.d < 3.9 ? "A worn wheel is smaller, so the robot goes slower and drives less far than the code thinks." : Math.abs(v.r - 6.12) < 0.005 ? "This is Kuruk's ratio. Try 6.75 and 8.14 to compare." : "Set it to 8.14, 6.75 and 6.12 to compare the three ratios.",
           note: "Free speed of a NEO: about 5,676 RPM." },
         { type: "question", id: "ratio-1", prompt: "The tread has worn from 4 inches to 3.8. The code still says 4. What happens in autonomous?",
           options: [
@@ -128,7 +128,7 @@ window.TRAINING_LESSON = {
           ], explain: "New module, new encoder position, new offset." },
         { type: "text", html: "<h3>Whose “forward” is it?</h3>" },
         { type: "cards", items: [
-          { title: "Robot-relative", html: "“Forward” is the front of the <strong>robot</strong>. Kuruk drove this way in 2026." },
+          { title: "Robot-relative", html: "“Forward” is the front of the <strong>robot</strong>, like a car or a video game." },
           { title: "Field-relative", html: "“Forward” is always away from the <strong>driver</strong>, whichever way the robot faces. It needs a gyro." }
         ] },
         { type: "question", id: "steer-3", prompt: "In field-relative mode, the robot has turned to face the driver. The driver pushes the stick forward. Which way does it go?",
@@ -136,7 +136,14 @@ window.TRAINING_LESSON = {
             { text: "Away from the driver", correct: true },
             { text: "Toward the driver", why: "That's robot-relative. Its front is facing the driver." },
             { text: "It spins to face away first", why: "Swerve doesn't need to turn first." }
-          ], explain: "Many drivers find this easier, since the stick always matches what they see. If the gyro's zero is wrong, everything is wrong, so give the driver a “reset forward” button." }
+          ], explain: "The stick matches what the driver sees. If the gyro's zero is wrong, everything is wrong, so give the driver a “reset forward” button." },
+        { type: "text", html: "<p>Kuruk could do both in 2026. Our drivers tried them, and they <strong>preferred robot-relative</strong>.</p>" },
+        { type: "question", id: "steer-4", prompt: "Next year's drivers ask which one they should use. What's the best answer?",
+          options: [
+            { text: "Practice with both, and pick the one that you drive better", correct: true },
+            { text: "Robot-relative, because last year's drivers liked it", why: "They're different people, with a different robot." },
+            { text: "Field-relative, because most other teams use it", why: "It doesn't matter what others use if you drive worse with it." }
+          ], explain: "Time a few laps and some scoring runs in each mode. Then choose early, so that you have weeks to practice." }
       ]
     },
     {

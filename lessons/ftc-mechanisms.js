@@ -57,7 +57,7 @@ window.TRAINING_LESSON = {
           { title: "37123", image: "5041/ftc-37123-intake.jpg", alt: "Gray wheels and rubber tubes on two shafts", html: "Grippy wheels first, then rubber tubes that sweep the balls up." }
         ] },
         { type: "image", src: "5041/cad-36378-roller-end.jpg", alt: "CAD model of a pink disc with hooks around the edge", caption: "One of 36378's discs. The hooks hold the rubber bands." },
-        { type: "image", src: "5041/cad-36378-ball-path.jpg", alt: "Side view of Team 36378's CAD, cut in half, with a red line from the floor, up a curved ramp, down a gentle slope and into the shooter", caption: "36378's robot, cut in half. Rubber-band rollers push each ball up the curved ramp. Then it rolls down a gentle slope to the gate, and into the shooter." },
+        { type: "image", src: "5041/cad-36378-ball-path.jpg", alt: "Side view of Team 36378's CAD, cut in half, with a red line from the floor, up a curved ramp, down a gentle slope, through the shooter and out in a small arc", caption: "36378's robot, cut in half. Rubber-band rollers push each ball up the curved ramp. Then it rolls down a gentle slope to the gate, and the shooter sends it up in a small arc." },
         { type: "question", id: "types-2", prompt: "Why did 36378 use two rollers and not one?",
           options: [
             { text: "The top roller takes over where the bottom one lets go", correct: true },
@@ -80,7 +80,7 @@ window.TRAINING_LESSON = {
             { text: "A ball that goes in early falls short", correct: true },
             { text: "The gate can't move while the wheel is speeding up", why: "It can. That's why the code has to wait." },
             { text: "The balls roll faster when the wheel is spinning", why: "The wheel doesn't touch them yet." }
-          ], explain: "Spin up, check the speed, then open." },
+          ], explain: "36378 hits the HIVE at about <strong>2,500 RPM</strong>. Spin up, check the speed, then open." },
         { type: "question", id: "types-5", prompt: "A rubber band snaps between matches. Why is that not a big problem for 36378?",
           options: [
             { text: "They unhook it and stretch on a new one", correct: true },
