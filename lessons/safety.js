@@ -3,7 +3,7 @@
 // cleanup instructions, 5041 tool posters. Update this file when those change.
 window.TRAINING_LESSON = {
   certificateTitle: { FRC: "FRC Safety & Pit Readiness", FTC: "FTC Safety & Pit Readiness" },
-  signoffNote: "Passing this module does not clear you to use a tool. Show a mentor each skill first. They will mark it here.",
+  passNote: { type: "note", title: "Before you use a tool", html: "<p>Passing this module does not clear you to use a tool. You still need a mentor's permission, with the mentor present, every time.</p>" },
   goals: [
     "Get ready for the shop: signed agreement, right clothes, right eye protection.",
     "Decide when gloves protect you and when they put you in danger.",
@@ -19,11 +19,11 @@ window.TRAINING_LESSON = {
       id: "ready", title: "Ready for the shop", minutes: 5,
       blocks: [
         { type: "text", html: "<p>Everyone has a place here, and everyone helps keep that place safe. Before any shop work you need two things: a <strong>signed 5041 Safety Agreement</strong> and <strong>finished safety training</strong>. This module is the training part.</p><p>Next, check what you are wearing. Most of what follows takes ten seconds at the door.</p>" },
-        { type: "cards", items: [
-          { title: "Eyes", image: "safety/5041-safety-glasses.png", alt: "5041 poster showing approved and unapproved safety glasses", html: "Wear rated safety glasses in the shop, in the pit, by the field and whenever you work on the robot. Look for a marking such as <strong>Z87.1</strong>." },
-          { title: "Feet", image: "safety/5041-foot-protection.png", alt: "5041 poster showing acceptable and unacceptable shoes", html: "Wear solid shoes that cover your whole foot. Sandals, flip-flops, Crocs and soft shoes such as Hey Dudes are not allowed." },
-          { title: "Hair, sleeves, jewelry", html: "Tie back long hair, roll up loose sleeves, and take off rings, watches and dangling jewelry. Anything loose can be pulled into a spinning tool." }
+        { type: "posters", items: [
+          { image: "safety/5041-safety-glasses.png", alt: "5041 poster showing approved and unapproved safety glasses", html: "<strong>Eyes.</strong> Wear rated safety glasses in the shop, in the pit, by the field and whenever you work on the robot. Look for a marking such as <strong>Z87.1</strong>." },
+          { image: "safety/5041-foot-protection.png", alt: "5041 poster showing acceptable and unacceptable shoes", html: "<strong>Feet.</strong> Wear solid shoes that cover your whole foot. Sandals, flip-flops, Crocs and soft shoes such as Hey Dudes are not allowed." }
         ] },
+        { type: "text", html: "<p><strong>Hair, sleeves and jewelry.</strong> Tie back long hair, roll up loose sleeves, and take off rings, watches and dangling jewelry. Anything loose can be pulled into a spinning tool.</p>" },
         { type: "note", title: "Do you wear prescription glasses?", html: "<p>Everyday glasses are not safety glasses. If yours have no safety marking, wear rated goggles over them. If they are safety-rated, you can add rated side shields.</p>" },
         { type: "question", id: "ready-glasses", prompt: "Maya wears everyday prescription glasses with no safety marking. What does she need in the pit?",
           options: [
@@ -62,13 +62,13 @@ window.TRAINING_LESSON = {
             { text: "Cutting tube on the band saw", bin: 1, why: "A moving blade can catch a glove." },
             { text: "Sharpening an edge at the bench grinder", bin: 1, why: "The wheel can catch a glove. Use the tool rest instead." }
           ], explain: "Ask one question: is something spinning or moving that could grab the glove?" },
-        { type: "cards", items: [
-          { title: "Drill press", image: "safety/5041-drill-press.png", alt: "5041 drill press safety poster", items: ["Clamp the work.", "Keep hands away from the bit.", "Let the bit stop before you clear chips or move the part."] },
-          { title: "Band saw", image: "safety/5041-band-saw.png", alt: "5041 band saw safety poster", items: ["Check that the teeth point down.", "Don't twist or bend the blade with the material."] },
-          { title: "Miter saw", image: "safety/5041-miter-saw.png", alt: "5041 miter saw safety poster", items: ["Keep hands clear of the blade's path.", "Wait for the blade to stop before you lift out the part."] },
-          { title: "Bench grinder", image: "safety/5041-bench-grinder.png", alt: "5041 bench grinder safety poster", items: ["Use the tool rest and keep the guards on.", "Grind metal only."] },
-          { title: "Table saw", image: "safety/5041-table-saw.png", alt: "5041 table saw safety poster", items: ["Only with a mentor helping you.", "Use a push stick once your hand would be within 6 inches of the blade.", "Never reach over the blade."] },
-          { title: "Hand tools", image: "safety/5041-hand-tools.png", alt: "5041 hand tool safety poster", items: ["Use the right tool for the job.", "Cut away from your body.", "Carry sharp points down and covered, never loose in a pocket."] }
+        { type: "posters", items: [
+          { image: "safety/5041-drill-press.png", alt: "5041 drill press safety poster", html: "<strong>Drill press.</strong> Clamp the work. Keep hands away from the bit. Let the bit stop before you clear chips or move the part." },
+          { image: "safety/5041-band-saw.png", alt: "5041 band saw safety poster", html: "<strong>Band saw.</strong> Check that the teeth point down. Don't twist or bend the blade with the material." },
+          { image: "safety/5041-miter-saw.png", alt: "5041 miter saw safety poster", html: "<strong>Miter saw.</strong> Keep hands clear of the blade's path. Wait for the blade to stop before you lift out the part." },
+          { image: "safety/5041-bench-grinder.png", alt: "5041 bench grinder safety poster", html: "<strong>Bench grinder.</strong> Use the tool rest and keep the guards on. Grind metal only." },
+          { image: "safety/5041-table-saw.png", alt: "5041 table saw safety poster", html: "<strong>Table saw.</strong> Only with a mentor helping you. Use a push stick once your hand would be within 6 inches of the blade. Never reach over the blade." },
+          { image: "safety/5041-hand-tools.png", alt: "5041 hand tool safety poster", html: "<strong>Hand tools.</strong> Use the right tool for the job. Cut away from your body. Carry sharp points down and covered, never loose in a pocket." }
         ] },
         { type: "note", title: "Ears", html: "<p>Saws, grinders and air compressors are loud enough to need hearing protection. If you have to shout to be heard, put it on.</p>" },
         { type: "order", id: "tools-order", prompt: "You need one hole in an aluminum plate. Put the drill press steps in order.",

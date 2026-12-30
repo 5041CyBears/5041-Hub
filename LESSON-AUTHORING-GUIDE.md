@@ -18,8 +18,7 @@ A module is one content file in `lessons/`. You write the words and questions.
 2. Copy `FRC-trainings/modules/motors.html`. Change the title, `data-program`,
    `data-module-slug` and the `lessons/` script name.
 3. Add the module to `site-assets/js/site-manifest.js` with the same program and slug.
-   Add `"comingSoon": true` while you work on it. Add `"signoffs"` if a mentor
-   should check a hands-on skill.
+   Add `"comingSoon": true` while you work on it.
 4. Go through every lesson, get answers wrong on purpose, then pass the final check.
 5. Try it at phone width.
 
@@ -33,6 +32,7 @@ Every lesson has a list of `blocks`, shown in order.
 | `list` | Bullets or steps | `title`, `items`, `numbered` |
 | `cards` | Side-by-side cards | `items: [{ title, html or items, image, alt }]` |
 | `image` | A picture | `src` (inside `shared/assets/`), `alt`, `caption` |
+| `posters` | Full-width posters with text people need to read | `items: [{ image, alt, html }]` |
 | `note` | A highlighted note | `title`, `html`, `warning: true` for the black style |
 | `code` | A code sample | `code` |
 | `links` | A list of links | `items: [{ text, url }]`, or `file` for `shared/assets/`, or `page` for our site |

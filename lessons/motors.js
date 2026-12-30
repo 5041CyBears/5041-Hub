@@ -2,7 +2,6 @@
 // https://docs.revrobotics.com/brushless/neo/v1.1
 window.TRAINING_LESSON = {
   certificateTitle: "FRC Motors",
-  signoffNote: "Now do it for real. Show a mentor each skill, and they will mark it here.",
   goals: [
     "Explain speed, torque, voltage, current and stall in plain words.",
     "Predict what a motor does when the load goes up.",

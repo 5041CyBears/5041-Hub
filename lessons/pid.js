@@ -1,7 +1,6 @@
 // PID control, shared by FRC and FTC.
 window.TRAINING_LESSON = {
   certificateTitle: { FRC: "FRC PID Control", FTC: "FTC PID Control" },
-  signoffNote: "Now do it for real. Show a mentor each skill, and they will mark it here.",
   goals: [
     "Say what error, setpoint and feedback mean.",
     "Describe what P, I and D each react to.",

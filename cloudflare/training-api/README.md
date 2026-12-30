@@ -1,6 +1,6 @@
 # Training server setup
 
-This Worker saves student progress, module results and mentor sign-offs in a
+This Worker saves student progress and module results in a
 Cloudflare D1 database. It's set up the same way as the time clock.
 It takes about 15 minutes. Cloudflare may word some buttons a little differently.
 
@@ -59,13 +59,14 @@ because codes can't be shown again. You can make a new one at any time.
 
 ## Good to know
 
-- **What is stored:** the name you type, username, program, answers and progress, scores,
-  sign-offs and the last sign-in. No email addresses, birthdays or passwords.
+- **What is stored:** the name you type, username, program, answers and progress, scores
+  and the last sign-in. No email addresses, birthdays or passwords.
 - **Deleting a student** removes all of their training records right away. Cloudflare can still
   restore an older copy of the database for a limited time.
 - **Scores are sent by the student's browser,** and answers are in this public repository,
-  so a determined student could fake a pass. Treat the mentor sign-off as the real check for tools.
-- **All mentors share one password.** Sign-offs record the name that the mentor types.
-  Change `ADMIN_PASSWORD` when a mentor leaves. To end open admin sessions at once, change
+  so a determined student could fake a pass. A mentor should still watch a student use a tool before clearing them.
+- **All mentors share one password.** Change `ADMIN_PASSWORD` when a mentor leaves. To end open admin sessions at once, change
   `SESSION_SECRET` too. That also signs out every student.
+- **Unused sign-off table:** the Worker and `schema.sql` still include `mentor_signoffs`. The site no
+  longer uses it, and it is safe to leave in place.
 - **Backups:** use **Download CSV** on the admin page at the end of each season.
