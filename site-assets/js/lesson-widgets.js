@@ -229,5 +229,99 @@ window.LessonWidgets = (function () {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(drive);
   }
 
-  return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates };
+  /* A 2-stage goBILDA Viper-Slide kit: each slide travels 244 mm, and one turn of the 60-tooth
+     pulley moves 120 mm of belt. With one long belt, belt pulled in = height gained. */
+  const SLIDE = { travel: 244, full: 488, perTurn: 120 };
+
+  function slideStages(turns, cascade) {
+    const belt = Math.min(turns * SLIDE.perTurn, cascade ? SLIDE.travel : SLIDE.full);
+    // One belt: the lighter top stage usually goes first. Cascade: both go together.
+    const top = cascade ? belt : Math.min(belt, SLIDE.travel);
+    const middle = cascade ? belt : Math.max(0, belt - SLIDE.travel);
+    return { belt, top, middle, height: top + middle };
+  }
+
+  function slideLab(box, { el }) {
+    let cascade = false;
+    const inches = (mm) => (mm / 25.4).toFixed(1) + " in";
+    const turns = slider(el, "Motor turns", 0, 4.1, 0.1, 1.4, (v) => v.toFixed(1), update);
+    const up = readout(el, "The claw has gone up"), used = readout(el, "Belt pulled in"), pull = readout(el, "Pull on the belt");
+    const verdict = el("p", { class: "widget-verdict", role: "status" });
+    const plot = el("div", { class: "widget-plot" });
+    const modes = [["One long belt (this kit)", false], ["Cascade", true]].map(([text, value]) => el("button", { type: "button", onclick: () => { cascade = value; update(); } }, text));
+    box.append(
+      el("p", {}, "The three stages are drawn side by side, so you can see the belt. Slide it all the way up, then try the other rigging."),
+      el("div", { class: "lab-grid wide-left" }, plot, el("div", {}, turns.node,
+        el("div", { class: "lab-buttons modes", role: "group", "aria-label": "Rigging" }, modes),
+        el("div", { class: "widget-readouts" }, up.node, used.node, pull.node), verdict)),
+      el("p", { class: "lesson-hint" }, "This leaves out friction. On a real slide, the stage that moves most easily goes first."));
+    function update() {
+      modes.forEach((b, i) => b.setAttribute("aria-pressed", String(Boolean(i) === cascade)));
+      const s = slideStages(turns.value, cascade), k = 0.5;
+      const y = (mm) => 470 - mm * k; // 0 is the bottom of the slides
+      const stage = (x, from, color, label) => '<rect x="' + x + '" y="' + y(from + 336) + '" width="44" height="' + 336 * k + '" fill="' + color + '"/><text x="' + (x + 22) + '" y="' + (y(from) + 18) + '" text-anchor="middle">' + label + "</text>";
+      const wheel = (x, mm) => '<circle cx="' + x + '" cy="' + y(mm) + '" r="7" fill="#fff" stroke="#111" stroke-width="3"/>';
+      const line = (points, extra = "") => '<path d="M' + points.map(([x, mm]) => x + " " + y(mm).toFixed(1)).join("L") + '" ' + extra + "/>";
+      const clamp = (x, mm) => '<rect x="' + (x - 8) + '" y="' + (y(mm) - 8) + '" width="16" height="16" fill="#111"/>';
+      const mid = s.middle, top = s.middle + s.top;
+      const belts = cascade
+        ? line([[226, -22], [226, 326], [286, mid + 10]]) + line([[226, 290], [372, mid + 326], [396, top + 10]], 'style="stroke:#666"') + clamp(226, 290)
+        : line([[226, -22], [226, 326], [286, mid + 10], [372, mid + 326], [396, top + 10]]);
+      plot.innerHTML = '<svg viewBox="0 0 600 510" role="img" aria-label="A 2-stage slide. The claw is ' + inches(s.height) + ' above its lowest point.">'
+        + [0, 5, 10, 15, 20].map((i) => '<line class="grid" x1="500" x2="590" y1="' + y(336 + i * 25.4) + '" y2="' + y(336 + i * 25.4) + '"/><text x="590" y="' + (y(336 + i * 25.4) - 4) + '" text-anchor="end">+' + i + " in</text>").join("")
+        + stage(150, 0, "#b9bcc0", "Base") + stage(320, mid, "#2b2b2e", "Middle") + stage(430, top, "#980000", "Top")
+        + '<rect x="404" y="' + (y(top + 10) - 4) + '" width="30" height="8" fill="#980000"/><rect x="430" y="' + (y(top + 336) - 12) + '" width="78" height="12" fill="#666"/><text x="512" y="' + (y(top + 336) - 16) + '" text-anchor="end">Claw</text>'
+        + '<rect x="293" y="' + (y(mid + 10) - 4) + '" width="28" height="8" fill="#2b2b2e"/><rect x="342" y="' + (y(mid + 326) - 4) + '" width="30" height="8" fill="#2b2b2e"/>'
+        + belts + '<rect x="193" y="' + (y(326) - 4) + '" width="30" height="8" fill="#b9bcc0"/>' + wheel(226, 326) + wheel(372, mid + 326) + (cascade ? clamp(286, mid + 10) : wheel(286, mid + 10)) + clamp(396, top + 10)
+        + '<circle cx="240" cy="' + y(-22) + '" r="18" fill="#111"/><line x1="240" y1="' + y(-22) + '" x2="' + (240 + 15 * Math.sin(turns.value * 2 * Math.PI)).toFixed(1) + '" y2="' + (y(-22) - 15 * Math.cos(turns.value * 2 * Math.PI)).toFixed(1) + '" stroke="#fff" stroke-width="4"/><text x="264" y="' + (y(-22) + 5) + '">Motor</text></svg>';
+      up.set(inches(s.height)); used.set(inches(s.belt)); pull.set(cascade ? "2 × the load" : "1 × the load");
+      verdict.textContent = s.height >= SLIDE.full - 0.5 ? (cascade ? "All the way up in about 2 turns. It's twice as fast, but the motor pulls twice as hard." : "All the way up in about 4.1 turns. The belt pulled in is the same as the height gained.")
+        : !s.height ? "All the way down."
+        : cascade ? "Both stages move together."
+        : s.middle ? "The top stage is out, so now the middle stage goes up." : "The top stage goes up first. The middle one waits.";
+    }
+    update();
+  }
+
+  /* The same kit with three goBILDA 5203 motors. Torque is the stall torque from goBILDA, and counts
+     are encoder counts for each turn of the output shaft. Straight-line motor model at 12 V. */
+  const SLIDE_MOTORS = [
+    { rpm: 435, kgcm: 18.7, counts: 384.5 },
+    { rpm: 312, kgcm: 24.3, counts: 537.7 },
+    { rpm: 223, kgcm: 38, counts: 751.8 }
+  ];
+  function slideLift(motor, pounds) {
+    const radius = SLIDE.perTurn / 10 / (2 * Math.PI); // cm
+    const most = motor.kgcm / radius * 2.2046;
+    const share = pounds / most;
+    const turns = SLIDE.full / SLIDE.perTurn;
+    return { share, most, seconds: share < 1 ? turns / (motor.rpm * (1 - share)) * 60 : Infinity, counts: Math.round(turns * motor.counts) };
+  }
+
+  function slideMotorLab(box, { el }) {
+    let motor = SLIDE_MOTORS[0];
+    const load = slider(el, "Everything it has to lift", 1, 20, 1, 8, (v) => v + " lb", update);
+    const time = readout(el, "Time to the top"), work = readout(el, "Share of its full strength"), counts = readout(el, "Encoder at the top");
+    const verdict = el("p", { class: "widget-verdict", role: "status" });
+    const picks = SLIDE_MOTORS.map((m) => el("button", { type: "button", onclick: () => { motor = m; update(); } }, m.rpm + " RPM"));
+    box.append(el("div", { class: "lab-grid" },
+      el("div", {}, el("p", {}, "Goal: reach the top in under 1.5 seconds, using less than a quarter of the motor's full strength."),
+        el("div", { class: "lab-buttons modes three", role: "group", "aria-label": "Motor" }, picks), load.node,
+        el("p", { class: "lesson-hint" }, "A simple model at 12 volts with no friction. Count the claw, the game piece and the two stages that move. A real slide will be a bit slower.")),
+      el("div", {}, el("div", { class: "widget-readouts" }, time.node, work.node, counts.node), verdict)));
+    function update() {
+      picks.forEach((b, i) => b.setAttribute("aria-pressed", String(SLIDE_MOTORS[i] === motor)));
+      const r = slideLift(motor, load.value), strong = r.share < 0.25, fast = r.seconds < 1.5;
+      time.set(r.seconds === Infinity ? "never" : r.seconds.toFixed(1) + " s", !fast);
+      work.set(Math.round(r.share * 100) + "%", !strong);
+      counts.set(r.counts.toLocaleString("en-US"));
+      verdict.textContent = strong && fast ? "That works. It's quick, and the motor stays cool."
+        : !strong ? "The motor is working hard, so it will run hot and slow down when the battery is low. Pick a slower motor or lift less."
+        : "Strong enough, but slow.";
+      verdict.className = "widget-verdict " + (strong && fast ? "good" : "");
+    }
+    update();
+  }
+
+  return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates, slideLab, slideStages, slideMotorLab, slideLift };
 })();

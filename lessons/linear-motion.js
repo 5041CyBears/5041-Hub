@@ -1,6 +1,6 @@
-// Slides, Elevators and Linear Motion, shared by FRC and FTC.
+// FRC Linear Motion and Elevators. FTC has its own version in ftc-slides.js.
 window.TRAINING_LESSON = {
-  certificateTitle: { FRC: "FRC Linear Motion & Elevators", FTC: "FTC Linear Slides & Elevators" },
+  certificateTitle: "FRC Linear Motion & Elevators",
   goals: [
     "Choose a way to move something in a straight line.",
     "Tell cascade rigging from continuous rigging.",
@@ -160,8 +160,7 @@ window.TRAINING_LESSON = {
             { text: "Have two people hold it while you work", why: "People slip." }
           ], explain: "A solid block doesn't get tired." },
         { type: "links", title: "Go deeper", items: [
-          { only: "FRC", text: "FRCDesign.org mechanism examples", url: "https://www.frcdesign.org/mechanism-examples/" },
-          { only: "FTC", text: "Game Manual 0: common mechanisms", url: "https://gm0.org/en/latest/docs/common-mechanisms/index.html" }
+          { text: "FRCDesign.org mechanism examples", url: "https://www.frcdesign.org/mechanism-examples/" }
         ] }
       ]
     }
