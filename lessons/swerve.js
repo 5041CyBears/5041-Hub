@@ -40,12 +40,13 @@ window.TRAINING_LESSON = {
     {
       id: "inside", title: "Inside a module", minutes: 8,
       blocks: [
-        { type: "image", src: "5041/swerve-full.jpg", alt: "CAD of a swerve module with a black motor, a red motor and a wheel below", caption: "An SDS MK4i module, from the CAD of our 2025 robot Ursula. There's one in each corner." },
-        { type: "text", html: "<p>There are two motors. In these pictures, <strong>red drives the wheel</strong> and <strong>black steers it</strong>.</p>" },
-        { type: "cards", items: [
-          { title: "Drive path", image: "5041/swerve-drive.jpg", alt: "Only the driving parts in red, from the motor to a bevel gear on the wheel", html: "Motor, then gears across the top, then a shaft down, then bevel gears turn the wheel." },
-          { title: "Steering path", image: "5041/swerve-steer.jpg", alt: "Only the steering parts in black, from the motor to a big pulley that holds the wheel", html: "Motor, then a gear, then a belt, then a big pulley. The wheel's fork is bolted to the pulley." }
-        ] },
+        { type: "views", html: "<p>This is an SDS MK4i module, from the CAD of our 2025 robot, Ursula. There's one in each corner. It has two motors: <strong>red drives the wheel</strong>, and <strong>black steers it</strong>.</p>",
+          items: [
+            { title: "Whole module", image: "5041/swerve-full.jpg", alt: "CAD of a swerve module with a black motor, a red motor and a wheel below", html: "Everything together. The motors stand upright to save space." },
+            { title: "Drive path", image: "5041/swerve-drive.jpg", alt: "Only the driving parts in red, from the motor to a bevel gear on the wheel", html: "Motor, then gears across the top, then a shaft down, then bevel gears turn the wheel." },
+            { title: "Steering path", image: "5041/swerve-steer.jpg", alt: "Only the steering parts in black, from the motor to a big pulley that holds the wheel", html: "Motor, then a gear, then a belt, then a big pulley. The wheel's fork is bolted to the pulley." },
+            { title: "Pulled apart", image: "5041/swerve-explode.jpg", alt: "The same module pulled apart from top to bottom", html: "Count how many layers you'd have to take off to change the wheel." }
+          ] },
         { type: "order", id: "inside-1", prompt: "Follow the drive path, from the motor to the floor.",
           steps: [
             "The motor's 14-tooth gear",
@@ -55,14 +56,13 @@ window.TRAINING_LESSON = {
             "The small bevel gear at the bottom of the shaft",
             "The big bevel gear on the wheel"
           ],
-          hint: "Follow the red parts in the picture: across the top, down, then into the wheel.", explain: "The double gear sits right on the steering axis, so the drive keeps working whichever way the wheel points." },
+          hint: "Press Drive path and follow the red parts: across the top, down, then into the wheel.", explain: "The double gear sits right on the steering axis, so the drive keeps working whichever way the wheel points." },
         { type: "question", id: "inside-2", prompt: "Why does the drive path use bevel gears?",
           options: [
             { text: "They turn the motion from a vertical shaft to a wheel that rolls", correct: true },
             { text: "They make the module quieter", why: "They're not known for being quiet." },
             { text: "They let the same motor drive the wheel and steer it", why: "Steering has its own motor." }
           ], explain: "The motors stand upright to save space. Bevel gears turn the motion 90°." },
-        { type: "image", src: "5041/swerve-explode.jpg", alt: "The same module pulled apart from top to bottom", caption: "The same module, pulled apart. Count how many layers you'd have to take off to change the wheel." },
         { type: "question", id: "inside-3", prompt: "The drive motor on one module runs, but the wheel doesn't turn. The motor's own gear is spinning. What could it be?",
           options: [
             { text: "A loose gear, key or shaft farther along the red path", correct: true },

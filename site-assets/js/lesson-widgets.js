@@ -31,10 +31,10 @@ window.LessonWidgets = (function () {
     const torque = readout(el, "Torque asked of the motor");
     const amps = readout(el, "Motor current");
     const verdict = el("p", { class: "widget-verdict", role: "status" });
-    box.append(
-      el("p", {}, "Goal: turn the arm faster than 60 RPM while keeping the motor under 40 A."),
-      ratio.node, el("div", { class: "widget-readouts" }, speed.node, torque.node, amps.node), verdict,
-      el("p", { class: "lesson-hint" }, "A simple model using REV's published NEO V1.1 numbers at 12 V. A real arm also has friction, and its load changes with its angle."));
+    box.append(el("div", { class: "lab-grid" },
+      el("div", {}, el("p", {}, "Goal: turn the arm faster than 60 RPM while keeping the motor under 40 A."), ratio.node,
+        el("p", { class: "lesson-hint" }, "A simple model using REV's published NEO V1.1 numbers at 12 V. A real arm also has friction, and its load changes with its angle.")),
+      el("div", {}, el("div", { class: "widget-readouts" }, speed.node, torque.node, amps.node), verdict)));
     function update() {
       const needed = LOAD / ratio.value;
       const stalled = needed >= NEO.stallTorque;
@@ -100,9 +100,10 @@ window.LessonWidgets = (function () {
     } }, text);
     box.append(
       el("p", {}, "The elevator is told to go to 1 meter. Goal: settle within 2 cm of the target in under 1 second."),
-      plot, el("div", { class: "widget-readouts" }, over.node, left.node, time.node), verdict,
-      ...Object.values(gains).map((g) => g.node),
-      el("div", { class: "lesson-actions" }, preset("Low P", { kP: 10 }), preset("Very high P", { kP: 300 }), preset("P plus gravity", { kP: 10, kG: 1.5 })),
+      el("div", { class: "lab-grid wide-left" },
+        el("div", {}, plot, el("div", { class: "widget-readouts" }, over.node, left.node, time.node)),
+        el("div", {}, ...Object.values(gains).map((g) => g.node),
+          el("div", { class: "lesson-actions" }, preset("Low P", { kP: 10 }), preset("Very high P", { kP: 300 }), preset("P plus gravity", { kP: 10, kG: 1.5 })), verdict)),
       el("p", { class: "lesson-hint" }, "A simplified elevator, so these numbers won't transfer to our robot. The patterns will."));
     function update() {
       const r = simulateElevator({ kP: gains.kP.value, kI: gains.kI.value, kD: gains.kD.value, kG: gains.kG.value });
@@ -129,7 +130,7 @@ window.LessonWidgets = (function () {
     update();
   }
 
-  /* Swerve from above. Forward is up, + strafe is left, + turn is counterclockwise.
+  /* Swerve from above. + forward is the front, + left is left, + turn is counterclockwise.
      Each wheel's motion = the robot's motion + the turning motion at that corner. */
   function swerveStates(fwd, left, turn) {
     const corners = [["Front left", 1, 1], ["Front right", 1, -1], ["Back left", -1, 1], ["Back right", -1, -1]];
@@ -137,48 +138,95 @@ window.LessonWidgets = (function () {
       const vx = fwd - turn * y * Math.SQRT1_2, vy = left + turn * x * Math.SQRT1_2;
       return { name, x, y, vx, vy, speed: Math.hypot(vx, vy) };
     });
+    // If any wheel is asked for more than 100%, they all slow down by the same share.
     const top = Math.max(1, ...wheels.map((w) => w.speed));
     for (const w of wheels) { w.vx /= top; w.vy /= top; w.speed /= top; }
-    return { wheels, limited: top > 1.001 };
+    return { wheels, top, limited: top > 1.001 };
   }
 
   function swerveLab(box, { el }) {
-    const pct = (v) => v + "%";
+    const W = 720, H = 440;
+    const side = (v, a, b) => (v ? Math.abs(v) + "% " + (v > 0 ? a : b) : "0%");
     const s = {
-      fwd: slider(el, "Forward / back", -100, 100, 10, 50, pct, update),
-      left: slider(el, "Left / right (+ is left)", -100, 100, 10, 0, pct, update),
-      turn: slider(el, "Turn (+ is counterclockwise)", -100, 100, 10, 0, pct, update)
+      fwd: slider(el, "Forward and back", -100, 100, 10, 50, (v) => side(v, "forward", "back"), say),
+      side: slider(el, "Left and right", -100, 100, 10, 0, (v) => side(v, "right", "left"), say),
+      turn: slider(el, "Turn", -100, 100, 10, -30, (v) => side(v, "right", "left"), say)
     };
-    const plot = el("div", { class: "widget-plot" });
+
+    const robot = { x: 250, y: 290, heading: 0 };
+    let field = false, trail = [], last = 0;
     const verdict = el("p", { class: "widget-verdict", role: "status" });
-    const preset = (text, f, l, t) => el("button", { type: "button", class: "lesson-button secondary", onclick: () => {
-      s.fwd.value = f; s.left.value = l; s.turn.value = t; update();
-    } }, text);
-    box.append(
-      el("p", {}, "This is the robot from above. Each arrow shows where a wheel points and how fast it goes."),
-      plot, verdict, ...Object.values(s).map((x) => x.node),
-      el("div", { class: "lesson-actions" }, preset("Straight", 60, 0, 0), preset("Sideways", 0, 60, 0), preset("Spin", 0, 0, 60), preset("Drive and spin", 60, 0, 60)));
-    function update() {
-      const r = swerveStates(s.fwd.value / 100, s.left.value / 100, s.turn.value / 100);
-      const wheel = (w) => {
-        const cx = 300 - w.y * 90, cy = 150 - w.x * 80;
-        const angle = w.speed < 0.01 ? 0 : Math.atan2(-w.vy, w.vx) * 180 / Math.PI;
-        const len = w.speed * 58;
-        return '<g transform="translate(' + cx + " " + cy + ") rotate(" + angle.toFixed(1) + ')"><rect x="-9" y="-20" width="18" height="40" fill="#222"/>'
-          + (len > 1 ? '<line x1="0" x2="0" y1="0" y2="' + (-len).toFixed(1) + '" stroke="#980000" stroke-width="5"/><polygon points="-9,' + (-len).toFixed(1) + " 9," + (-len).toFixed(1) + " 0," + (-len - 14).toFixed(1) + '" fill="#980000"/>' : "") + "</g>"
-          + '<text x="' + (cx - w.y * 72) + '" y="' + (cy + 5) + '" text-anchor="middle">' + Math.round(w.speed * 100) + "%</text>";
-      };
-      plot.innerHTML = '<svg viewBox="0 0 600 300" role="img" aria-label="' + r.wheels.map((w) => w.name + " " + Math.round(w.speed * 100) + " percent").join(", ") + '">'
-        + '<rect x="210" y="70" width="180" height="160" fill="#f3f3f3" stroke="#666" stroke-width="3"/><text x="300" y="155" text-anchor="middle">front is up</text>'
-        + r.wheels.map(wheel).join("") + "</svg>";
-      const f = s.fwd.value, l = s.left.value, t = s.turn.value;
-      verdict.textContent = !f && !l && !t ? "Not moving."
-        : r.limited ? "You asked for more than 100%, so every wheel slows down by the same share. The path stays the same."
-        : !t ? "No turning, so all four wheels match."
-        : !f && !l ? "Spinning in place. The wheels point around a circle, all at the same speed."
-        : "Moving and turning at once, so each wheel gets its own direction and speed.";
+    const holder = el("div");
+    holder.innerHTML = '<svg class="swerve-field" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="A robot seen from above, driving on a field. Arrows show where each wheel points and how fast it goes.">'
+      + '<path d="M120 0V440M240 0V440M360 0V440M480 0V440M600 0V440M0 110H720M0 220H720M0 330H720" stroke="#d2d2d2" stroke-width="2"/>'
+      + '<rect x="250" y="404" width="220" height="32" fill="#f3f3f3"/><text x="360" y="427" text-anchor="middle" font-size="17" fill="#444">The driver stands here</text>'
+      + '<polyline class="trail" fill="none" stroke="#980000" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>'
+      + '<g class="robot"><rect x="-62" y="-62" width="124" height="124" fill="#fff" stroke="#980000" stroke-width="12"/><path d="M-22 -22L0 -44L22 -22Z" fill="#111"/>'
+      + '<g class="wheel"><rect x="-8" y="-17" width="16" height="34" fill="#111"/><path fill="#e02020"/></g>'.repeat(4) + "</g></svg>";
+    const svg = holder.firstChild;
+    const [trailLine, body, wheels] = [svg.querySelector(".trail"), svg.querySelector(".robot"), [...svg.querySelectorAll(".wheel")]];
+
+    const preset = (text, f, l, t) => el("button", { type: "button", onclick: () => { s.fwd.value = f; s.side.value = l; s.turn.value = t; say(); } }, text);
+    const modes = [["Robot-relative", false], ["Field-relative", true]].map(([text, value]) => el("button", { type: "button", onclick: () => { field = value; say(); } }, text));
+    box.append(el("p", {}, "You're looking down at the robot. Each arrow shows where a wheel points and how fast it goes."),
+      el("div", { class: "lab-grid wide-left" }, holder, el("div", {}, ...Object.values(s).map((x) => x.node),
+        el("div", { class: "lab-buttons" }, preset("Straight", 60, 0, 0), preset("Sideways", 0, -60, 0), preset("Spin", 0, 0, -60), preset("Drive and spin", 50, 0, -50)),
+        el("div", { class: "lab-buttons modes", role: "group", "aria-label": "What forward means" }, modes), verdict)));
+
+    // The sliders go right when you push them right. The math counts left as positive.
+    function sticks() {
+      let f = s.fwd.value / 100, l = -s.side.value / 100;
+      if (field) {
+        const [c, n] = [Math.cos(robot.heading), Math.sin(robot.heading)];
+        [f, l] = [f * c + l * n, l * c - f * n];
+      }
+      return [f, l, -s.turn.value / 100];
     }
-    update();
+
+    function say() {
+      modes[0].setAttribute("aria-pressed", String(!field));
+      modes[1].setAttribute("aria-pressed", String(field));
+      const [f, l, t] = [s.fwd.value, s.side.value, s.turn.value];
+      verdict.textContent = !f && !l && !t ? "Not moving. Push a slider."
+        : !f && !l ? "Spinning in place. The wheels point around a circle, all at the same speed."
+        : !t ? "No turning, so all four wheels match."
+        : field ? "Forward is always away from the driver, so the robot keeps its course while it spins."
+        : "Forward is the front of the robot, so it drives in a circle.";
+      draw();
+    }
+
+    function draw() {
+      const { wheels: states } = swerveStates(...sticks());
+      body.setAttribute("transform", "translate(" + robot.x.toFixed(1) + " " + robot.y.toFixed(1) + ") rotate(" + (-robot.heading * 180 / Math.PI).toFixed(1) + ")");
+      trailLine.setAttribute("points", trail.map((p) => p.map(Math.round).join(",")).join(" "));
+      states.forEach((w, i) => {
+        const moving = w.speed > 0.01, n = (14 + w.speed * 46).toFixed(1);
+        const angle = moving ? Math.atan2(-w.vy, w.vx) * 180 / Math.PI : 0;
+        wheels[i].setAttribute("transform", "translate(" + -w.y * 40 + " " + -w.x * 36 + ") rotate(" + angle.toFixed(1) + ")");
+        wheels[i].lastChild.setAttribute("d", moving ? "M-3.5 0V-" + n + "H-10L0 -" + (Number(n) + 15) + "L10 -" + n + "H3.5V0Z" : "");
+      });
+    }
+
+    function drive(now) {
+      if (last && !svg.isConnected) return; // the lesson was closed
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      const [f, l, t] = sticks();
+      const { top } = swerveStates(f, l, t);
+      robot.heading += t / top * 1.5 * dt;
+      const [c, n] = [Math.cos(robot.heading), Math.sin(robot.heading)];
+      const [x, y] = [robot.x + (-n * f - c * l) / top * 150 * dt, robot.y + (-c * f + n * l) / top * 150 * dt];
+      if (x < 0 || x > W || y < 0 || y > H) trail = []; // off one edge and back on the other
+      [robot.x, robot.y] = [(x + W) % W, (y + H) % H];
+      const end = trail[trail.length - 1];
+      if (!end || Math.hypot(end[0] - robot.x, end[1] - robot.y) > 5) trail = [...trail.slice(-90), [robot.x, robot.y]];
+      draw();
+      requestAnimationFrame(drive);
+    }
+
+    say();
+    // With reduced motion the robot stays put, and the arrows still show what each wheel does.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(drive);
   }
 
   return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates };

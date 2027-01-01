@@ -1,17 +1,17 @@
-/* 5041 training admin page. Header styles come from docs-site.css. */
+/* 5041 training admin page. The top bar comes from site.css. */
 body { margin: 0; background: #f4f4f4; color: #111; font: 400 1rem/1.5 "Droid Sans", Arial, sans-serif; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .admin { max-width: 1160px; margin: 0 auto; padding: 24px 16px 60px; }
-.admin-card { background: #fff; border: 1px solid var(--cy-border); border-radius: 6px; padding: clamp(16px, 3vw, 28px); margin-bottom: 20px; }
+.admin-card { background: #fff; border: 1px solid #d8d8d8; padding: clamp(16px, 3vw, 28px); margin-bottom: 20px; }
 .admin-login { max-width: 400px; margin: 8vh auto; }
 .admin h1, .admin h2, .admin-dialog h2 { margin: 0 0 10px; font-size: 1.4rem; }
 .admin-dialog h3 { margin: 22px 0 6px; font-size: 1.05rem; }
 .admin p { margin: 0 0 14px; }
 .admin label { font-weight: 700; font-size: .92rem; }
-:is(.admin, .admin-dialog) :is(input:not([type="checkbox"]), select, textarea) { min-height: 42px; padding: 8px 10px; border: 1px solid #777; border-radius: 5px; background: #fff; font: 400 1rem "Droid Sans", Arial, sans-serif; }
+:is(.admin, .admin-dialog) :is(input:not([type="checkbox"]), select, textarea) { min-height: 42px; padding: 8px 10px; border: 1px solid #777; background: #fff; font: 400 1rem "Droid Sans", Arial, sans-serif; }
 .admin-login input, #addForm :is(textarea, select) { display: block; width: 100%; max-width: 460px; margin: 4px 0 14px; box-sizing: border-box; }
 #addForm select { max-width: 140px; }
-.admin-button { min-height: 42px; padding: 8px 16px; border: 2px solid var(--cy-red); border-radius: 5px; background: var(--cy-red); color: #fff; font: 700 .95rem "Droid Sans", Arial, sans-serif; cursor: pointer; }
+.admin-button { min-height: 42px; padding: 8px 16px; border: 2px solid var(--red); background: var(--red); color: #fff; font: 700 .95rem "Droid Sans", Arial, sans-serif; cursor: pointer; }
 .admin-button:hover { background: #720000; }
 .admin-button.secondary { background: #fff; border-color: #777; color: #222; }
 .admin-button.secondary:hover { background: #eee; }
@@ -22,15 +22,15 @@ body { margin: 0; background: #f4f4f4; color: #111; font: 400 1rem/1.5 "Droid Sa
 .admin-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
 .admin-tools :is(select, input) { display: block; max-width: 240px; }
 .admin-status:empty { display: none; }
-.admin-status { background: #111; color: #fff; border-radius: 5px; padding: 10px 16px; }
+.admin-status { background: #111; color: #fff; padding: 10px 16px; }
 .admin-table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 9px 10px; border-bottom: 1px solid #ddd; text-align: left; }
 th { font-size: .85rem; color: #444; }
 tr.inactive td { color: #767676; }
 td small { display: block; color: #666; }
-.good { color: var(--cy-success); font-weight: 700; }
-.admin-dialog { width: min(560px, calc(100vw - 32px)); max-height: 88vh; box-sizing: border-box; border: 1px solid #333; border-top: 8px solid var(--cy-red); border-radius: 6px; padding: 24px; }
+.good { color: #2e7d32; font-weight: 700; }
+.admin-dialog { width: min(560px, calc(100vw - 32px)); max-height: 88vh; box-sizing: border-box; border: 1px solid #333; border-top: 8px solid var(--red); padding: 24px; }
 .admin-dialog.wide { width: min(780px, calc(100vw - 32px)); }
 .admin-dialog::backdrop { background: rgba(0, 0, 0, .55); }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
