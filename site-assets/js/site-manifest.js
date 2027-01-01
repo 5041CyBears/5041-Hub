@@ -463,12 +463,12 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FTC",
       "slug": "ftc-linear-slides-elevators",
       "title": "FTC Linear Slides & Elevators",
-      "description": "Slides and lifts, rigging, binding, speed and force, limits, and safe service.",
+      "description": "Build your first slide from a goBILDA kit: how it works, the size rules, motors, code and testing.",
       "category": "Robot Design",
       "path": "FTC-training/modules/ftc-linear-slides-elevators.html",
-      "lessons": 4,
-      "minutes": 22,
-      "image": "5041/ursula-elevator.jpg",
+      "lessons": 5,
+      "minutes": 30,
+      "image": "ftc-slides/robot.jpg",
       "imageFit": "contain"
     },
     {

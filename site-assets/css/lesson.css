@@ -179,6 +179,7 @@
 .lab-buttons button { min-height: 46px; padding: 6px 8px; border: 0; background: #fff; color: var(--black); font: 700 1rem/1.2 "Droid Sans", Arial, sans-serif; cursor: pointer; }
 .lab-buttons button:hover { background: #ddd; }
 .lab-buttons.modes { gap: 4px; }
+.lab-buttons.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lab-buttons.modes button { background: #444; color: #fff; }
 .lab-buttons.modes button:hover { background: #5a5a5a; }
 .lab-buttons.modes button[aria-pressed="true"] { background: var(--red); }
