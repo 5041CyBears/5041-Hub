@@ -185,7 +185,7 @@ window.TRAINING_LESSON = {
             { text: "Rewriting the autonomous code", why: "The dips come from load, not from the routine." }
           ], explain: "Low voltage starts with the battery, the connections or too much current." },
         { type: "list", title: "Before every match", items: [
-          "The battery is charged, tested and strapped in.",
+          "The battery is charged and strapped in. On our team, a <strong>black plug</strong> means charged, and a red plug means uncharged.",
           "Its terminals are tight and covered.",
           "No wires are loose or hanging.",
           "Every device shows up."

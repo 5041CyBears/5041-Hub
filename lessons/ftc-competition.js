@@ -18,7 +18,7 @@ window.TRAINING_LESSON = {
             "Stop big changes to the robot and the code",
             "Check the robot against the inspection list",
             "Practice full matches with your drive team",
-            "Charge everything, and label the batteries",
+            "Charge the batteries, the Driver Hub and the gamepads",
             "Pack from a list, and check it off",
             "Go over the schedule, the jobs and the ride"
           ],
@@ -29,9 +29,9 @@ window.TRAINING_LESSON = {
           { title: "Paper", html: "Rosters and forms, portfolio, port map, checklists" },
           { title: "People", html: "Safety glasses, water, food, layers, medicine from home" }
         ] },
-        { type: "text", html: "<h3>Our checklists</h3><p>You don't have to remember it all. Print our event checklists and tick things off. They're based on the lists that our three teams used this fall.</p>" },
+        { type: "text", html: "<h3>Our checklists</h3><p>You don't have to remember it all. Print our packing list and match day checklist, and tick things off.</p>" },
         { type: "links", title: "Print these", items: [
-          { text: "5041 event and battery checklists", file: "pdfs/5041-event-checklists.pdf" }
+          { text: "FTC packing list and match day checklist", file: "pdfs/ftc-event-checklists.pdf" }
         ] },
         { type: "question", id: "before-2", prompt: "You have room for one more box. What goes in?",
           options: [
@@ -78,7 +78,7 @@ window.TRAINING_LESSON = {
       blocks: [
         { type: "cards", items: [
           { title: "Robot lead", html: "Decides what gets fixed" },
-          { title: "Battery", html: "Charges, tests, labels, swaps" },
+          { title: "Battery", html: "Charges, checks, swaps" },
           { title: "Drive team", html: "Watches matches, talks with partners" },
           { title: "Pit host", html: "Welcomes judges and visitors" },
           { title: "Schedule", html: "Knows when and where you're next" }
@@ -111,21 +111,27 @@ window.TRAINING_LESSON = {
     {
       id: "people", title: "Matches and people", minutes: 6,
       blocks: [
-        { type: "text", html: "<h3>A real pre-match list</h3><p>This is what Team 37123 checks before each match:</p>" },
-        { type: "list", items: [
-          "The battery is plugged in <strong>and strapped down</strong>.",
-          "The turret faces forward <strong>before</strong> INIT, with its cable in front.",
-          "Four balls are loaded for autonomous.",
-          "The gamepad is connected as number 1: Options and X together.",
-          "The right alliance is chosen: Square for blue, Circle for red.",
-          "The number signs are the right color."
+        { type: "text", html: "<p>These steps are on our match day checklist. Do them the same way every time.</p>" },
+        { type: "list", title: "Before each match", items: [
+          "Talk to our alliance partner: who starts where?",
+          "Fresh battery plugged in <strong>and strapped down</strong>.",
+          "Right color number signs on.",
+          "Drivers and coach have their badges or buttons.",
+          "Game pieces loaded, if the game allows it.",
+          "Gamepads connected to the right driver."
         ] },
-        { type: "question", id: "people-1", prompt: "Which of those would be the worst to forget?",
+        { type: "list", title: "Before you press INIT", items: [
+          "Right autonomous chosen.",
+          "Right alliance color chosen, if the code asks.",
+          "Every mechanism in its starting position.",
+          "Wires clear of moving parts."
+        ] },
+        { type: "question", id: "people-1", prompt: "Your robot has a turret that counts from where it starts. Which of those would be the worst to forget?",
           options: [
-            { text: "Turning the turret forward before INIT", correct: true },
-            { text: "Changing the number signs", why: "You'd be told to fix it, but the robot would still work." },
-            { text: "Loading four balls", why: "You'd lose a few points, but the rest still works." }
-          ], explain: "Everything after it depends on it: the aim is wrong all match, and the cable could be pulled out. Put a star next to items like that on your list." },
+            { text: "Putting the turret in its starting position before INIT", correct: true },
+            { text: "Putting on the right color number signs", why: "You'd be told to fix it, but the robot would still work." },
+            { text: "Loading the game pieces", why: "You'd lose a few points, but the rest still works." }
+          ], explain: "Everything after it depends on it: the aim is wrong all match, and a cable could be pulled out. Know which step matters most on your robot." },
         { type: "order", id: "people-2", prompt: "You're up in two matches. Put it in order.",
           steps: [
             "Find your alliance partner and make a plan",
