@@ -80,4 +80,7 @@
   form.addEventListener("submit", (event) => event.preventDefault());
   $("clear").addEventListener("click", () => { form.reset(); $("topic").value = ""; draw(); $("q").focus(); });
   draw();
+  // On a phone the program tabs scroll sideways, so show the chosen one.
+  const tab = form.querySelector("[name=for]:checked").parentNode;
+  tab.parentNode.scrollLeft = tab.offsetLeft - 40;
 })();

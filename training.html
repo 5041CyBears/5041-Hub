@@ -3,56 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+    <meta name="theme-color" content="#111111">
     <title>Training | 5041 CyBears</title>
-
+    <link rel="icon" href="shared/assets/5041teamlogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap"
-      rel="stylesheet"
-    >
-
-    <link rel="stylesheet" href="site-assets/css/docs-site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-assets/css/site.css?v=2">
+    <link rel="stylesheet" href="site-assets/css/training.css">
   </head>
 
-  <body class="docs-module" data-page="home">
-    <!--
-      The shared docs-shell.js builds the same header, left navigation,
-      and right-side table of contents used by every training module.
-      Keep page content inside #docs-home-content.
-    -->
-    <div id="docs-home-content">
-      <section class="docs-page-section" id="overview">
-        <h1 class="docs-page-title">Training</h1>
+  <body class="training-home dark">
+    <a class="skip" href="#modules">Skip to the modules</a>
+    <header class="site-bar plain">
+      <a class="site-brand" href="index.html"><img src="shared/assets/5041teamlogo.png" alt=""> 5041 CyBears</a>
+      <nav class="site-nav" id="account" aria-label="Account">
+        <a href="training-admin.html">Admin login</a>
+        <a class="home-return" href="index.html">Return <span>to </span>home</a>
+      </nav>
+    </header>
 
-        <p class="docs-lead">
-          Interactive training for members of the 5041 CyBears FRC and FTC
-          programs.
-        </p>
-
-        <p>
-          These modules provide training in team foundations, robot design,
-          technical systems, competition readiness, outreach, and other skills
-          used throughout the robotics program.
-        </p>
-
-        <p>
-          Each module includes activities and ends with a quiz. Passing it
-          unlocks a completion certificate.
-        </p>
+    <main>
+      <section class="hero">
+        <div class="hero-words">
+          <h1>Training</h1>
+          <p class="hero-lead">Learn it on our own robots. Read a little, try it, then check yourself.</p>
+          <div id="keep-going"></div>
+        </div>
+        <div class="hero-picture cover"><img src="shared/assets/5041/kuruk-front.jpg" alt="Kuruk, our 2026 robot, with red bumpers and sponsor stickers" style="object-position: 45% 60%"></div>
       </section>
 
-      <section class="docs-page-section" id="your-training">
-        <h2>Your training</h2>
-        <div class="home-training" id="home-training"></div>
-      </section>
-    </div>
+      <div class="tabs" role="group" aria-label="Program">
+        <button class="tab" type="button" data-program="FRC">FRC</button>
+        <button class="tab" type="button" data-program="FTC">FTC</button>
+        <p class="tabs-about" id="program-about" role="status"></p>
+      </div>
 
-    <script src="site-assets/js/site-manifest.js"></script>
-<script src="site-assets/js/training-config.js"></script>
-<script src="site-assets/js/training-account.js"></script>
-    <script src="site-assets/js/docs-shell.js"></script>
-    <script src="site-assets/js/home-training.js"></script>
+      <!-- home-training.js lists the modules from site-manifest.js -->
+      <div class="module-groups" id="modules" tabindex="-1"></div>
+      <noscript>This page needs JavaScript to show the modules.</noscript>
+    </main>
+
+    <footer class="site-footer">
+      <a href="resources.html">Resources</a>
+      <a href="roar-report.html">ROAR Report</a>
+      <a href="https://5041cybears.github.io/Hours-Tracker-App/">Timeclock</a>
+    </footer>
+
+    <script src="site-assets/js/site-manifest.js?v=2"></script>
+    <script src="site-assets/js/training-config.js"></script>
+    <script src="site-assets/js/training-account.js?v=2"></script>
+    <script src="site-assets/js/home-training.js?v=2"></script>
   </body>
 </html>

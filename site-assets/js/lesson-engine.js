@@ -1,7 +1,7 @@
 /* 5041 lesson engine: turns a content file in /lessons into a module page.
  *
  * To add or edit a module, change the content file, not this one.
- * LESSON-AUTHORING-GUIDE.md explains every block type.
+ * LESSON-AUTHORING-GUIDE.md explains every block type. training-shell.js builds the top of the page.
  */
 (function () {
   "use strict";
@@ -28,7 +28,7 @@
 
   const storageKey = () => "5041-lesson:" + account.scope() + ":" + moduleId;
   let state = { answers: {}, ...account.read(storageKey()) };
-  let main, stage, toc, saveNote, saveTimer;
+  let page, strip, stage, count, meter, saveNote, saveTimer;
   let view = 0;
 
   /* ---------- Helpers ---------- */
@@ -115,7 +115,7 @@
     render();
     if (focus) {
       stage.querySelector("h2").focus({ preventScroll: true });
-      main.querySelector(".lesson-bar").scrollIntoView({ block: "start" });
+      page.scrollIntoView({ block: "start" });
     }
   }
 
@@ -138,15 +138,38 @@
 
   function refreshProgress() {
     const done = allChecks.filter(isDone).length;
-    main.querySelector(".lesson-meter > span").style.width = Math.round((done / allChecks.length) * 100) + "%";
-    main.querySelector(".lesson-count").textContent = done + " of " + allChecks.length + " activities done";
-    toc.replaceChildren(el("div", { class: "docs-toc-title" }, "Lessons"), el("ol", { class: "lesson-steps" }, navItems()));
-    main.querySelector(".lesson-steps-small").replaceChildren(...navItems());
+    meter.style.width = Math.round((done / allChecks.length) * 100) + "%";
+    count.textContent = done + " of " + allChecks.length + " activities done";
+    strip.replaceChildren(...navItems());
+    // On a phone the strip scrolls sideways, so keep the current lesson in sight.
+    const current = strip.querySelector("[aria-current]").parentNode;
+    strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
   }
 
   function render() {
     stage.replaceChildren(...(view < lessons.length ? lessonView(lessons[view]) : finalView()));
     refreshProgress();
+  }
+
+  // The red bar at the top of each lesson.
+  const banner = (mark, title, about) => el("div", { class: "lesson-banner" },
+    el("span", { class: "lesson-number", "aria-hidden": "true" }, mark),
+    el("div", {}, el("h2", { tabindex: "-1" }, title), el("p", {}, about)));
+
+  const slab = (color, small, title, onclick) => el("button", { type: "button", class: "slab " + color, onclick }, el("span", {}, small), el("strong", {}, title));
+  const slabLink = (color, small, title, path) => el("a", { class: "slab " + color, href: new URL(path, siteRoot).href }, el("span", {}, small), el("strong", {}, title));
+
+  // Puts a picture beside the words it goes with, instead of under them.
+  function pairUp(list) {
+    const words = (b) => b && (b.type === "text" || b.type === "list");
+    const out = [];
+    for (let i = 0; i < list.length; i++) {
+      const [a, b] = [list[i], list[i + 1]];
+      const pair = words(a) && b && b.type === "image" ? [a, b] : a.type === "image" && words(b) ? [b, a] : null;
+      out.push(pair ? { type: "pair", items: pair } : a);
+      if (pair) i++;
+    }
+    return out;
   }
 
   function lessonView(lesson) {
@@ -156,17 +179,15 @@
       const last = view === lessons.length - 1;
       next.replaceChildren(
         left ? el("p", {}, left === 1 ? "1 activity left in this lesson." : left + " activities left in this lesson.")
-          : el("p", { class: "good" }, "Lesson complete."),
-        el("div", { class: "lesson-actions" },
-          view > 0 ? button("Back", () => go(view - 1), "secondary") : null,
-          button(last ? "Go to the final check" : "Next lesson", () => go(view + 1), left ? "secondary" : "")));
+          : el("p", { class: "good" }, "✓ Lesson complete."),
+        slab(left ? "gray" : "red", last ? "Next" : "Next lesson, " + lessons[view + 1].minutes + " minutes", last ? "Final check" : lessons[view + 1].title, () => go(view + 1)),
+        view > 0 ? slab("black", "Back to", lessons[view - 1].title, () => go(view - 1)) : slabLink("black", "Back to", "All training", "training.html"));
     };
     const complete = (id) => { state.answers[id] = 1; save(); refreshProgress(); drawNext(); };
     drawNext();
     return [
-      el("p", { class: "lesson-tag" }, "Lesson " + (view + 1) + " of " + lessons.length + " · about " + lesson.minutes + " min"),
-      el("h2", { tabindex: "-1" }, lesson.title),
-      ...lesson.blocks.map((block) => blocks[block.type](block, complete)),
+      banner(String(view + 1), lesson.title, lesson.minutes + " minutes"),
+      ...pairUp(lesson.blocks).map((block) => blocks[block.type](block, complete)),
       next
     ];
   }
@@ -192,6 +213,8 @@
   }
 
   const blocks = {
+    pair: (b) => el("div", { class: "lesson-pair" }, b.items.map((item) => blocks[item.type](item))),
+    views: (b) => viewsBlock(b),
     text: (b) => el("div", { class: "lesson-text", html: pick(b.html) }),
     list: (b) => el("div", { class: "lesson-text" }, b.title ? el("h3", {}, b.title) : null, list(b.items, b.numbered ? "ol" : "ul")),
     cards: (b) => el("div", { class: "lesson-cards" }, forProgram(b.items).map((c) => el("div", { class: "lesson-card" },
@@ -208,7 +231,7 @@
     links: (b) => el("div", { class: "lesson-text" }, b.title ? el("h3", {}, b.title) : null,
       el("ul", {}, forProgram(b.items).map((i) => el("li", {}, el("a", { href: i.url || (i.page ? new URL(i.page, siteRoot).href : asset(i.file)), target: "_blank", rel: "noopener" }, i.text))))),
     widget: (b) => {
-      const box = el("div", { class: "lesson-check lesson-widget" }, el("p", { class: "lesson-check-tag" }, "Try it"), el("h3", {}, b.title));
+      const box = tryShell(b.title);
       window.LessonWidgets[b.name](box, { el, program });
       return box;
     },
@@ -221,7 +244,23 @@
 
   /* ---------- Things to try (not graded) ---------- */
 
-  const tryShell = (title) => el("div", { class: "lesson-check lesson-widget" }, el("p", { class: "lesson-check-tag" }, "Try it"), el("h3", {}, title));
+  const tryShell = (title) => el("div", { class: "lesson-check lesson-widget" }, el("div", { class: "lab-head" }, el("p", { class: "lesson-check-tag" }, "Try it"), el("h3", {}, title)));
+
+  // Buttons that change the picture beside them.
+  function viewsBlock(block) {
+    const words = el("div", { class: "views-words", role: "status" });
+    const shown = el("div", { class: "views-picture" });
+    const buttons = block.items.map((item) => el("button", { type: "button", class: "views-button", onclick: () => show(item) }, item.title));
+    function show(item) {
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(block.items[i] === item)));
+      words.innerHTML = item.html;
+      shown.replaceChildren(picture(item.image, item.alt));
+    }
+    show(block.items[0]);
+    return el("div", { class: "lesson-views" },
+      el("div", {}, el("div", { class: "lesson-text", html: block.html }), el("div", { class: "views-buttons", role: "group", "aria-label": "Choose a view" }, buttons), words),
+      shown);
+  }
 
   // Sliders feed the values v into each output's calc(v) and into say(v).
   function calcBlock(block) {
@@ -248,9 +287,10 @@
           update();
         } }), out);
     });
-    box.append(el("p", { html: block.intro }), ...sliders,
-      el("div", { class: "widget-readouts" }, outputs.map((o) => el("div", { class: "widget-readout" }, el("span", {}, o.label), o.node))),
-      ...(block.say ? [verdict] : []), ...(block.note ? [el("p", { class: "lesson-hint", html: block.note })] : []));
+    box.append(el("div", { class: "lab-grid" },
+      el("div", {}, block.intro ? el("p", { html: block.intro }) : null, sliders),
+      el("div", {}, el("div", { class: "widget-readouts" }, outputs.map((o) => el("div", { class: "widget-readout" }, el("span", {}, o.label), o.node))),
+        block.say ? verdict : null, block.note ? el("p", { class: "lesson-hint", html: block.note }) : null)));
     update();
     return box;
   }
@@ -263,39 +303,42 @@
     editor.value = block.start;
     const preview = el("iframe", { class: "lesson-preview", title: "Preview", sandbox: "allow-scripts" });
     const run = () => { preview.srcdoc = editor.value; };
-    box.append(el("p", { html: block.intro }), el("label", { for: id }, "Your code"), editor,
-      el("div", { class: "lesson-actions" }, button("Run", run), button("Start over", () => { editor.value = block.start; run(); }, "secondary")), preview);
+    box.append(el("p", { html: block.intro }), el("div", { class: "lab-grid" },
+      el("div", {}, el("label", { for: id }, "Your code"), editor,
+        el("div", { class: "lesson-actions" }, button("Run", run), button("Start over", () => { editor.value = block.start; run(); }, "secondary"))),
+      el("div", {}, el("p", {}, "What it makes"), preview)));
     run();
     return box;
   }
 
   /* ---------- Activities ---------- */
 
-  function checkShell(block, label) {
+  // The question goes on the left and the answers on the right.
+  function checkShell(block, label, ...hints) {
+    const promptId = "ask-" + block.id;
     const feedback = el("div", { class: "lesson-feedback", role: "status" });
-    const body = el("div");
+    const body = el("div", { role: "group", "aria-labelledby": promptId });
     const actions = el("div", { class: "lesson-actions" });
     const box = el("section", { class: "lesson-check" + (isDone(block) ? " done" : "") },
-      el("p", { class: "lesson-check-tag" }, label), body, actions, feedback);
+      el("div", { class: "lesson-ask" }, el("p", { class: "lesson-check-tag" }, label), el("h3", { id: promptId, html: block.prompt }), hints),
+      el("div", { class: "lesson-work" }, body, actions, feedback));
     const say = (good, html) => { feedback.className = "lesson-feedback " + (good ? "good" : "bad"); feedback.innerHTML = html; };
     return { box, body, actions, say };
   }
 
   function questionBlock(block, done) {
     // With code: true, the options are the lines of a program. They stay in order.
-    const shell = checkShell(block, block.code ? "Find the bug" : "Check yourself");
+    const shell = checkShell(block, block.code ? "Find the bug" : "Check yourself",
+      block.multi ? el("p", { class: "lesson-hint" }, "Choose all that apply.") : null,
+      block.code ? el("p", { class: "lesson-hint" }, "Choose the line that has to change.") : null);
     const finished = isDone(block);
     const options = block.code ? block.options : shuffle(block.options);
     if (block.code) shell.box.classList.add("lesson-bug");
-    const showFix = () => { if (block.fix) shell.box.append(el("p", { class: "lesson-bug-fix" }, "One way to fix it"), el("pre", { class: "lesson-code", tabindex: "0" }, el("code", {}, block.fix))); };
+    const showFix = () => { if (block.fix) shell.box.querySelector(".lesson-work").append(el("p", { class: "lesson-bug-fix" }, "One way to fix it"), el("pre", { class: "lesson-code", tabindex: "0" }, el("code", {}, block.fix))); };
     const inputs = options.map((option, i) => el("input", {
       type: block.multi ? "checkbox" : "radio", name: block.id, value: i, checked: finished && Boolean(option.correct), disabled: finished
     }));
-    shell.body.append(el("fieldset", {},
-      el("legend", { html: block.prompt }),
-      block.multi ? el("p", { class: "lesson-hint" }, "Choose all that apply.") : null,
-      block.code ? el("p", { class: "lesson-hint" }, "Choose the line that has to change.") : null,
-      options.map((option, i) => el("label", { class: "lesson-option" + (finished && option.correct ? " right" : "") }, inputs[i], el("span", { html: option.text })))));
+    shell.body.append(...options.map((option, i) => el("label", { class: "lesson-option" + (finished && option.correct ? " right" : "") }, inputs[i], el("span", { html: option.text }))));
     if (finished) { shell.say(true, block.explain); showFix(); return shell.box; }
 
     const check = button("Check answer", () => {
@@ -334,7 +377,7 @@
         el("div", { class: "lesson-bins" }, block.bins.map((bin, i) => el("label", { class: "lesson-bin" }, inputs[i], el("span", {}, bin)))), why);
       return { item, inputs, why, node };
     });
-    shell.body.append(el("h3", {}, block.prompt), rows.map((r) => r.node).reduce((box, node) => (box.append(node), box), el("div", { class: "lesson-rows" })));
+    shell.body.append(el("div", { class: "lesson-rows" }, rows.map((r) => r.node)));
     if (finished) { shell.say(true, block.explain); return shell.box; }
 
     const check = button("Check answers", () => {
@@ -381,7 +424,7 @@
           el("button", { type: "button", "aria-label": "Move down: " + steps[step], disabled: i === steps.length - 1, onclick: () => move(i, 1) }, "↓")))));
     }
     draw();
-    shell.body.append(el("h3", {}, block.prompt), holder);
+    shell.body.append(holder);
     if (finished) { shell.say(true, block.explain); return shell.box; }
     const check = button("Check order", () => {
       if (!current.every((n, i) => n === i)) {
@@ -401,15 +444,23 @@
   /* ---------- Final check and certificate ---------- */
 
   function finalView() {
-    const head = [el("p", { class: "lesson-tag" }, "Final check"), el("h2", { tabindex: "-1" }, state.passed ? "You finished this module" : "Show what you know")];
-    if (state.passed) return [...head, ...certificate()];
+    const head = [banner("★", state.passed ? "You finished this module" : "Show what you know", "Final check")];
+    if (state.passed) return [...head, ...certificate(), moduleLinks()];
     if (!allDone()) {
       return [...head,
         el("p", {}, "Finish every lesson to unlock the final check. Still to do:"),
         el("ul", { class: "lesson-links" }, lessons.map((lesson, i) => lessonDone(lesson) ? null
-          : el("li", {}, el("button", { type: "button", class: "lesson-link", onclick: () => go(i) }, lesson.title))))];
+          : el("li", {}, el("button", { type: "button", class: "lesson-link", onclick: () => go(i) }, lesson.title)))), moduleLinks()];
     }
-    return [...head, ...finalForm()];
+    return [...head, ...finalForm(), moduleLinks()];
+  }
+
+  function moduleLinks() {
+    const list = window.TRAINING_SITE_MANIFEST.modules.filter((m) => m.program === program && !m.comingSoon);
+    const after = list.slice(list.indexOf(module) + 1).find((m) => !account.isComplete(m)) || list.find((m) => m !== module && !account.isComplete(m));
+    return el("nav", { class: "lesson-next", "aria-label": "More training" },
+      after ? slabLink(state.passed ? "red" : "gray", "Next module, " + after.minutes + " minutes", after.title, after.path) : null,
+      slabLink("black", "Back to", "All training", "training.html"));
   }
 
   function newDraft() {
@@ -478,14 +529,14 @@
         el("button", { type: "button", class: "lesson-link", onclick: () => go(lesson) }, "Review: " + lessons[lesson].title));
     });
     stage.replaceChildren(
-      el("p", { class: "lesson-tag" }, "Final check"),
-      el("h2", { tabindex: "-1" }, state.passed ? "You passed: " + score + " of " + total : "Not yet: " + score + " of " + total),
+      banner("★", state.passed ? "You passed: " + score + " of " + total : "Not yet: " + score + " of " + total, "Final check"),
       ...(state.passed ? [] : [el("p", {}, "You need " + need + ". Look over the questions below, then try a new set.")]),
       ...(review.length ? [el("h3", {}, "Questions to review"), el("ul", { class: "lesson-review" }, review)] : []),
-      ...(state.passed ? certificate() : [el("div", { class: "lesson-actions" }, button("Try a new set", () => go(lessons.length)))]));
+      ...(state.passed ? certificate() : [el("div", { class: "lesson-actions" }, button("Try a new set", () => go(lessons.length)))]),
+      moduleLinks());
     refreshProgress();
     stage.querySelector("h2").focus({ preventScroll: true });
-    main.querySelector(".lesson-bar").scrollIntoView({ block: "start" });
+    page.scrollIntoView({ block: "start" });
   }
 
   function certificate() {
@@ -542,20 +593,21 @@
   /* ---------- Start ---------- */
 
   function start() {
-    main = document.querySelector(".docs-native-article");
-    toc = document.querySelector(".docs-toc");
+    page = document.querySelector(".lesson-page");
     stage = el("div", { class: "lesson-stage" });
+    strip = el("ol", { class: "lesson-steps" });
+    count = el("p", { class: "lesson-count" });
+    meter = el("span");
     saveNote = el("p", { class: "lesson-save", role: "status" });
     const goals = forProgram(content.goals.map((g) => (typeof g === "string" ? { html: g } : g)));
-    main.append(
-      el("details", { class: "lesson-goals" }, el("summary", {}, "What you'll be able to do"), list(goals)),
-      el("div", { class: "lesson-bar" },
-        el("div", { class: "lesson-bar-top" }, el("span", { class: "lesson-count" }), el("span", { class: "lesson-meter" }, el("span"))),
-        el("ol", { class: "lesson-steps-small" }), saveNote),
-      stage);
+    document.querySelector(".hero-words").append(
+      el("div", { class: "lesson-progress" }, el("span", { class: "meter" }, meter), count, saveNote),
+      el("details", { class: "lesson-goals" }, el("summary", {}, "What you'll be able to do"), list(goals)));
+    page.append(el("nav", { class: "lesson-strip", "aria-label": "Lessons" }, strip), stage);
     const fromHash = viewFromHash();
     view = fromHash === null ? startView() : fromHash;
     render();
+    if (fromHash !== null) page.scrollIntoView({ block: "start" });
     addEventListener("hashchange", () => { const v = viewFromHash(); if (v !== null && v !== view) go(v); });
     // Send unsaved work before the page goes away.
     document.addEventListener("visibilitychange", () => {

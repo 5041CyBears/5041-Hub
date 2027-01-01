@@ -9,47 +9,63 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Droid+Sans:wght@400;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site-assets/css/site.css">
+    <link rel="stylesheet" href="site-assets/css/site.css?v=2">
+    <link rel="stylesheet" href="site-assets/css/training.css">
   </head>
 
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-bar">
+  <body class="dark">
+    <a class="skip" href="#results">Skip to the links</a>
+    <header class="site-bar plain">
       <a class="site-brand" href="index.html"><img src="shared/assets/5041teamlogo.png" alt=""> 5041 CyBears</a>
-      <a class="home-return" href="index.html">Return <span>to </span>home</a>
+      <nav class="site-nav" aria-label="Site"><a class="home-return" href="index.html">Return <span>to </span>home</a></nav>
     </header>
 
-    <main class="page" id="main">
-      <h1>Resources</h1>
-      <form class="res-filters" id="filters" role="search">
-        <label class="res-search">Search
-          <input type="search" id="q" placeholder="Try swerve, portfolio or battery" autocomplete="off">
-        </label>
-        <fieldset class="res-programs">
-          <legend>Program</legend>
-          <label><input type="radio" name="for" value="" checked><span>All</span></label>
-          <label><input type="radio" name="for" value="5041"><span>Team documents</span></label>
-          <label><input type="radio" name="for" value="FRC"><span>FRC</span></label>
-          <label><input type="radio" name="for" value="FTC"><span>FTC</span></label>
-          <label><input type="radio" name="for" value="FLL"><span>LEGO League</span></label>
-        </fieldset>
-        <label class="res-topic">Topic <select id="topic"></select></label>
-        <label class="res-level">Level
-          <select id="level">
-            <option value="">Any level</option>
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
-          </select>
-        </label>
-        <label class="res-official"><input type="checkbox" id="official"> Official sources only</label>
+    <main>
+      <form id="filters" role="search">
+        <section class="hero res-hero">
+          <div class="hero-words">
+            <h1>Resources</h1>
+            <p class="hero-lead">Our own documents, plus the manuals, tools and guides teams use most.</p>
+            <label class="res-search">Search
+              <input type="search" id="q" placeholder="Try swerve, portfolio or battery" autocomplete="off">
+            </label>
+          </div>
+          <div class="hero-picture cover"><img src="shared/assets/5041/printers.jpg" alt="The 3D printers in our shop"></div>
+        </section>
+
+        <div class="tabs res-programs" role="radiogroup" aria-label="Program">
+          <label><input type="radio" name="for" value="" checked><span class="tab">All</span></label>
+          <label><input type="radio" name="for" value="5041"><span class="tab">Team documents</span></label>
+          <label><input type="radio" name="for" value="FRC"><span class="tab">FRC</span></label>
+          <label><input type="radio" name="for" value="FTC"><span class="tab">FTC</span></label>
+          <label><input type="radio" name="for" value="FLL"><span class="tab">LEGO League</span></label>
+        </div>
+
+        <div class="res-narrow">
+          <label>Topic <select id="topic"></select></label>
+          <label>Level
+            <select id="level">
+              <option value="">Any level</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+          <label class="res-official"><input type="checkbox" id="official"> Official sources only</label>
+          <p class="res-count"><span id="count" role="status"></span> <button type="button" id="clear" class="text-button" hidden>Clear filters</button></p>
+        </div>
       </form>
-      <p class="res-count"><span id="count" role="status"></span> <button type="button" id="clear" class="text-button" hidden>Clear filters</button></p>
-      <div id="results"></div>
+      <div class="res-list" id="results" tabindex="-1"></div>
       <noscript>This page needs JavaScript to show the list of links.</noscript>
     </main>
 
+    <footer class="site-footer">
+      <a href="training.html">Training</a>
+      <a href="roar-report.html">ROAR Report</a>
+      <a href="https://5041cybears.github.io/Hours-Tracker-App/">Timeclock</a>
+    </footer>
+
     <script src="site-assets/js/resources-data.js"></script>
-    <script src="site-assets/js/resources.js"></script>
+    <script src="site-assets/js/resources.js?v=2"></script>
   </body>
 </html>
