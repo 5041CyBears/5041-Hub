@@ -191,7 +191,7 @@ window.TRAINING_LESSON = {
           "Every device shows up."
         ] },
         { type: "links", title: "References", items: [
-          { text: "WPILib: control system hardware", url: "https://docs.wpilib.org/en/latest/docs/controls-overviews/control-system-hardware.html" },
+          { text: "WPILib: control system hardware", url: "https://frcdocs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html" },
           { text: "REV ION documentation", url: "https://docs.revrobotics.com/docs/ion" }
         ] }
       ]
