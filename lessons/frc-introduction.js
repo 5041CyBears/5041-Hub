@@ -1,10 +1,13 @@
 // What is FIRST Robotics Competition?
 // Sources: firstinspires.org, 5041 Program Handbook 2026-27, 5041cybears.org.
 // Dates and event details change every season. Check them each fall.
+// FIRST history and size: firstinspires.org/about and /about/impact (2025-26 numbers), 2019 annual report.
+// FIRST says 2026-27 is the last LEGO League season. Update the program cards when its replacement is announced.
 window.TRAINING_LESSON = {
   certificateTitle: "What Is FIRST Robotics Competition?",
   goals: [
-    "Explain what FRC is and what makes it more than a robot contest.",
+    "Explain what <em>FIRST</em> is, and where FRC fits in it and in our program.",
+    "Explain what makes FRC more than a robot contest.",
     "Describe a season from kickoff to the off-season.",
     "Know what happens in the pit, on the field and in the stands.",
     "Use Gracious Professionalism and Coopertition in real situations.",
@@ -13,10 +16,24 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "what", title: "What FRC is", minutes: 5,
+      id: "what", title: "FIRST, FRC and us", minutes: 7,
       blocks: [
+        { type: "text", html: "<h3>What is <em>FIRST</em>?</h3><p><em>FIRST</em> is a nonprofit that uses robotics to get young people excited about science and technology. The name stands for <strong>For Inspiration and Recognition of Science and Technology</strong>.</p><p>Inventor Dean Kamen started it in 1989. In 1992, 28 high school teams met in a school gym in New Hampshire for the very first competition. That contest grew into FRC.</p><p>Today <em>FIRST</em> is in more than 100 countries. About 821,000 students took part in the 2025–26 season, in three programs:</p>" },
+        { type: "cards", items: [
+          { title: "LEGO League", html: "Grades K–8. Teams build and code with LEGO, and research a real problem." },
+          { title: "Tech Challenge", html: "Grades 7–12. Teams design, build and code a robot about the size of a microwave." },
+          { title: "Robotics Competition", html: "Grades 9–12. Teams build a big robot for a big field. About 94,000 students did it in 2026." }
+        ] },
+        { type: "text", html: "<h3>Our flagship program</h3><p>Our robotics program includes all three. <strong>FRC is the flagship</strong>: it's our biggest robot, our biggest team effort and the program that ties the others together. What you learn in LEGO League and Tech Challenge carries into FRC, and FRC students help the younger teams get started.</p>" },
+        { type: "question", id: "what-1", prompt: "A parent asks how our LEGO League, Tech Challenge and FRC teams are connected. What's the best answer?",
+          options: [
+            { text: "“They're all <em>FIRST</em> programs for different ages, and FRC is our flagship.”", correct: true },
+            { text: "“They're separate clubs that share a room and a few of the same tools.”", why: "They're one program, and skills and people move between them." },
+            { text: "“You have to finish LEGO League and Tech Challenge to get into FRC.”", why: "They help, but you can join FRC with no experience." }
+          ], explain: "One program, three levels. You can join at any of them." },
+        { type: "text", html: "<h3>What is FRC?</h3>" },
         { type: "image", src: "frc-logo.png", alt: "FIRST Robotics Competition logo" },
-        { type: "text", html: "<p>In <strong><em>FIRST</em> Robotics Competition</strong> (FRC), high school teams design, build and program an industrial-size robot to play a brand-new game each year. Robots play in alliances of three against three. Each match starts with an <strong>autonomous</strong> period, when the robot runs on its own code. Then student drivers take over.</p><p>5041 has done this since 2014. We're based in West Branch, Iowa, and we also support <em>FIRST</em> Tech Challenge and <em>FIRST</em> LEGO League teams.</p>" },
+        { type: "text", html: "<p>In <strong><em>FIRST</em> Robotics Competition</strong> (FRC), high school teams design, build and program an industrial-size robot to play a brand-new game each year. Robots play in alliances of three against three. Each match starts with an <strong>autonomous</strong> period, when the robot runs on its own code. Then student drivers take over.</p><p>Team 5041 has done this since 2014. We're based in West Branch, Iowa.</p>" },
         { type: "text", html: "<h3>It takes more than builders</h3>" },
         { type: "cards", items: [
           { title: "Build", html: "CAD, fabrication, drivetrains, mechanisms and repairs." },
@@ -27,13 +44,13 @@ window.TRAINING_LESSON = {
           { title: "Safety, scouting and drive team", html: "Keeping people safe, tracking match data and running the robot on the field." }
         ] },
         { type: "note", title: "You don't need experience", html: "<p>You can try several areas and change your mind. <strong>Everyone has a place here</strong> means that new students get real work, with someone to learn from.</p>" },
-        { type: "question", id: "what-1", prompt: "A friend says, “I can't join robotics. I'm not good at building.” What's the most accurate reply?",
+        { type: "question", id: "what-2", prompt: "A friend says, “I can't join robotics. I'm not good at building.” What's the most accurate reply?",
           options: [
             { text: "“We need writers, artists, planners and coders too, and we teach the building.”", correct: true },
             { text: "“You could come and watch until you feel ready to help.”", why: "Watching from the side isn't having a place. Offer something real to do." },
             { text: "“You'd have to learn CAD first, but after that it gets easier.”", why: "CAD is one path. It isn't a requirement for joining." }
           ], explain: "A team needs many kinds of people, and nobody starts out knowing how." },
-        { type: "sort", id: "what-2", prompt: "Which part of the team would you find doing this?", bins: ["Technical", "Business and outreach"],
+        { type: "sort", id: "what-3", prompt: "Which part of the team would you find doing this?", bins: ["Technical", "Business and outreach"],
           items: [
             { text: "Testing how a roller grabs a game piece", bin: 0, why: "That's prototyping, a mechanical job." },
             { text: "Writing a thank-you note to a sponsor", bin: 1, why: "Business students keep those relationships going." },
@@ -134,6 +151,7 @@ window.TRAINING_LESSON = {
           ], explain: "Every event has an official way to ask. Use it, and stay kind." },
         { type: "links", title: "Next steps", items: [
           { text: "5041 CyBear Robotics website", url: "https://www.5041cybears.org" },
+          { text: "About FIRST", url: "https://www.firstinspires.org/about" },
           { text: "FIRST Robotics Competition", url: "https://www.firstinspires.org/programs/frc" },
           { text: "The Blue Alliance: teams, matches and video", url: "https://www.thebluealliance.com" }
         ] }
@@ -144,85 +162,91 @@ window.TRAINING_LESSON = {
   finalCheck: {
     ask: 10,
     questions: [
-      { id: "f1", lesson: "what", prompt: "How many robots are on one alliance in a match?",
+      { id: "f1", lesson: "what", prompt: "How does FRC fit into our robotics program?",
+        options: [
+          { text: "It's the flagship of our three <em>FIRST</em> programs", correct: true },
+          { text: "It's the only <em>FIRST</em> program that we take part in", why: "We have LEGO League and Tech Challenge teams too." },
+          { text: "It's a separate club that isn't part of <em>FIRST</em>", why: "FRC is where <em>FIRST</em> began." }
+        ], explain: "LEGO League, Tech Challenge and FRC are one program for different ages." },
+      { id: "f2", lesson: "what", prompt: "How many robots are on one alliance in a match?",
         options: [
           { text: "Three", correct: true },
           { text: "Two", why: "That's FTC. FRC alliances have three." },
           { text: "One", why: "FRC robots never play alone." }
         ], explain: "Three against three." },
-      { id: "f2", lesson: "what", prompt: "What happens in the autonomous period?",
+      { id: "f3", lesson: "what", prompt: "What happens in the autonomous period?",
         options: [
           { text: "The robot runs on code, with no driver control", correct: true },
           { text: "Drivers practice, and points don't count yet", why: "Autonomous points count." },
           { text: "One driver controls all three robots", why: "Nobody is driving during autonomous." }
         ], explain: "The code has to do it alone." },
-      { id: "f3", lesson: "what", prompt: "How often does the FRC game change?",
+      { id: "f4", lesson: "what", prompt: "How often does the FRC game change?",
         options: [
           { text: "Every year", correct: true },
           { text: "Every four years", why: "You may be thinking of the Olympics." },
           { text: "Only when a new robot controller comes out", why: "The game is new each season either way." }
         ], explain: "A new game means a new strategy and a new robot." },
-      { id: "f4", lesson: "what", prompt: "Which student has a real role on an FRC team?",
+      { id: "f5", lesson: "what", prompt: "Which student has a real role on an FRC team?",
         options: [
           { text: "All of them: a coder, a writer and a welder", correct: true },
           { text: "The welder and the coder, but not the writer", why: "Awards, sponsors and media all need good writing." },
           { text: "Only students who have taken an engineering class", why: "We teach what you need." }
         ], explain: "Technical and non-technical work both build the team." },
-      { id: "f5", lesson: "season", prompt: "When is the FRC game revealed?",
+      { id: "f6", lesson: "season", prompt: "When is the FRC game revealed?",
         options: [
           { text: "At Kickoff in January", correct: true },
           { text: "At the start of the school year", why: "That's when FTC reveals its game." },
           { text: "At the first regional", why: "Teams need weeks to build for it first." }
         ], explain: "Build season starts at Kickoff." },
-      { id: "f6", lesson: "season", prompt: "Why read the manual before designing?",
+      { id: "f7", lesson: "season", prompt: "Why read the manual before designing?",
         options: [
           { text: "The rules and scoring decide what the robot must do", correct: true },
           { text: "The manual includes plans for a good robot", why: "It has rules, not a finished design." },
           { text: "Teams are quizzed on it at inspection", why: "Inspectors check the robot, not your memory." }
         ], explain: "A great robot for the wrong job doesn't score." },
-      { id: "f7", lesson: "season", prompt: "When do routine 5041 meetings end on Wednesdays?",
+      { id: "f8", lesson: "season", prompt: "When do routine 5041 meetings end on Wednesdays?",
         options: [
           { text: "By 6:00 p.m.", correct: true },
           { text: "By 8:30 p.m.", why: "Wednesdays end earlier than that." },
           { text: "Whenever the current task is done", why: "The limit doesn't move for unfinished work." }
         ], explain: "That includes cleanup." },
-      { id: "f8", lesson: "season", prompt: "What's a good use of the off-season?",
+      { id: "f9", lesson: "season", prompt: "What's a good use of the off-season?",
         options: [
           { text: "Training, outreach and trying new ideas", correct: true },
           { text: "Waiting for the next game to come out", why: "Teams that train in the fall are ready in January." },
           { text: "Building next year's robot early", why: "You can't, because the game isn't known." }
         ], explain: "The off-season is where skills grow." },
-      { id: "f9", lesson: "event", prompt: "What must a robot do before it can play?",
+      { id: "f10", lesson: "event", prompt: "What must a robot do before it can play?",
         options: [
           { text: "Pass inspection", correct: true },
           { text: "Win a practice match", why: "Practice matches don't clear you to play." },
           { text: "Be shown to the judges", why: "Judging and inspection are separate." }
         ], explain: "Inspectors check size, weight, wiring and safety." },
-      { id: "f10", lesson: "event", prompt: "Why do scouts watch from the stands?",
+      { id: "f11", lesson: "event", prompt: "Why do scouts watch from the stands?",
         options: [
           { text: "To collect data for strategy and alliance selection", correct: true },
           { text: "To find out which teams break the rules", why: "That's the referees' job." },
           { text: "To record video for the team's social media", why: "That's useful, but it's media work." }
         ], explain: "Good data helps us choose partners and plan matches." },
-      { id: "f11", lesson: "event", prompt: "You want to leave the venue to get food. What do you need?",
+      { id: "f12", lesson: "event", prompt: "You want to leave the venue to get food. What do you need?",
         options: [
           { text: "An adult's permission, and your group", correct: true },
           { text: "A text to a friend who's on the team", why: "Friends can't approve it." },
           { text: "A break in the match schedule", why: "Free time isn't permission." }
         ], explain: "Mentors need to know where everyone is." },
-      { id: "f12", lesson: "values", prompt: "What does Coopertition mean?",
+      { id: "f13", lesson: "values", prompt: "What does Coopertition mean?",
         options: [
           { text: "Competing hard while helping each other", correct: true },
           { text: "Letting weaker teams win sometimes", why: "You still try your best." },
           { text: "Sharing your strategy with everyone", why: "You can help without giving that away." }
         ], explain: "Good competition makes everyone better." },
-      { id: "f13", lesson: "values", prompt: "Another team's robot won't connect, and your programmer has fixed that before. What fits our values?",
+      { id: "f14", lesson: "values", prompt: "Another team's robot won't connect, and your programmer has fixed that before. What fits our values?",
         options: [
           { text: "Offer to help while your own team keeps working", correct: true },
           { text: "Wait and see whether they ask you", why: "They may not know that you can help. Offer." },
           { text: "Tell your friends, so you can plan around it", why: "That uses their problem instead of helping with it." }
         ], explain: "Offering costs a few minutes." },
-      { id: "f14", lesson: "values", prompt: "Which is Gracious Professionalism?",
+      { id: "f15", lesson: "values", prompt: "Which is Gracious Professionalism?",
         options: [
           { text: "Owning a mistake and fixing it well", correct: true },
           { text: "Being polite and hiding a problem with the robot", why: "Being nice doesn't replace honest, careful work." },

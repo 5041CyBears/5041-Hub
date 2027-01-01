@@ -121,7 +121,7 @@ window.TRAINING_LESSON = {
         { type: "note", warning: true, title: "This site is public", html: "<p>Never put passwords, access codes or student information in website code. Anyone can read it.</p>" },
         { type: "links", title: "Keep learning", items: [
           { text: "MDN: learn web development", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development" },
-          { text: "Our lesson authoring guide", url: "https://github.com/5041CyBears/new-hub/blob/main/LESSON-AUTHORING-GUIDE.md" }
+          { text: "Our lesson authoring guide", url: "https://github.com/5041CyBears/5041-Hub/blob/main/LESSON-AUTHORING-GUIDE.md" }
         ] }
       ]
     }

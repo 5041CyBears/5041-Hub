@@ -143,6 +143,19 @@ window.TRAINING_LESSON = {
           "Use the right charger, in a clean spot where air can move.",
           "If a battery is stuck, don't pry it out with a tool."
         ] },
+        { only: "FRC", type: "text", html: "<h3>How we mark our batteries</h3><p>Each battery has its purchase date on it, so we know how old it is. Our custom printed terminal plugs show whether it's charged:</p>" },
+        { only: "FRC", type: "list", items: [
+          "<strong>Red plug:</strong> uncharged. It needs the charger.",
+          "<strong>Black plug:</strong> charged. It's ready to use."
+        ] },
+        { only: "FRC", type: "text", html: "<p>The plug's color tells you about the <strong>charge</strong>. It doesn't tell you which terminal is positive or negative.</p>" },
+        { only: "FRC", type: "question", id: "battery-plugs", prompt: "You need a battery for the next match. What do you look for?",
+          options: [
+            { text: "One with a black plug", correct: true },
+            { text: "One with a red plug", why: "Red means uncharged. It needs the charger first." },
+            { text: "The one with the newest purchase date", why: "The date tells you its age. It doesn't tell you if it's charged." }
+          ], explain: "Black means charged, and red means uncharged. Change the plug when the charge changes, so the next person can trust it." },
+        { only: "FTC", type: "text", html: "<h3>How we mark our batteries</h3><p>Each battery has its purchase date on it, so we know how old it is. The date doesn't tell you if it's charged, so check before a match.</p>" },
         { only: "FRC", type: "image", src: "safety/first-battery-safety.png", alt: "FIRST battery safety poster" },
         { type: "question", id: "battery-dropped", prompt: "Someone drops a battery on the shop floor. It looks fine. What now?",
           options: [

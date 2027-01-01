@@ -96,7 +96,7 @@ window.TRAINING_LESSON = {
             { text: "The encoder calls wherever it is “zero”", correct: true },
             { text: "So the camera can see the driver", why: "It has nothing to do with that." },
             { text: "So that the robot fits the size limit", why: "It may help, but it isn't why." }
-          ], explain: "Start it 20° off, and every angle and both limits are 20° off. It's on 37123's match checklist." }
+          ], explain: "Start it 20° off, and every angle and both limits are 20° off. Check it before every INIT." }
       ]
     },
     {
