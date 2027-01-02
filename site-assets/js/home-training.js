@@ -56,7 +56,7 @@
 
   function tile(m, p) {
     const img = el("img", { src: "shared/assets/" + (m.tile || m.image), alt: "", loading: "lazy", className: (m.tile ? m.tileFit : m.imageFit) || "" });
-    if (!m.tile && m.imageAt) img.style.objectPosition = m.imageAt;
+    img.style.objectPosition = (m.tile ? m.tileAt : m.imageAt) || "";
     return el("li", {}, el("a", { className: "module-tile", href: m.path },
       el("span", { className: "module-tile-picture" }, img),
       el("strong", { textContent: shortTitle(m) }),

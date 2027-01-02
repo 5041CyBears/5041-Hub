@@ -48,6 +48,7 @@ so keep words away from that corner. A very dark picture disappears into the bla
 | `tiles/web-design.jpg` | A screenshot of our landing page |
 | `tiles/safety-glasses.jpg` | Cut from our safety glasses poster |
 | `tiles/wiring.jpg` | Cut from our wire label example, `Power-Path-Wire-Label-Example.png` |
+| `tiles/neo.jpg` | REV's NEO motor, from `motors/neo.png` |
 | `tiles/strategy-board.jpg` | Our own whiteboard |
 | `tiles/apriltag.png` | A real AprilTag, from WPILib's docs (CC BY 4.0) |
 | The `.svg` files | Our own drawings |

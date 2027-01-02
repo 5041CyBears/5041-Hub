@@ -44,7 +44,7 @@ modules appear in the same order as in the file.
 | `path` | The module's page |
 | `lessons`, `minutes` | Have to match the lesson file |
 | `image` | The picture at the top of the module. Add `"imageFit": "contain"` for CAD on white, or `"imageAt": "50% 40%"` to choose which part of a photo shows |
-| `tile` | The picture on the training home, if it should be different from `image`. Add `"tileFit": "contain"` for a logo |
+| `tile` | The picture on the training home, if it should be different from `image`. Add `"tileFit": "contain"` for a logo, or `"tileAt"` to choose which part of a photo shows |
 | `comingSoon` | `true` while the module isn't ready |
 
 Every module needs an `image` or a `tile`, or its picture on the training home will be broken.
