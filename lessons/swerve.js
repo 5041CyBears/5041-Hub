@@ -16,12 +16,12 @@ window.TRAINING_LESSON = {
       blocks: [
         { type: "text", html: "<p>A normal robot is like a car. It has to turn before it can go somewhere new. A <strong>swerve</strong> robot can go sideways, spin, or do both at once, because every wheel can <strong>steer</strong> and <strong>drive</strong> by itself.</p>" },
         { type: "widget", name: "swerveLab", title: "Drive a swerve robot" },
-        { type: "question", id: "idea-1", prompt: "In the lab, the robot spins in place. How do the four wheels point?",
+        { type: "question", id: "idea-1", prompt: "In the above lab, make the robot spin in place. How do the four wheels point?",
           options: [
-            { text: "Around a circle, each one a different way", correct: true },
-            { text: "All to the front, with the left side going backward", why: "That's how a tank drive spins." },
-            { text: "All to the left, at the same speed", why: "Then the whole robot would slide left." }
-          ], explain: "Each wheel follows the circle that its own corner makes." },
+            { text: "Tangent to a circle, all pointed in the same rotational direction", correct: true },
+            { text: "All to the front, with the wheels on the left side going backward", why: "That's how a tank drive spins." },
+            { text: "All to the left, with every wheel turning at the same speed", why: "Then the whole robot would slide left." }
+          ], explain: "Picture a circle through all four corners. <strong>Tangent</strong> means that each wheel points along the edge of that circle, not at its center." },
         { type: "question", id: "idea-2", prompt: "You drive forward and spin at the same time. Why does each wheel need a different speed?",
           options: [
             { text: "Spinning speeds up some corners and slows down others", correct: true },
@@ -176,7 +176,8 @@ window.TRAINING_LESSON = {
           "Check the bolts to the frame, and the paint marks on the screws.",
           "Look for chips, string or carpet threads in the gears."
         ] },
-        { type: "text", html: "<p>We 3D print <strong>covers</strong> for our modules. You can see the orange ones on Ursula. They keep chips, game pieces and fingers away from the gears.</p>" },
+        { type: "text", html: "<p>We 3D print <strong>covers</strong> for our modules. They keep chips, game pieces and fingers away from the gears. BEARthoven, our 2024 robot, had red ones.</p>" },
+        { type: "image", src: "5041/bearthoven-front.jpg", alt: "Our 2024 robot with red bumpers. A dark red 3D-printed cover sits over the swerve module in the front corner", caption: "BEARthoven, 2024. Look in the front corner, just behind the 5041 on the bumper, for a red cover." },
         { type: "note", warning: true, title: "Fingers", html: "<p>Those gears and belts will pull you in. Turn off the main breaker and take out the battery before you touch a module.</p>" },
         { type: "sort", id: "care-1", prompt: "Red path or black path?", bins: ["Drive (red)", "Steering (black)"],
           items: [

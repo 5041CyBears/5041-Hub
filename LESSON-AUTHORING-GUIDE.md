@@ -32,8 +32,8 @@ Every lesson has a list of `blocks`, shown in order.
 | --- | --- | --- |
 | `text` | Paragraphs | `html` |
 | `list` | Bullets or steps | `title`, `items`, `numbered` |
-| `cards` | Side-by-side cards | `items: [{ title, html or items, image, alt }]` |
-| `image` | A picture. Next to a `text` or `list`, it goes beside the words | `src` (inside `shared/assets/`), `alt`, `caption` |
+| `cards` | Side-by-side cards | `items: [{ title, html or items, image, alt }]`. Add `big: true` for two across with bigger pictures |
+| `image` | A picture. Next to a `text` or `list`, it goes beside the words | `src` (inside `shared/assets/`), `alt`, `caption`. Add `wide: true` to put it under the words at full width, for pictures with words in them |
 | `views` | Buttons that change the picture, like the swerve module | `html`, `items: [{ title, image, alt, html }]` |
 | `posters` | Full-width posters with text people need to read | `items: [{ image, alt, html }]` |
 | `note` | A highlighted note | `title`, `html`, `warning: true` for the black style |
@@ -119,3 +119,4 @@ pictures to be copied, so don't swap them in. A photo of a slide that our teams 
 The `swerve-*`, `cad-37123-*`, `cad-36378-ball-path`, `cad-36378-gate-*`, `coral-intake-*`, `ursula-elevator` and
 `pulleys-*` pictures were rendered in December 2026 from our Onshape files (2025 Robot - Ursula,
 37123 Rebuild, 36378 Robot, 5mm Pulley Generator FTC). Replace them if a design changes.
+- Pictures from other sites need a credit and a link in the caption. The ones in `shared/assets/frcdesign/` are from FRCDesign.org.

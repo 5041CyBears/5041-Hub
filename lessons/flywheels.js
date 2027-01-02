@@ -1,8 +1,10 @@
 // Flywheel Shooters (FRC)
+// Back roller and spin facts: frcdesign.org/mechanism-examples/shooter/1678_2022_shooter. Its pictures are credited where they appear.
 window.TRAINING_LESSON = {
   certificateTitle: "FRC Flywheel Shooters",
   goals: [
-    "Choose between one flywheel and two.",
+    "Compare hooded shooters, back rollers and two-wheel shooters.",
+    "Explain where spin comes from, and how to control it.",
     "Tune compression, wheel speed and angle with tests.",
     "Explain why shots drop, and how to recover faster.",
     "Know when the robot is ready to shoot.",
@@ -11,23 +13,57 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "parts", title: "How a flywheel shoots", minutes: 5,
+      id: "parts", title: "How a flywheel shoots", minutes: 9,
       blocks: [
         { type: "text", html: "<p>A flywheel is a fast, heavy wheel. It grabs the game piece, speeds it up and lets go. Every shot takes some energy out of the wheel, so it slows down for a moment.</p>" },
         { type: "image", src: "5041/kuruk-shooters.jpg", alt: "Two flywheel shooters side by side on our 2026 robot, with curved black hoods", caption: "Kuruk had two shooters side by side. Each had wheels and a curved hood that we printed." },
         { type: "cards", items: [
-          { title: "One wheel and a hood", html: "The piece rolls between the wheel and a curved backplate. Simple, and it adds backspin." },
-          { title: "Two wheels", html: "A wheel on each side. Less spin, and the two speeds can be set separately." },
-          { title: "Feeder", html: "Pushes the piece into the wheel the same way each time." },
-          { title: "Hood", html: "Sets the launch angle. It can be fixed or adjustable." }
+          { title: "Flywheel", html: "Speeds up the piece. Its surface speed sets how far the shot goes." },
+          { title: "Hood", html: "A curved backplate. It squeezes the piece against the wheel, and its end sets the launch angle." },
+          { title: "Feeder", html: "Pushes the piece into the wheel the same way each time." }
         ] },
+        { type: "text", html: "<h3>Four common layouts</h3><p>They all squeeze a piece against something fast. What's on the <strong>other side</strong> of the piece makes the difference: a still hood, a roller or a second wheel.</p>" },
+        { type: "image", wide: true, src: "shooters/configurations.svg", alt: "Four shooter layouts from the side: one wheel with a fixed hood, one wheel with an adjustable hood, a hood with a back roller, and two wheels with the piece between them" },
+        { type: "views", html: "<h3>See them on real robots</h3><p>Pick a layout.</p>",
+          items: [
+            { title: "One wheel, fixed hood", image: "5041/cad-hood.jpg", alt: "CAD of Kuruk's curved black hood", html: "<p>Kuruk's hood. The ball rolls up this curve with the wheel pushing on its other side.</p><p><strong>Good:</strong> few parts, and easy to build. <strong>Watch for:</strong> one angle only, so distance comes from speed alone.</p>" },
+            { title: "Adjustable hood", image: "frcdesign/1678-2022-shooter.jpg", alt: "CAD of Team 1678's 2022 shooter with a wide flywheel below and a tall hood that pivots on a curved gear rack", html: "<p>Team 1678, 2022. A small gear drives a curved rack on the hood, so the robot changes its angle for each distance.</p><p><strong>Good:</strong> scores from near and far. <strong>Watch for:</strong> one more thing to home, control and keep tight.</p><p>Picture: <a href=\"https://www.frcdesign.org/mechanism-examples/shooter/1678_2022_shooter/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>, from Team 1678's CAD.</p>" },
+            { title: "Hood with back rollers", image: "frcdesign/1678-back-rollers.jpg", alt: "Close view of three blue rollers at the top of Team 1678's hood, driven by belts", html: "<p>The same shooter, closer. The blue rollers at the end of the hood spin the <strong>opposite</strong> way to the flywheel, and take away some of the backspin.</p><p>In 2022, balls with a lot of backspin bounced out of the goal. Less spin kept them in.</p><p>Picture: <a href=\"https://www.frcdesign.org/mechanism-examples/shooter/1678_2022_shooter/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>, from Team 1678's CAD.</p>" },
+            { title: "Two sets of wheels", image: "frcdesign/6328-2024-shooter.jpg", alt: "CAD of Team 6328's 2024 shooter with four blue wheel sets, two on the left and two on the right", html: "<p>Team 6328, 2024. The ring goes between the top and bottom wheels. The left and right halves have <strong>separate motors</strong>. Run one side faster, and the ring spins flat like a frisbee.</p><p><strong>Good:</strong> you choose the spin. <strong>Watch for:</strong> more motors, and both sides have to be at speed.</p><p>Picture: <a href=\"https://www.frcdesign.org/mechanism-examples/shooter/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>, from Team 6328's CAD.</p>" },
+            { title: "FTC: wheel behind the ball", image: "5041/ftc-37123-turret.jpg", alt: "FTC Team 37123's turret with a camera above a single flywheel on a large ring gear", html: "<p>37123 is one of our <strong>FTC</strong> robots. It's smaller, but the ideas are the same: one flywheel, a steady feed and a measured speed.</p><p>The ball comes up through the turret and passes in <strong>front</strong> of the wheel, not over the top. That way it doesn't get backspin.</p>" }
+          ] },
+        { type: "calc", title: "Two wheels: choose your spin",
+          intro: "A ball 6 inches across goes between a bottom wheel and a top wheel. Set how fast each wheel's surface moves.",
+          inputs: [
+            { id: "b", label: "Bottom wheel", min: 0, max: 80, step: 5, value: 60, unit: "ft/s" },
+            { id: "t", label: "Top wheel", min: 0, max: 80, step: 5, value: 40, unit: "ft/s" }
+          ],
+          outputs: [
+            { label: "Exit speed", unit: "ft/s", digits: 1, calc: (v) => (v.b + v.t) / 2 },
+            { label: "Spin", unit: "RPM", calc: (v) => Math.abs(v.b - v.t) / 2 * 60 / (Math.PI * 0.5) },
+            { label: "Kind of spin", calc: (v) => v.b > v.t ? "Backspin" : v.b < v.t ? "Topspin" : "None" }
+          ],
+          say: (v) => !v.t && v.b ? "The top is standing still. That's the same as a hood: half the speed, and the most backspin." : v.b === v.t ? "Equal speeds: no spin." : v.b > v.t ? "Backspin helps a ball float and carry." : "Topspin makes a ball drop sooner.",
+          note: "This assumes that the ball doesn't slip. Real shots are slower, with less spin." },
         { type: "sort", id: "parts-1", prompt: "One wheel or two?", bins: ["One wheel", "Two wheels"],
           items: [
             { text: "Adds backspin that steadies the shot", bin: 0, why: "The piece rolls along the hood." },
-            { text: "Can add side spin by running one wheel faster", bin: 1, why: "You set each side's speed." },
+            { text: "Can change the spin by running one wheel faster", bin: 1, why: "You set each side's speed." },
             { text: "Fewer moving parts to keep in tune", bin: 0, why: "There's only one wheel to control." },
             { text: "Grips the piece evenly from both sides", bin: 1, why: "Neither side drags along a hood." }
           ], explain: "Neither one is best for every game. The game piece decides." },
+        { type: "question", id: "parts-3", prompt: "Your hooded shooter hits the goal, but the ball spins hard and bounces back out. What could you add to the hood?",
+          options: [
+            { text: "A back roller that turns the opposite way to the flywheel", correct: true },
+            { text: "A back roller that turns the same way as the flywheel", why: "Its surface would drag the ball backward and add even more backspin." },
+            { text: "A rougher hood surface that grips the ball better", why: "The hood still doesn't move, so the ball still rolls and spins." }
+          ], explain: "The roller moves its side of the ball forward, so both sides leave at closer to the same speed." },
+        { type: "question", id: "parts-4", prompt: "You want a shot with <strong>no</strong> spin from a shooter with a top and a bottom wheel. What do you set?",
+          options: [
+            { text: "The same surface speed on both", correct: true },
+            { text: "The bottom wheel faster than the top", why: "That adds backspin." },
+            { text: "The top wheel stopped", why: "That acts like a hood, which gives the most backspin." }
+          ], explain: "Spin comes from the <strong>difference</strong> between the two sides." },
         { type: "question", id: "parts-2", prompt: "One flywheel's surface moves at 60 ft/s, and the piece rolls along a fixed hood. About how fast does the piece leave?",
           options: [
             { text: "About half as fast, or 30 ft/s", correct: true },
@@ -114,7 +150,7 @@ window.TRAINING_LESSON = {
             { label: "Motor speed", unit: "RPM", calc: (v) => v.p / 100 * v.b * 473 }
           ],
           say: (v) => v.b < 11.5 ? "A tired battery gives a slower wheel and a shorter shot. The code didn't change." : "Now slide the battery down to 10.5, like at the end of a hard match.",
-          note: "A real wheel is a little slower, because of friction and the balls." },
+          note: "This is the motor, not the wheel. Kuruk's gears spun the shooter up to 4 times faster. A real one is a little slower, because of friction and the balls." },
         { type: "question", id: "recover-2", prompt: "In match 1, a robot like Kuruk scores from its favorite spot. By match 9, with an older battery, the same shot falls short. What's the best fix?",
           options: [
             { text: "Measure the wheel's speed, and let the controller hold a target RPM", correct: true },
@@ -162,6 +198,7 @@ window.TRAINING_LESSON = {
           ], explain: "Disabled isn't the same as stopped." },
         { type: "links", title: "Go deeper", items: [
           { text: "WPILib: tuning a flywheel", url: "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html" },
+          { text: "FRCDesign.org: shooter examples", url: "https://www.frcdesign.org/mechanism-examples/shooter/" },
           { text: "ReCalc flywheel calculator", url: "https://www.reca.lc/" }
         ] }
       ]
@@ -182,13 +219,19 @@ window.TRAINING_LESSON = {
           { text: "You can set each side's speed", correct: true },
           { text: "They use only one motor's worth of power", why: "They usually need more." },
           { text: "They never need tuning", why: "They need it on both sides." }
-        ], explain: "Different speeds put side spin on the piece." },
+        ], explain: "Different speeds put spin on the piece. Equal speeds don't." },
       { id: "f3", lesson: "parts", prompt: "Why does a flywheel slow down when it shoots?",
         options: [
           { text: "It gives some of its energy to the piece", correct: true },
           { text: "The battery cuts off for a moment to rest", why: "The voltage may dip, but that isn't the main cause." },
           { text: "The code tells it to", why: "The code is trying to keep the speed up." }
         ], explain: "The energy has to come from somewhere." },
+      { id: "f14", lesson: "parts", prompt: "What do back rollers on a hood do?",
+        options: [
+          { text: "Reduce the backspin on the piece", correct: true },
+          { text: "Slow the flywheel down after each shot", why: "They don't touch the flywheel." },
+          { text: "Change the launch angle while it's moving", why: "An adjustable hood does that." }
+        ], explain: "They spin opposite to the flywheel, so both sides of the piece move forward." },
       { id: "f4", lesson: "tune", prompt: "What happens with too little compression?",
         options: [
           { text: "The piece slips, and shots vary", correct: true },

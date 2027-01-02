@@ -47,10 +47,16 @@
 .lesson-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
 .lesson-card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 24px; background: var(--light); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
 .lesson-stage .lesson-card img { width: calc(100% + 44px); max-width: none; height: 200px; margin: -20px -22px 8px; padding: 12px; background: #fff; border: 6px solid var(--light); border-width: 6px 6px 0; object-fit: contain; }
+/* Big cards: two across, for pictures with words or small parts in them */
+.lesson-cards.big { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 22px; max-width: 1280px; }
+.lesson-stage .lesson-cards.big .lesson-card img { height: clamp(240px, 30vw, 400px); }
 .lesson-card ul { margin: 0; padding-left: 20px; }
 :is(.lesson-pair, .lesson-posters) .lesson-figure { margin: 0; }
 .lesson-figure img { max-height: 620px; width: auto; }
 .lesson-figure figcaption { margin-top: 10px; color: #555; font-size: 1rem; }
+.lesson-figure.wide { max-width: 1280px; }
+.lesson-figure.wide :is(.lesson-zoom, img) { width: 100%; max-height: none; }
+.lesson-figure.wide .lesson-zoom { padding-top: 38px; } /* keeps the Enlarge tag off the words in the picture */
 .lesson-posters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 980px; }
 .lesson-posters img { width: 100%; max-height: none; }
 .lesson-posters .lesson-figure figcaption { color: inherit; font-size: 1.1rem; }
@@ -175,6 +181,9 @@
 .widget-plot .target { stroke: #222; stroke-width: 2; stroke-dasharray: 7 5; }
 .widget-plot path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; }
 .swerve-field { background: var(--light); }
+.lab-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 20px; margin: 18px 0; }
+.lab-run { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: end; max-width: 860px; }
+.lab-run .lab-buttons { grid-template-columns: 1fr; }
 .lab-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .lab-buttons button { min-height: 46px; padding: 6px 8px; border: 0; background: #fff; color: var(--black); font: 700 1rem/1.2 "Droid Sans", Arial, sans-serif; cursor: pointer; }
 .lab-buttons button:hover { background: #ddd; }
@@ -227,11 +236,12 @@
   .lesson-stage > .lesson-banner { margin-top: 24px; }
   .lesson-banner { gap: 16px; padding: 14px 52px 14px var(--pad); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 100%, 0 100%); }
   .lesson-number { font-size: 3rem; }
-  .lesson-pair, .lesson-views, .lesson-check, .lab-grid, .lab-grid.wide-left, .lesson-next { grid-template-columns: minmax(0, 1fr); }
+  .lesson-pair, .lesson-views, .lesson-check, .lab-run, .lab-grid, .lab-grid.wide-left, .lesson-next { grid-template-columns: minmax(0, 1fr); }
   .lesson-check { padding-block: 28px 32px; }
   .views-picture { height: 340px; }
   .lesson-stage .views-picture img { max-height: 340px; }
   .views-words { min-height: 0; }
+  .lab-pair { gap: 8px; }
   .lesson-note { padding-right: 24px; }
   .lesson-note.warning { padding-right: 44px; }
   .lesson-next .slab { min-height: 88px; }

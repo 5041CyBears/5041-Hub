@@ -11,13 +11,14 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "kinds", title: "Moving in a straight line", minutes: 5,
+      id: "kinds", title: "Moving in a straight line", minutes: 9,
       blocks: [
-        { type: "cards", items: [
-          { title: "Elevator or slides", html: "Stages that slide out of each other. Tall reach from a short robot." },
-          { title: "Rack and pinion", html: "A gear rolls along a toothed bar. Direct and exact." },
-          { title: "Lead screw", html: "A turning screw moves a nut. Strong, slow and often holds itself." },
-          { title: "Belt or chain loop", html: "Pulls a carriage back and forth." }
+        { type: "text", html: "<p>Motors only spin. These four mechanisms turn that into a straight line. In each picture, the <strong>red</strong> part slides.</p>" },
+        { type: "cards", big: true, items: [
+          { title: "Elevator or slides", image: "linear/elevator.jpg", alt: "CAD of Ursula with her elevator raised. A red stage has slid up out of black uprights", html: "Stages that slide out of each other. Tall reach from a short robot. This is Ursula, our 2025 robot." },
+          { title: "Rack and pinion", image: "linear/rack.jpg", alt: "A black gear on a motor sits on a red toothed bar", html: "A gear, the pinion, rolls along a toothed bar, the rack. Direct and exact. Good for short pushes and for tilting hoods." },
+          { title: "Lead screw", image: "linear/screw.jpg", alt: "A motor turns a long threaded screw, which moves a red block along it", html: "A turning screw moves a nut. Strong and slow, and it often holds its place with the power off." },
+          { title: "Belt or chain loop", image: "linear/loop.jpg", alt: "A toothed belt runs around two pulleys, with a red block clamped to the top of the belt", html: "The carriage is clamped to one side of the loop, so it goes back and forth as the motor turns. Fast, and good for long, light moves." }
         ] },
         { type: "sort", id: "kinds-1", prompt: "Which fits best?", bins: ["Elevator", "Rack and pinion", "Lead screw"],
           items: [
@@ -32,16 +33,24 @@ window.TRAINING_LESSON = {
             { text: "The motor wasn't strong enough to lift it all the way", why: "It's a drawing. The overlap is on purpose." },
             { text: "It leaves room for a third stage", why: "It has nothing to do with that." }
           ], explain: "In the CAD, more than 10 inches still overlap. Pull it out too far, and it wobbles and jams." },
-        { type: "text", html: "<h3>Two ways to rig stages</h3>" },
-        { type: "cards", items: [
-          { title: "Continuous", html: "One long line runs through all the stages. Stages may not move in the same order each time. The line moves farther, and the load on it is lower." },
-          { title: "Cascade", html: "Each stage pulls the next one, so all the stages move <strong>together</strong>. It's quicker, but the first line carries more load." }
+        { type: "text", html: "<h3>Two ways to rig stages</h3><p><strong>Rigging</strong> is how the rope, belt or chain runs through the stages. Follow the colored lines from the motor.</p>" },
+        { type: "image", wide: true, src: "linear/rigging.svg", alt: "Two elevator riggings with their parts drawn side by side. Continuous has one red line from the motor through the stage to the carriage. Cascade has a red line to the stage, and a blue line from the frame over the stage to the carriage", caption: "Both motors have wound up 12 inches of line. On the left, only the carriage has moved. On the right, the stage is up 12 inches, and the carriage is up 24." },
+        { type: "cards", big: true, items: [
+          { title: "Continuous", image: "frcdesign/1678-2023-elevator.jpg", alt: "CAD of Team 1678's 2023 two-stage elevator", html: "One long line runs through all the stages. The easiest stage to move usually goes first. The line moves farther, and the load on it is lower. This is Team 1678's 2023 elevator, driven by a cable. Picture: <a href=\"https://www.frcdesign.org/mechanism-examples/elevator/continuous/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>, from Team 1678's CAD." },
+          { title: "Cascade", image: "frcdesign/cascade-rigging.jpg", alt: "A three-stage elevator drawn faintly, with the loops of its cascade rigging in black", html: "Each stage pulls the next one, so all the stages move <strong>together</strong>. It's quicker, but the first line carries more load. The black loops show the rigging on a three-stage lift. Picture: <a href=\"https://www.frcdesign.org/learning-course/stage2/2d/introduction/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>." }
         ] },
-        { type: "question", id: "kinds-3", prompt: "In a two-stage cascade lift, the first stage goes up 10 inches. How far does the carriage on the next stage go up?",
+        { type: "widget", name: "liftLab", title: "Race two lifts" },
+        { type: "question", id: "kinds-5", prompt: "In the lab above, wind up 25 inches of line. Why is the cascade carriage twice as high?",
           options: [
-            { text: "About 20 inches", correct: true },
-            { text: "About 10 inches", why: "It moves 10 with the stage, and 10 more along it." },
-            { text: "About 5 inches", why: "It gains distance. It doesn't lose it." }
+            { text: "It rides up with the stage, and climbs the stage at the same time", correct: true },
+            { text: "Its motor turns twice as fast as the other motor", why: "Both drums wound the same amount of line." },
+            { text: "Its stages are twice as long as the other lift's", why: "The two lifts are the same size." }
+          ], explain: "25 from the stage plus 25 along the stage. The price is twice the pull." },
+        { type: "question", id: "kinds-3", prompt: "In a cascade lift, the first stage goes up 10 inches. How high in total does the carriage on it go up?",
+          options: [
+            { text: "About 20 inches in total", correct: true },
+            { text: "About 10 inches in total", why: "It moves 10 with the stage, and 10 more along it." },
+            { text: "About 5 inches in total", why: "It gains distance. It doesn't lose it." }
           ], explain: "Each stage adds its own travel. The cost is more load on the drive." },
         { type: "question", id: "kinds-4", prompt: "You've found a good rigging diagram online. What do you do before cutting the line?",
           options: [
@@ -52,9 +61,10 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "bind", title: "Keep it from binding", minutes: 6,
+      id: "bind", title: "Keep it from binding", minutes: 7,
       blocks: [
         { type: "text", html: "<p>When a lift sticks, the cause is usually the <strong>structure</strong>, not the motor. If one side gets ahead of the other, the carriage twists and jams. That's called <strong>racking</strong>, like a drawer that sticks when you pull one side.</p>" },
+        { type: "image", wide: true, src: "linear/racking.svg", alt: "Left: a carriage sits square between two rails and both sides are pulled up. Right: only the right side is pulled, so the carriage tilts and two opposite corners dig into the rails", caption: "The corners wedge against the rails. Pull harder, and they wedge tighter. That's why more motor power doesn't fix racking." },
         { type: "list", title: "Prevent it", items: [
           "Keep the rails parallel and the frame square.",
           "Space the bearings far apart along the rail.",
@@ -62,6 +72,7 @@ window.TRAINING_LESSON = {
           "Pull from the middle, or drive both sides together.",
           "Don't use a tight line to pull crooked rails into place."
         ] },
+        { type: "image", src: "frcdesign/elevator-blocks.jpg", alt: "Two green elevator bearing blocks with black rollers that run on the faces of a tube", caption: "<strong>Bearing blocks</strong> hold a stage on its rails. Rollers on more than one face stop it from twisting. Picture: <a href=\"https://www.frcdesign.org/learning-course/stage2/2d/elevator-blocks/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>." },
         { type: "question", id: "bind-1", prompt: "A lift runs smoothly low down and binds near the top. What do you check first?",
           options: [
             { text: "The overlap and alignment near full height", correct: true },
@@ -181,6 +192,12 @@ window.TRAINING_LESSON = {
           { text: "One at a time, from the bottom", why: "That can happen with continuous rigging." },
           { text: "In opposite directions", why: "They all go up." }
         ], explain: "Each stage pulls the next." },
+      { id: "f14", lesson: "kinds", prompt: "A cascade lift's first stage rises 15 inches. How high in total does the carriage on it rise?",
+        options: [
+          { text: "About 30 inches", correct: true },
+          { text: "About 15 inches", why: "That's only the stage. The carriage also climbs the stage." },
+          { text: "About 45 inches", why: "That would take one more stage." }
+        ], explain: "15 with the stage, and 15 more along it." },
       { id: "f3", lesson: "kinds", prompt: "What is a lead screw good at?",
         options: [
           { text: "Strong, slow moves that hold their place", correct: true },
