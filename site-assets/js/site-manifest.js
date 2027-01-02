@@ -63,7 +63,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 5,
       "minutes": 31,
       "image": "5041/kuruk-neo-gearbox.jpg",
-      "imageAt": "50% 60%"
+      "imageAt": "50% 60%",
+      "tile": "tiles/neo.jpg"
     },
     {
       "program": "FRC",
@@ -75,7 +76,9 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 5,
       "minutes": 32,
       "image": "5041/kuruk-gears-18-72.jpg",
-      "imageAt": "50% 38%"
+      "imageAt": "50% 38%",
+      "tile": "5041/kuruk-neo-gearbox.jpg",
+      "tileAt": "50% 60%"
     },
     {
       "program": "FRC",
@@ -135,7 +138,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 6,
       "minutes": 43,
       "image": "5041/kuruk-pdh.jpg",
-      "imageAt": "50% 72%"
+      "imageAt": "50% 72%",
+      "tile": "tiles/wiring.jpg"
     },
     {
       "program": "FRC",
