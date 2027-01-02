@@ -58,7 +58,7 @@ Every module needs an `image` or a `tile`, or its picture on the training home w
 
 ## Version numbers
 
-Pages load files like this: `site-manifest.js?v=6`. Browsers keep a copy, and the number tells them when there's a new one.
+Pages load files like this: `site-manifest.js?v=7`. Browsers keep a copy, and the number tells them when there's a new one.
 If you change a CSS or JavaScript file that has a number, raise it on **every** page that loads the file. Do it once per
 merge, not once per edit. In VS Code, search all files for `site-manifest.js?v=` and replace.
 

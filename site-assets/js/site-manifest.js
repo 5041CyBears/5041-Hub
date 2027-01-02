@@ -135,7 +135,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 6,
       "minutes": 43,
       "image": "5041/kuruk-pdh.jpg",
-      "imageAt": "50% 72%"
+      "imageAt": "50% 72%",
+      "tile": "tiles/wiring.jpg"
     },
     {
       "program": "FRC",
