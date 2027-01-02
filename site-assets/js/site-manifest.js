@@ -255,7 +255,7 @@ window.TRAINING_SITE_MANIFEST = {
       "path": "FRC-trainings/modules/submitted-awards.html",
       "lessons": 4,
       "minutes": 24,
-      "tile": "tiles/trophy.svg"
+      "tile": "tiles/rookie-all-star-banner.jpg"
     },
     {
       "program": "FRC",
