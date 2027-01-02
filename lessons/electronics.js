@@ -1,8 +1,9 @@
 // Electronics, Sensors and Wiring (FRC)
-// Wire sizes are from the 2026 robot rules (R622). Update them when the 2027 manual
-// is published at Kickoff on January 9, 2027. Systemcore replaces the roboRIO in 2027.
+// Wire sizes are the long-standing FRC minimums (R622 in the 2026 manual). The page gives no year on purpose,
+// so check them against each new manual and change them only if the rule changes.
 // PDH wire and strip sizes: docs.revrobotics.com/ion-control/pdh. WAGO 221 ratings (UL): wago.com.
-// Systemcore connectors: FIRST's control system update (December 2025) and its Systemcore pricing post (2026).
+// Systemcore connectors and pins: downloads.limelightvision.io/documents/systemcore_datasheet.pdf (December 2026).
+// Plug photos: REV, CTR Electronics, FRCElectrical.org and WPILib, credited where they appear.
 // Crimp colors: kleintools.com ratcheting crimper 3005CR.
 window.TRAINING_LESSON = {
   certificateTitle: "FRC Electronics, Sensors & Wiring",
@@ -25,12 +26,12 @@ window.TRAINING_LESSON = {
           { title: "Battery", image: "Components/battery.jpg", alt: "12-volt FRC battery", html: "12 volts, and enough current to be dangerous." },
           { title: "Main breaker", image: "Components/main-breaker.png", alt: "Main breaker", html: "The robot's off switch. It must be easy to reach." },
           { title: "Power distribution", image: "Components/pdps.png", alt: "Power distribution devices", html: "Splits the power into protected circuits." },
-          { title: "Robot controller", image: "Components/controllers.png", alt: "FRC robot controllers", html: "Runs our code. For 2027 this is <strong>Systemcore</strong>, which replaces the roboRIO." },
+          { title: "Robot controller", image: "Components/controllers.png", alt: "The older gray roboRIO above the black Systemcore", html: "Runs our code. This is the <strong>Systemcore</strong>, at the bottom. It replaced the roboRIO, at the top." },
           { title: "Radio", image: "Components/radio.png", alt: "Robot radio", html: "Links the robot to the field and the Driver Station." },
           { title: "Motor controllers", image: "Components/motor-controllers.png", alt: "Several motor controllers", html: "Give each motor the power that our code asks for." }
         ] },
         { type: "text", html: "<h3>Follow the power</h3><p>Everything starts at the battery and passes through the main breaker. After that, the power distribution splits it into separate circuits, each with its own breaker. If you can trace this path, you can find most problems.</p><p class=\"lesson-chain\">Battery → Main breaker → Power distribution → Breaker → Motor controller → Motor</p>" },
-        { type: "image", wide: true, src: "Electrical-Power-Path-Flow-Chart.png", alt: "Flow chart of the robot's power. The battery feeds the main breaker and the power distribution hub. From there, arrows go to the radio, the Systemcore, a pneumatic hub, a sensor, and a SPARK MAX that runs a NEO motor", caption: "Motors get their power from a motor controller, and never straight from the power distribution. The Systemcore here is an early unit. Yours may have different connectors." },
+        { type: "image", wide: true, src: "Electrical-Power-Path-Flow-Chart.png", alt: "Flow chart of the robot's power. The battery feeds the main breaker and the power distribution hub. From there, arrows go to the radio, the Systemcore, a pneumatic hub, a sensor, and a SPARK MAX that runs a NEO motor", caption: "Motors get their power from a motor controller, and never straight from the power distribution. Systemcore photo: <a href=\"https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html\" target=\"_blank\" rel=\"noopener\">WPILib</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>." },
         { type: "text", html: "<h3>Follow the messages</h3><p>The controllers talk to each other on the <strong>CAN bus</strong>: one pair of twisted yellow and green wires that runs from device to device. Every device of the same type needs its own ID number.</p>" },
         { type: "order", id: "power-1", prompt: "Put the power path in order.",
           steps: [
@@ -62,7 +63,7 @@ window.TRAINING_LESSON = {
           { title: "6–20 A breaker", html: "At least 18 AWG" },
           { title: "Battery to main breaker to power distribution", html: "At least 6 AWG" }
         ] },
-        { type: "note", title: "Check this year's manual", html: "<p>These sizes are from the 2026 rules. Confirm them in the 2027 manual before inspection.</p>" },
+        { type: "note", title: "Check this year's manual", html: "<p>These are the usual FRC minimums. A thicker wire is always fine. Rules can change, so confirm the sizes in the current game manual before you wire and again before inspection.</p>" },
         { type: "question", id: "wire-1", prompt: "Why does the wire have to match the breaker?",
           options: [
             { text: "The breaker has to trip before the wire overheats", correct: true },
@@ -79,7 +80,7 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "connect", title: "Making connections", minutes: 12,
+      id: "connect", title: "Making connections", minutes: 14,
       blocks: [
         { type: "text", html: "<p>Most electrical failures in a match are bad <strong>connections</strong>, not bad parts. A robot shakes, crashes and gets repaired in a hurry, so every joint has to hold.</p><p>You'll use three kinds: <strong>crimped</strong> metal terminals, <strong>WAGO</strong> lever connectors and <strong>plugs</strong> made for one device.</p>" },
         { type: "cards", big: true, items: [
@@ -156,20 +157,30 @@ window.TRAINING_LESSON = {
           "Bare wire showing outside the terminal."
         ] },
 
-        { type: "text", html: "<h3>The Systemcore</h3><p>Systemcore uses small plugs that <strong>click</strong> into place, instead of bare wires in a terminal. These are the ones on the 2027 version. Early test units had different power and CAN connectors, so some pictures online won't match yours.</p>" },
+        { type: "text", html: "<h3>The Systemcore</h3><p>Systemcore uses small plugs that <strong>click</strong> into place, instead of bare wires in a terminal. Every port is labeled, and so is every pin. Find the port names in the photo, then match them to the plugs below.</p>" },
+        { type: "image", wide: true, src: "connectors/systemcore.jpg", alt: "The Systemcore from above. Along the top: PWR/BRIDGE, LINK and five CAN ports, S0 to S4. Along the bottom: RSL, six Smart I/O ports and four USB ports. At the right: Ethernet and two I2C ports", caption: "Early test units had different power and CAN connectors, so some pictures online won't match yours. Photo: <a href=\"https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html\" target=\"_blank\" rel=\"noopener\">WPILib</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>." },
+        { type: "cards", big: true, items: [
+          { title: "Power: Micro-Fit+, 4 pins", image: "connectors/micro-fit.jpg", alt: "A black 2 by 2 Micro-Fit+ plug with a side latch. Yellow and green CAN wires and red and black power wires come out of it", html: "Goes in <strong>PWR/BRIDGE</strong>. Red and black carry power, and yellow and green carry CAN. It's the plug on the left, with the long latch. A power cable comes in the box with the Systemcore. Photo: <a href=\"https://www.revrobotics.com/rev-11-8020/\" target=\"_blank\" rel=\"noopener\">REV Robotics</a>." },
+          { title: "CAN: Molex SL, 2 pins", image: "connectors/systemcore-can.jpg", alt: "Five twisted pairs of wires, each plugged into a CAN port on a Systemcore", html: "Goes in <strong>S0 to S4</strong>, five separate CAN buses. <strong>H/Y</strong> is CAN High, yellow. <strong>L/G</strong> is CAN Low, green. These cables use a different color for High on each bus, so you can tell them apart. Photo: <a href=\"https://store.ctr-electronics.com/products/8-pack-dupont-adapter-cable-set\" target=\"_blank\" rel=\"noopener\">CTR Electronics</a>." },
+          { title: "Smart I/O: Molex SL, 3 pins", image: "connectors/molex-sl.jpg", alt: "Two halves of a 3-pin Molex SL connector. Each has a latch on top", html: "Goes in <strong>SMART I/O 0 to 5</strong>, for switches, encoders and other sensors. The pins are <strong>S</strong> for signal, <strong>+</strong> for 3.3 volts and <strong>−</strong> for ground. The left half extends a cable. The right half plugs into the port. Photo: <a href=\"https://frcelectrical.org/Making-Connections/\" target=\"_blank\" rel=\"noopener\">FRCElectrical.org</a>." },
+          { title: "CAN adapter cable", image: "connectors/can-adapter.jpg", alt: "A short twisted yellow and green cable with a 2-pin Molex SL plug on one end and a black plug with two bare pins on the other", html: "Many motor controllers and sensors have older CAN plugs. This joins them to the Systemcore. The Molex SL end, lower left, goes in the Systemcore. The other end doesn't latch, so clip it or tape it. Photo: <a href=\"https://store.ctr-electronics.com/products/8-pack-dupont-adapter-cable-set\" target=\"_blank\" rel=\"noopener\">CTR Electronics</a>." }
+        ] },
         { type: "cards", items: [
-          { title: "Power: Micro-Fit+, 4 pins", html: "Two pins carry power, and two carry CAN. The cable comes in the box with the Systemcore." },
-          { title: "CAN: Molex SL, 2 pins", html: "One yellow wire and one green. There are five CAN ports." },
-          { title: "Smart I/O: Molex SL, 3 pins", html: "Signal, power and ground, for switches and other sensors." },
-          { title: "I2C: Molex SL, 4 pins", html: "For sensors that send more than one number, such as a color sensor." },
-          { title: "Robot light: Molex SL, 2 pins", html: "For the orange robot signal light." }
+          { title: "I2C: Molex SL, 4 pins", image: "connectors/port-i2c.jpg", alt: "Close view of the two I2C ports, with pins marked C, D, plus and minus", html: "For sensors such as a color sensor. The pin order isn't the same as on a roboRIO, so check an old cable before you use it. Photo: <a href=\"https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html\" target=\"_blank\" rel=\"noopener\">WPILib</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>." },
+          { title: "Robot light: Molex SL, 2 pins", image: "connectors/port-rsl.jpg", alt: "Close view of the RSL port, with pins marked plus and minus", html: "The <strong>RSL</strong> port runs the orange robot signal light. Its plug is the same size as a CAN plug, so read the label first. Photo: <a href=\"https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html\" target=\"_blank\" rel=\"noopener\">WPILib</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>." }
         ] },
         { type: "list", title: "Handle them with care", items: [
-          "Squeeze or lift the latch, and pull the <strong>plug</strong>. Never pull the wires.",
-          "Molex SL pins need their own crimper. A crimper for red and blue terminals won't work.",
-          "The Kit of Parts comes with finished Molex SL cables and parts to make more. Use a finished one when you can.",
-          "On a <strong>SPARK MAX</strong>, the CAN port is a small white 4-pin plug called JST-PH. An adapter cable joins it to Molex SL."
+          "Press the latch, and pull the <strong>plug</strong>. Never pull the wires.",
+          "A plug only fits one way. If it won't go in, turn it over. Don't force it.",
+          "Molex SL pins need their own crimper. A crimper for red and blue terminals won't work. Use a finished cable when you can.",
+          "On a <strong>SPARK MAX</strong>, the CAN port is a small white 4-pin plug called JST-PH."
         ] },
+        { type: "question", id: "connect-4", prompt: "You're making a CAN cable for port S1. Which pin gets the yellow wire?",
+          options: [
+            { text: "The one marked H/Y", correct: true },
+            { text: "The one marked L/G", why: "That's CAN Low, for the green wire." },
+            { text: "Either one, since CAN works both ways", why: "Swap High and Low, and nothing on that bus will talk." }
+          ], explain: "H/Y means High, yellow. L/G means Low, green." },
         { type: "sort", id: "connect-2", prompt: "Which connection would you use?", bins: ["Crimped ring", "WAGO or PDH lever", "Latching plug"],
           items: [
             { text: "Battery wire onto the main breaker's bolt", bin: 0, why: "A bolt needs a ring, so that it can't slip off." },
@@ -194,7 +205,8 @@ window.TRAINING_LESSON = {
         { type: "links", title: "Look it up", items: [
           { text: "REV: wiring the Power Distribution Hub", url: "https://docs.revrobotics.com/ion-control/pdh/gs/wiring" },
           { text: "WPILib: wiring best practices", url: "https://frcdocs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html" },
-          { text: "FIRST: control system update, with the new connectors", url: "https://community.firstinspires.org/control-system-update-first-tech-challenge-edition" }
+          { text: "FIRST: control system update, with the new connectors", url: "https://community.firstinspires.org/control-system-update-first-tech-challenge-edition" },
+          { text: "Limelight: Systemcore datasheet, with every port and pin (PDF)", url: "https://downloads.limelightvision.io/documents/systemcore_datasheet.pdf" }
         ] }
       ]
     },

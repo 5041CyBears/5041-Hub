@@ -128,7 +128,7 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Robot Design",
       "path": "FRC-trainings/modules/electronics.html",
       "lessons": 6,
-      "minutes": 41,
+      "minutes": 43,
       "image": "5041/kuruk-pdh.jpg",
       "imageAt": "50% 72%"
     },
