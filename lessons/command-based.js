@@ -13,7 +13,7 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "idea", title: "Mechanisms and commands", minutes: 5,
+      id: "idea", title: "Mechanisms and commands", minutes: 7,
       blocks: [
         { type: "note", title: "We're using v3", html: "<p>5041 is moving to <strong>Commands v3</strong> in 2027. Our older robots use v2, and so do most videos. If an example says <code>extends SubsystemBase</code>, it's v2, and it won't work in our project.</p>" },
         { type: "text", html: "<p>A big robot program gets messy fast. Command-based code keeps it tidy.</p>" },
@@ -23,6 +23,14 @@ window.TRAINING_LESSON = {
           { title: "Trigger", html: "What starts a command. <em>A button, a limit switch</em>" },
           { title: "Scheduler", html: "Runs about 50 times a second. It decides which commands get a turn." }
         ] },
+        { type: "image", wide: true, src: "programming/command-structure.svg", alt: "Diagram from left to right. Triggers such as a button, a sensor or autonomous go to the scheduler. Every 20 milliseconds the scheduler checks triggers, settles conflicts and runs each command a bit. The commands Collect, Go to High and Drive each control one mechanism: Intake, Elevator and Drivetrain", caption: "Follow it from left to right. Nothing reaches a motor without going through a command." },
+        { type: "list", title: "Follow one button press", numbered: true, items: [
+          "The driver holds the right bumper. That's a <strong>trigger</strong>.",
+          "The <strong>scheduler</strong> sees it, and checks who has the intake. Nobody, so Collect can start.",
+          "The <strong>Collect command</strong> tells the <strong>Intake mechanism</strong> to run its motor.",
+          "20 milliseconds later, the scheduler comes around again. Collect looks at the switch: no piece yet, so it keeps going.",
+          "There's a piece! Collect ends, and the intake is free for the next command."
+        ] },
         { type: "sort", id: "idea-1", prompt: "Mechanism, command or trigger?", bins: ["Mechanism", "Command", "Trigger"],
           items: [
             { text: "The elevator", bin: 0, why: "It's a part that owns motors." },
@@ -31,12 +39,13 @@ window.TRAINING_LESSON = {
             { text: "The shooter wheels and their encoder", bin: 0, why: "It's hardware that belongs together." },
             { text: "A limit switch is pressed", bin: 2, why: "A sensor can start a command too." }
           ], explain: "Things are mechanisms. Actions are commands." },
-        { type: "image", src: "5041/kuruk-hopper.jpg", alt: "Inside our 2026 robot Kuruk, with intake rollers, hopper walls and feeder wheels", caption: "Kuruk, our 2026 robot. How many mechanisms can you count?" },
-        { type: "question", id: "idea-2", prompt: "You're writing code for Kuruk. Which is the best way to split it?",
+        { type: "text", html: "<h3>Now find them on a real robot</h3><p>A mechanism is a part that <strong>could move on its own</strong>. Look for anything with its own motor: something that lifts, something that swings, something that spins, and whatever drives the robot around.</p>" },
+        { type: "image", src: "5041/ursula-front.jpg", alt: "Our 2025 robot Ursula from the front corner. Two tall aluminum uprights hold an elevator. In front are rollers on a shaft, more wheels near the floor, and four dark red covers over the swerve modules", caption: "Ursula, our 2025 robot. How many mechanisms can you count?" },
+        { type: "question", id: "idea-2", prompt: "You're writing code for Ursula. Which is the best way to split it?",
           options: [
-            { text: "Drivetrain, intake arm, intake rollers, feeder and shooter", correct: true },
+            { text: "Drivetrain, elevator, coral arm, coral rollers and algae intake", correct: true },
             { text: "One mechanism for everything, so that it can share variables", why: "Then only one thing on the whole robot can run at a time." },
-            { text: "One mechanism for each motor, 16 in all", why: "Motors that always work together belong together." }
+            { text: "One mechanism for each motor on the robot", why: "The two elevator motors always work together, so they belong together." }
           ], explain: "Ask: could these two parts need to do different things at the same time? If so, split them." }
       ]
     },

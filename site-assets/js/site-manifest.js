@@ -136,13 +136,25 @@ window.TRAINING_SITE_MANIFEST = {
       "program": "FRC",
       "slug": "frc-software-tools",
       "title": "FRC Software & Programming Tools",
-      "description": "Which tool does which job, setting up a computer, deploying safely, dashboards, logs, and connection problems.",
+      "description": "The main apps and what their screens look like, WPILib and vendor libraries, how it all connects, Systemcore, dashboards and logs.",
       "category": "Programming",
       "path": "FRC-trainings/modules/frc-software-tools.html",
       "lessons": 5,
-      "minutes": 26,
-      "image": "Components/controllers.png",
-      "imageFit": "contain"
+      "minutes": 37,
+      "image": "software/elastic.jpg",
+      "imageAt": "50% 50%"
+    },
+    {
+      "program": "FRC",
+      "slug": "frc-java-basics",
+      "title": "FRC Java Basics",
+      "description": "Just enough Java to read and write robot code: values, decisions, methods, classes, arrows and errors, with examples from real robots.",
+      "category": "Programming",
+      "path": "FRC-trainings/modules/frc-java-basics.html",
+      "lessons": 7,
+      "minutes": 44,
+      "image": "software/vscode.jpg",
+      "imageAt": "30% 20%"
     },
     {
       "program": "FRC",
@@ -152,19 +164,19 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FRC-trainings/modules/command-based-java.html",
       "lessons": 5,
-      "minutes": 30,
-      "image": "5041/kuruk-hopper.jpg",
-      "imageAt": "50% 50%"
+      "minutes": 32,
+      "image": "5041/ursula-front.jpg",
+      "imageAt": "50% 35%"
     },
     {
       "program": "FRC",
       "slug": "debugging-practice",
       "title": "FRC Debugging Practice",
-      "description": "Find real bugs from Kuruk and Ursula, then four planted ones in Commands v3.",
+      "description": "Find real bugs from Kuruk and Ursula, fix a robot that won't connect, then find four planted bugs in Commands v3.",
       "category": "Programming",
       "path": "FRC-trainings/modules/debugging-practice.html",
-      "lessons": 4,
-      "minutes": 27,
+      "lessons": 5,
+      "minutes": 32,
       "image": "5041/kuruk-intake-panel.jpg",
       "imageAt": "50% 60%"
     },
@@ -176,21 +188,21 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FRC-trainings/modules/pid-control.html",
       "lessons": 4,
-      "minutes": 24,
+      "minutes": 27,
       "image": "5041/ursula-elevator.jpg",
       "imageFit": "contain"
     },
     {
       "program": "FRC",
       "slug": "vision-targeting",
-      "title": "FRC Vision & AprilTags on Systemcore",
-      "description": "Plug a USB webcam into Systemcore, find an AprilTag, and turn the robot to face it.",
+      "title": "FRC Vision & AprilTags",
+      "description": "How a camera reads a tag, choosing and mounting a legal camera, turning to face a tag, and finding the robot on the field.",
       "category": "Programming",
       "path": "FRC-trainings/modules/vision-targeting.html",
-      "lessons": 4,
-      "minutes": 25,
-      "image": "5041/cad-camera-holder.jpg",
-      "imageFit": "contain"
+      "lessons": 8,
+      "minutes": 55,
+      "image": "vision/field-hub-tags.jpg",
+      "imageAt": "60% 40%"
     },
     {
       "program": "FRC",
@@ -455,7 +467,7 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FTC-training/modules/ftc-pid-closed-loop.html",
       "lessons": 4,
-      "minutes": 24,
+      "minutes": 27,
       "image": "5041/cad-37123-turret-parts.jpg",
       "imageFit": "contain"
     },

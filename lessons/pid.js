@@ -11,9 +11,13 @@ window.TRAINING_LESSON = {
 
   lessons: [
     {
-      id: "feedback", title: "Closing the loop", minutes: 5,
+      id: "feedback", title: "Closing the loop", minutes: 6,
       blocks: [
-        { type: "text", html: "<p>You could raise an elevator by running the motor for 0.8 seconds. It works until the battery gets low or the elevator is carrying a game piece. Then it stops in the wrong place, and the robot has no idea. That is <strong>open-loop</strong> control.</p><p><strong>Closed-loop</strong> control checks as it goes. Many times a second, the code measures where the mechanism is, compares that with where it should be, and adjusts.</p>" },
+        { type: "text", html: "<p>You could raise an elevator by running the motor for 0.8 seconds. It works until the battery gets low or the elevator is carrying a game piece. Then it stops in the wrong place, and the robot has no idea. That is <strong>open-loop</strong> control.</p>" },
+        { type: "image", wide: true, src: "pid/open-loop.svg", alt: "Open loop. A plan, run for 0.8 seconds, goes to the motor, then to the elevator, and ends in a question: where is it? Nothing comes back", caption: "Open loop: a one-way street." },
+        { type: "text", html: "<p><strong>Closed-loop</strong> control checks as it goes. Many times a second, the code measures where the mechanism is, compares that with where it should be, and adjusts.</p>" },
+        { type: "image", wide: true, src: "pid/closed-loop.svg", alt: "Closed loop. The setpoint of 1.0 meter minus the measurement of 0.7 meters gives an error of 0.3 meters. The controller uses the error to drive the motor and the elevator. A sensor measures the elevator and sends the measurement back to the start", caption: "Closed loop: the sensor's answer goes back to the start, and around again." },
+        { type: "text", html: "<p>You do this all the time. In a shower, you feel the water, compare it with what you want, turn the handle, and feel it again. With your eyes closed and your hand out of the water, you'd be open loop.</p>" },
         { type: "cards", items: [
           { title: "Setpoint", html: "Where you want it. “1.0 meter.”" },
           { title: "Measurement", html: "Where the sensor says it is. “0.7 meters.”" },
@@ -39,6 +43,7 @@ window.TRAINING_LESSON = {
       id: "terms", title: "P, I and D", minutes: 7,
       blocks: [
         { type: "text", html: "<p>A PID controller adds up three reactions to the error. Each is multiplied by a number that you choose, called a <strong>gain</strong>.</p>" },
+        { type: "image", wide: true, src: "pid/pid-structure.svg", alt: "The inside of a PID controller. The error goes to three boxes. P is kP times the error, I is kI times all the error added up, and D is kD times how fast the error is changing. The three are added together to make the output to the motor", caption: "This is what's inside the red “Controller” box from the last lesson. The same error goes three ways, and the answers are added." },
         { type: "cards", items: [
           { title: "P: right now", html: "The bigger the error, the harder it pushes. P does most of the work. Too much and it overshoots and swings." },
           { title: "I: the past", html: "Adds up error over time, so a small leftover error eventually gets a push. It can build up too much, so use it last, if at all." },
@@ -68,10 +73,13 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "gravity", title: "Give it a head start", minutes: 5,
+      id: "gravity", title: "Give it a head start", minutes: 7,
       blocks: [
         { type: "text", html: "<p>You already know that the elevator needs a constant push to hold itself up. So don't wait for an error to find that out. Add the push yourself. This is <strong>feedforward</strong>: output that you can predict without a sensor.</p><p>For an elevator, the gravity push is about the same at every height. People often call it <strong>kG</strong>. For an arm it changes with the angle: greatest when the arm is level, and zero when it points straight up or down.</p>" },
-        { type: "question", id: "gravity-lab", prompt: "Go back to the lab in lesson 2 and press <strong>P plus gravity</strong>. It uses the same low P as before. What changed?",
+        { type: "image", wide: true, src: "pid/feedforward.svg", alt: "The closed loop again, with one more box. Feedforward, which holds up the weight, is added to the PID output just before the motor", caption: "Feedforward joins in after PID. It doesn't wait for an error." },
+        { type: "text", html: "<p>Here's the lab again. Press <strong>Low P</strong> first, and remember where it stops. Then press <strong>P plus gravity</strong>.</p>" },
+        { type: "widget", name: "pidLab", title: "The lab again: add gravity" },
+        { type: "question", id: "gravity-lab", prompt: "In the lab above, press <strong>P plus gravity</strong>. It uses the same low P as before. What changed?",
           options: [
             { text: "It now reaches the target without overshooting", correct: true },
             { text: "It reaches the target but swings around it", why: "Swinging comes from too much P, and P is still low." },

@@ -5,6 +5,7 @@ window.TRAINING_LESSON = {
   goals: [
     "Describe a bug so that someone else can find it.",
     "Read an error message, and go to the right line.",
+    "Solve “it won't connect” in order.",
     "Find real bugs in Kuruk's and Ursula's code.",
     "Spot the most common Commands v3 mistakes.",
     "Prove that a fix works."
@@ -46,6 +47,41 @@ window.TRAINING_LESSON = {
             { text: "The shooter's motor is unplugged", why: "Java can't tell. A missing motor gives a CAN error instead." },
             { text: "The shooter is stopped already", why: "Then calling <code>stop()</code> would be fine." }
           ], explain: "Look for the line that should say <code>shooter = new Shooter()</code>." }
+      ]
+    },
+    {
+      id: "connect", title: "It won't connect", minutes: 5,
+      blocks: [
+        { type: "text", html: "<p>Sometimes the bug isn't in the code at all. The laptop can't reach the robot, or the robot can't run the program. The Driver Station's column of lights tells you which.</p>" },
+        { type: "image", src: "software/ds-lights.png", alt: "Part of the Driver Station. A column of seven lights: FMS is red, DS, radio, ping, robot and code are green, and the gamepad is red", caption: "Read it from the top. FMS is the field, so it's always red in the shop. Here, the gamepad is the problem. Screenshot: <a href=\"https://docs.wpilib.org/\" target=\"_blank\" rel=\"noopener\">WPILib</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>." },
+        { type: "order", id: "connect-1", prompt: "The Driver Station can't reach the robot. Check in order.",
+          steps: [
+            "Is the robot on?",
+            "Is the radio on, and are its lights normal?",
+            "Is the computer on the robot's network?",
+            "Is the team number right?",
+            "Is another program or firewall blocking it?",
+            "Does it work with a cable?"
+          ],
+          hint: "Power, then network, then settings.", explain: "The cable tells you whether the Wi-Fi is to blame." },
+        { type: "sort", id: "connect-2", prompt: "Where do you look?", bins: ["Robot link", "Robot code", "Controllers"],
+          items: [
+            { text: "The radio and robot lights are red", bin: 0, why: "The computer can't reach the robot." },
+            { text: "The robot lights are green, and the code light is red", bin: 1, why: "The robot is there, but the program isn't running." },
+            { text: "Everything is green except the gamepad", bin: 2, why: "Check its USB plug, then its slot." }
+          ], explain: "The lights tell you where to look." },
+        { type: "question", id: "connect-3", prompt: "The robot lights are green, and the code light turns red right after a deploy. What do you do?",
+          options: [
+            { text: "Read the error messages", correct: true },
+            { text: "Restart the radio", why: "The link is fine." },
+            { text: "Plug in the gamepad again", why: "It has nothing to do with the robot's code." }
+          ], explain: "The program probably crashed as it started. The first error will tell you the line." },
+        { type: "question", id: "connect-4", prompt: "The Driver Station works over Wi-Fi, but the dashboard is empty. What does that tell you?",
+          options: [
+            { text: "The network is fine. Check the dashboard's own settings", correct: true },
+            { text: "The radio is broken", why: "Then the Driver Station wouldn't work either." },
+            { text: "The robot's code isn't running", why: "The code light would be red." }
+          ], explain: "If one app can reach the robot, they all can. Check the address that the dashboard is using." }
       ]
     },
     {
@@ -221,6 +257,24 @@ window.TRAINING_LESSON = {
           { text: "The last one in the list", why: "That's usually deep inside WPILib." },
           { text: "The longest one", why: "The length doesn't tell you anything." }
         ], explain: "Look for <code>frc.robot</code>." },
+      { id: "f14", lesson: "connect", prompt: "The robot lights are green, but the code light is red. What's wrong?",
+        options: [
+          { text: "The program isn't running", correct: true },
+          { text: "The battery is unplugged", why: "Then every robot light would be red." },
+          { text: "The radio is off", why: "Then you couldn't reach the robot over Wi-Fi." }
+        ], explain: "Read the errors." },
+      { id: "f15", lesson: "connect", prompt: "Everything else is green, and the robot ignores the gamepad. What do you check?",
+        options: [
+          { text: "That it's plugged in, and in the right slot", correct: true },
+          { text: "The radio", why: "It's working." },
+          { text: "The main breaker, and the battery's plug", why: "The robot is on." }
+        ], explain: "Press a button and see whether the Driver Station shows it." },
+      { id: "f16", lesson: "connect", prompt: "Why try a cable?",
+        options: [
+          { text: "To see whether the Wi-Fi is the problem", correct: true },
+          { text: "To charge the robot", why: "It doesn't." },
+          { text: "To make the robot's code run faster than before", why: "It doesn't." }
+        ], explain: "If the cable works, look at the radio or network." },
       { id: "f4", lesson: "kuruk", prompt: "Two commands that need the same mechanism are on the same button. What happens?",
         options: [
           { text: "The second one to start cancels the first", correct: true },
