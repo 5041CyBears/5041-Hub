@@ -1,5 +1,6 @@
 /* Every training module. "lessons" and "minutes" should match the module's file in /lessons.
-   "image" is inside shared/assets. Use "imageFit": "contain" for CAD on white, or "imageAt" to choose which part of a photo shows. */
+   "image" is inside shared/assets. Use "imageFit": "contain" for CAD on white, or "imageAt" to choose which part of a photo shows.
+   "tile" is the picture on the training page, if it should be different from the one at the top of the module. "tileFit": "contain" is for logos. */
 window.TRAINING_SITE_MANIFEST = {
   "modules": [
     {
@@ -12,7 +13,9 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 23,
       "image": "5041/kuruk-front.jpg",
-      "imageAt": "45% 60%"
+      "imageAt": "45% 60%",
+      "tile": "frc-logo.png",
+      "tileFit": "contain"
     },
     {
       "program": "FRC",
@@ -24,7 +27,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 5,
       "minutes": 30,
       "image": "5041/cnc-cutting.jpg",
-      "imageAt": "70% 50%"
+      "imageAt": "70% 50%",
+      "tile": "tiles/safety-glasses.jpg"
     },
     {
       "program": "FRC",
@@ -34,7 +38,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Foundations",
       "path": "FRC-trainings/modules/inclusion.html",
       "lessons": 4,
-      "minutes": 21
+      "minutes": 21,
+      "tile": "tiles/inclusion.svg"
     },
     {
       "program": "FRC",
@@ -154,7 +159,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 7,
       "minutes": 44,
       "image": "software/vscode.jpg",
-      "imageAt": "30% 20%"
+      "imageAt": "30% 20%",
+      "tile": "tiles/java-frc.svg"
     },
     {
       "program": "FRC",
@@ -178,7 +184,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 5,
       "minutes": 32,
       "image": "5041/kuruk-intake-panel.jpg",
-      "imageAt": "50% 60%"
+      "imageAt": "50% 60%",
+      "tile": "tiles/debugging.svg"
     },
     {
       "program": "FRC",
@@ -190,7 +197,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 27,
       "image": "5041/ursula-elevator.jpg",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "tile": "tiles/pid.svg"
     },
     {
       "program": "FRC",
@@ -202,7 +210,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 8,
       "minutes": 55,
       "image": "vision/field-hub-tags.jpg",
-      "imageAt": "60% 40%"
+      "imageAt": "60% 40%",
+      "tile": "tiles/apriltag.png"
     },
     {
       "program": "FRC",
@@ -212,7 +221,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FRC-trainings/modules/web-design-basics.html",
       "lessons": 4,
-      "minutes": 25
+      "minutes": 25,
+      "tile": "tiles/web-design.jpg"
     },
     {
       "program": "FRC",
@@ -233,7 +243,8 @@ window.TRAINING_SITE_MANIFEST = {
       "description": "FRC match and pit scouting, analytics, data validation, match planning, pick lists, reliability, and alliance strategy.",
       "category": "Team Operations",
       "path": "FRC-trainings/modules/frc-scouting-strategy.html",
-      "comingSoon": true
+      "comingSoon": true,
+      "tile": "tiles/strategy-board.jpg"
     },
     {
       "program": "FRC",
@@ -243,7 +254,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Team Operations",
       "path": "FRC-trainings/modules/submitted-awards.html",
       "lessons": 4,
-      "minutes": 24
+      "minutes": 24,
+      "tile": "tiles/trophy.svg"
     },
     {
       "program": "FRC",
@@ -253,7 +265,9 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Team Operations",
       "path": "FRC-trainings/modules/media.html",
       "lessons": 4,
-      "minutes": 22
+      "minutes": 22,
+      "tile": "5041teamlogo.png",
+      "tileFit": "contain"
     },
     {
       "program": "FRC",
@@ -263,7 +277,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Team Operations",
       "path": "FRC-trainings/modules/fundraising.html",
       "lessons": 5,
-      "minutes": 28
+      "minutes": 28,
+      "tile": "tiles/sponsors.jpg"
     },
     {
       "program": "FTC",
@@ -275,7 +290,9 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 21,
       "image": "5041/ftc-36409-intake.jpg",
-      "imageAt": "50% 60%"
+      "imageAt": "50% 60%",
+      "tile": "ftc-logo.png",
+      "tileFit": "contain"
     },
     {
       "program": "FTC",
@@ -287,7 +304,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 5,
       "minutes": 30,
       "image": "5041/cnc-cutting.jpg",
-      "imageAt": "70% 50%"
+      "imageAt": "70% 50%",
+      "tile": "tiles/safety-glasses.jpg"
     },
     {
       "program": "FTC",
@@ -297,7 +315,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Foundations",
       "path": "FTC-training/modules/inclusion.html",
       "lessons": 4,
-      "minutes": 21
+      "minutes": 21,
+      "tile": "tiles/inclusion.svg"
     },
     {
       "program": "FTC",
@@ -367,7 +386,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FTC-training/modules/ftc-java-foundations.html",
       "lessons": 4,
-      "minutes": 23
+      "minutes": 23,
+      "tile": "tiles/java-ftc.svg"
     },
     {
       "program": "FTC",
@@ -377,7 +397,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FTC-training/modules/ftc-teleop-programming.html",
       "lessons": 4,
-      "minutes": 23
+      "minutes": 23,
+      "tile": "tiles/gamepad.svg"
     },
     {
       "program": "FTC",
@@ -387,7 +408,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Programming",
       "path": "FTC-training/modules/ftc-debugging-practice.html",
       "lessons": 4,
-      "minutes": 27
+      "minutes": 27,
+      "tile": "tiles/debugging.svg"
     },
     {
       "program": "FTC",
@@ -411,7 +433,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 22,
       "image": "5041/cad-37123-aim-40.jpg",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "tile": "tiles/apriltag.png"
     },
     {
       "program": "FTC",
@@ -433,7 +456,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Team Operations",
       "path": "FTC-training/modules/ftc-engineering-portfolio.html",
       "lessons": 4,
-      "minutes": 23
+      "minutes": 23,
+      "tile": "tiles/portfolio.svg"
     },
     {
       "program": "FTC",
@@ -457,7 +481,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 22,
       "image": "5041/ftc-37123-intake.jpg",
-      "imageAt": "50% 50%"
+      "imageAt": "50% 50%",
+      "tile": "tiles/checklist.svg"
     },
     {
       "program": "FTC",
@@ -469,7 +494,8 @@ window.TRAINING_SITE_MANIFEST = {
       "lessons": 4,
       "minutes": 27,
       "image": "5041/cad-37123-turret-parts.jpg",
-      "imageFit": "contain"
+      "imageFit": "contain",
+      "tile": "tiles/pid.svg"
     },
     {
       "program": "FTC",
@@ -491,7 +517,8 @@ window.TRAINING_SITE_MANIFEST = {
       "category": "Team Operations",
       "path": "FTC-training/modules/ftc-scouting-strategy.html",
       "lessons": 4,
-      "minutes": 23
+      "minutes": 23,
+      "tile": "tiles/match-strategy.svg"
     },
     {
       "program": "FTC",

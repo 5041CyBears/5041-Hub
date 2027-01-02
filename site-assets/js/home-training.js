@@ -55,19 +55,14 @@
   }
 
   function tile(m, p) {
-    const img = el("img", { src: "shared/assets/" + m.image, alt: "", loading: "lazy", className: m.imageFit || "" });
-    if (m.imageAt) img.style.objectPosition = m.imageAt;
+    const img = el("img", { src: "shared/assets/" + (m.tile || m.image), alt: "", loading: "lazy", className: (m.tile ? m.tileFit : m.imageFit) || "" });
+    if (!m.tile && m.imageAt) img.style.objectPosition = m.imageAt;
     return el("li", {}, el("a", { className: "module-tile", href: m.path },
       el("span", { className: "module-tile-picture" }, img),
       el("strong", { textContent: shortTitle(m) }),
       el("span", { className: "module-meta", textContent: words(m, p) }),
       started(p) ? meter(p) : null));
   }
-
-  const bar = (m, p) => el("li", {}, el("a", { className: "slab module-bar", href: m.path },
-    el("strong", { textContent: shortTitle(m) }),
-    el("span", { className: "module-meta", textContent: words(m, p) }),
-    started(p) ? meter(p) : null));
 
   function keepGoing(all) {
     const open = modules.filter((m) => !m.comingSoon && !all.get(m).complete);
@@ -89,10 +84,9 @@
     for (const tab of document.querySelectorAll(".tab")) tab.setAttribute("aria-pressed", String(tab.dataset.program === program));
     document.getElementById("modules").replaceChildren(...GROUPS.map(([category, name, about]) => {
       const list = modules.filter((m) => m.program === program && m.category === category);
-      const pictures = category === "Robot Design";
       return el("section", {},
         el("div", { className: "module-group-head" }, el("h2", { textContent: name }), el("p", { textContent: about[program] || about })),
-        el("ul", { className: pictures ? "module-tiles" : "module-bars" }, ...list.map((m) => (pictures ? tile : bar)(m, all.get(m)))));
+        el("ul", { className: "module-tiles" }, ...list.map((m) => tile(m, all.get(m)))));
     }));
   }
 
