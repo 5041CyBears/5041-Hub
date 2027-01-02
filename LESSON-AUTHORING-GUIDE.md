@@ -5,8 +5,9 @@ A module is one content file in `lessons/`. You write the words and questions.
 
 ## What works
 
-- **Four or five short lessons**, about 5 minutes each.
+- **Four to eight short lessons**, about 5 to 8 minutes each. Most modules have four or five.
 - **Two or three activities per lesson**, right after the idea they test.
+- **A picture or diagram for every big idea.** If you can show it, don't just say it.
 - **Questions about decisions**, not definitions. Use situations from our shop.
 - **Wrong answers that sound reasonable.** Each needs a `why` that teaches something.
 - **Answers of similar length.** If the longest one is always right, students notice.
@@ -17,12 +18,14 @@ A module is one content file in `lessons/`. You write the words and questions.
 1. Copy `lessons/motors.js` to `lessons/your-module.js` and replace the content.
 2. Copy `FRC-trainings/modules/motors.html`. Change the title, `data-program`,
    `data-module-slug` and the `lessons/` script name.
-3. Add the module to `site-assets/js/site-manifest.js` with the same program and slug.
-   Add `"comingSoon": true` while you work on it. Set `lessons` and `minutes` to match your file, and
-   `image` to a picture in `shared/assets/`. Use `"imageFit": "contain"` for CAD on a white background.
-   With no picture, the page shows our logo.
+3. Add the module to `site-assets/js/site-manifest.js` with the same program and slug, in the place where
+   students should meet it. Set `lessons` and `minutes` to match your file, and choose an `image`.
+   Add `"comingSoon": true` while you work on it. `STUDENT-DEVELOPER-GUIDE.md` explains every field.
 4. Go through every lesson, get answers wrong on purpose, then pass the final check.
 5. Try it at phone width.
+
+To find the file behind a module, open its page in `FRC-trainings/modules/` or `FTC-training/modules/`. A comment
+near the top names the lesson file. It isn't always the same as the page's name.
 
 ## Blocks
 
@@ -34,7 +37,7 @@ Every lesson has a list of `blocks`, shown in order.
 | `list` | Bullets or steps | `title`, `items`, `numbered` |
 | `cards` | Side-by-side cards | `items: [{ title, html or items, image, alt }]`. Add `big: true` for two across with bigger pictures |
 | `image` | A picture. Next to a `text` or `list`, it goes beside the words | `src` (inside `shared/assets/`), `alt`, `caption`. Add `wide: true` to put it under the words at full width, for pictures with words in them |
-| `views` | Buttons that change the picture, like the swerve module | `html`, `items: [{ title, image, alt, html }]` |
+| `views` | Buttons that change the picture, like the swerve module. Good for steps, tabs of an app, or several examples | `html`, `items: [{ title, image, alt, html }]` |
 | `posters` | Full-width posters with text people need to read | `items: [{ image, alt, html }]` |
 | `note` | A highlighted note | `title`, `html`, `warning: true` for the black style |
 | `code` | A code sample | `code` |
@@ -45,6 +48,17 @@ Every lesson has a list of `blocks`, shown in order.
 | `question` | Multiple choice | `id`, `prompt`, `options`, `explain`, `multi: true` for more than one answer |
 | `sort` | Sort into groups | `id`, `prompt`, `bins`, `items: [{ text, bin, why }]`, `explain` |
 | `order` | Put steps in order | `id`, `prompt`, `steps` (in the right order), `hint`, `explain` |
+
+These labs are ready to use in a `widget`. Any page that uses one also has to load `lesson-widgets.js` before
+`lesson-engine.js`, the way `motors.html` does. You can use the same lab twice in a module.
+
+| `name` | What it does |
+| --- | --- |
+| `motorLab` | Load and gearing on a motor |
+| `pidLab` | Tune P, I, D and gravity on an elevator |
+| `swerveLab` | Drive and turn four swerve modules |
+| `liftLab` | Compare cascade and continuous elevators |
+| `slideLab`, `slideMotorLab` | FTC slides: the belt, and choosing a motor |
 
 In a `sort`, `bin` counts from 0. The engine mixes the order of answers, items and steps.
 
@@ -84,7 +98,8 @@ Follow the 5041 Style Guide: Red Berry `#980000`, black, gray and white, with sh
 ## FRC and FTC from one file
 
 Add `only: "FRC"` or `only: "FTC"` to a block, card, list item or question to show it in
-one program. Safety, Team Culture, PID and Judging work this way.
+one program. `safety.js`, `team-culture.js`, `pid.js` and
+`judging.js` work this way, so a change in one of them shows up in both programs.
 
 ## Rules to keep
 
@@ -92,6 +107,8 @@ one program. Safety, Team Culture, PID and Judging work this way.
   because students' saved progress uses it.
 - Final questions need a `lesson` that matches a lesson `id`.
 - Every image needs `alt` text that says what it shows.
+- **Keep it evergreen.** Leave the year out unless the fact really belongs to one season, and put those in the
+  table below.
 - Say where facts come from in a comment at the top. Check safety content with a mentor.
 
 ## Check these every season
@@ -100,23 +117,24 @@ one program. Safety, Team Culture, PID and Judging work this way.
 | --- | --- | --- |
 | September | `ftc-foundations.js`, `ftc-portfolio.js`, `judging.js` | FTC game, Iowa dates, portfolio and interview rules |
 | September | `ftc-slides.js` | FTC starting size and height limits (R102, R105), the kit's price and part number |
+| September | `ftc-java.js`, `ftc-teleop.js`, `ftc-auto.js`, `ftc-debugging.js` | FTC SDK changes |
 | October | `awards.js` | FRC award deadlines and character limits |
 | January | `frc-introduction.js`, `electronics.js` | FRC game, wire and breaker rules |
-| January | `frc-tools.js`, `command-based.js`, `frc-vision.js` | WPILib versions, tools and code samples |
+| January | `frc-tools.js` | App screenshots, Systemcore pages, Driver Station tabs and keys |
+| January | `frc-java.js`, `command-based.js`, `debugging.js`, `pid.js` | WPILib and REVLib names in code samples |
+| January | `frc-vision.js` | Camera rules, tag size, and method names in code samples |
 | Each fall | `ftc-a301.js`, `ftc-motors-servos.js` | FTC control system rules, A301 prices and ratios |
+| Each summer | `shared/assets/tiles/` | The sponsor picture, and photos of the newest robot |
 | Each summer | `fundraising.js` | Budget and fundraising totals, from the annual report |
 | When 37123's code changes | `ftc-turret.js`, `ftc-vision.js`, `ftc-electronics.js` | Limits, gains and port map |
 | When the handbook changes | `safety.js`, `team-culture.js`, `fundraising.js`, `media.js` | Training, ROAR, money and photo rules |
 
-## Photos
+## Pictures
 
-Put team photos in `shared/assets/5041/`. Crop to the mechanism, leave faces out unless there's a
-photo release, keep them under 300 KB, and save a fresh copy so the phone's location data is gone.
+`shared/assets/README.md` covers adding, crediting and replacing pictures. The short version:
 
-The pictures in `shared/assets/ftc-slides/` are our own simplified drawings of a goBILDA kit. goBILDA doesn't allow its
-pictures to be copied, so don't swap them in. A photo of a slide that our teams built would be even better.
-
-The `swerve-*`, `cad-37123-*`, `cad-36378-ball-path`, `cad-36378-gate-*`, `coral-intake-*`, `ursula-elevator` and
-`pulleys-*` pictures were rendered in December 2026 from our Onshape files (2025 Robot - Ursula,
-37123 Rebuild, 36378 Robot, 5mm Pulley Generator FTC). Replace them if a design changes.
-- Pictures from other sites need a credit and a link in the caption. The ones in `shared/assets/frcdesign/` are from FRCDesign.org.
+- Team photos go in `shared/assets/5041/`. Our own robots are always the best example.
+- Faces are fine if everyone in the picture has a photo release.
+- A picture from somewhere else needs permission or a free license, and a credit with a link in its `caption`. In a card
+  or a view, put the credit in `html`.
+- Diagrams work best as `.svg`, in team colors, with words big enough to read on a phone. Use `wide: true`.
