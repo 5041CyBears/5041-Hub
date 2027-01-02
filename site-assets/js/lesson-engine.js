@@ -165,7 +165,8 @@
     const out = [];
     for (let i = 0; i < list.length; i++) {
       const [a, b] = [list[i], list[i + 1]];
-      const pair = words(a) && b && b.type === "image" ? [a, b] : a.type === "image" && words(b) ? [b, a] : null;
+      const small = (b) => b && b.type === "image" && !b.wide;
+      const pair = words(a) && small(b) ? [a, b] : small(a) && words(b) ? [b, a] : null;
       out.push(pair ? { type: "pair", items: pair } : a);
       if (pair) i++;
     }
@@ -217,13 +218,13 @@
     views: (b) => viewsBlock(b),
     text: (b) => el("div", { class: "lesson-text", html: pick(b.html) }),
     list: (b) => el("div", { class: "lesson-text" }, b.title ? el("h3", {}, b.title) : null, list(b.items, b.numbered ? "ol" : "ul")),
-    cards: (b) => el("div", { class: "lesson-cards" }, forProgram(b.items).map((c) => el("div", { class: "lesson-card" },
+    cards: (b) => el("div", { class: "lesson-cards" + (b.big ? " big" : "") }, forProgram(b.items).map((c) => el("div", { class: "lesson-card" },
       c.image ? el("img", { src: asset(c.image), alt: c.alt || "", loading: "lazy" }) : null,
       el("h3", {}, c.title),
       c.items ? list(c.items) : el("p", { html: c.html })))),
     posters: (b) => el("div", { class: "lesson-posters" }, forProgram(b.items).map((p) => el("figure", { class: "lesson-figure" },
       picture(p.image, p.alt), el("figcaption", { html: p.html })))),
-    image: (b) => el("figure", { class: "lesson-figure" },
+    image: (b) => el("figure", { class: "lesson-figure" + (b.wide ? " wide" : "") },
       picture(b.src, b.alt),
       b.caption ? el("figcaption", { html: b.caption }) : null),
     note: (b) => el("div", { class: "lesson-note" + (b.warning ? " warning" : "") }, el("strong", {}, b.title), el("div", { html: pick(b.html) })),

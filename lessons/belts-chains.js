@@ -20,8 +20,8 @@ window.TRAINING_LESSON = {
         ] },
         { type: "text", html: "<p>The ratio works just like gears: <strong>driven teeth ÷ driver teeth</strong>. A 25-tooth pulley driving a 50-tooth pulley is 2:1, so the output has half the speed and about twice the torque. Unlike a gear pair, both shafts turn the <strong>same way</strong>.</p>" },
         { type: "image", src: "belts-chains/ratio-examples.png", alt: "Examples of belt and chain ratios" },
-        { type: "text", html: "<h3>Read the belt</h3><p>Most belts tell you what they are. This one, on 37123's intake, says <strong>HTD 425-5M-9</strong> and <strong>85T</strong>.</p>" },
-        { type: "image", src: "5041/ftc-37123-belt.jpg", alt: "A black timing belt with the printed label HTD 425-5M-9 on Team 37123's intake", caption: "425 mm around, 5 mm pitch, 9 mm wide, 85 teeth." },
+        { type: "text", html: "<h3>Read the belt</h3><p>Most belts tell you what they are. This one, on the intake of 37123, one of our <strong>FTC</strong> robots, says <strong>HTD 425-5M-9</strong> and <strong>85T</strong>.</p>" },
+        { type: "image", src: "5041/ftc-37123-belt.jpg", alt: "A black timing belt with the printed label HTD 425-5M-9 on the intake of FTC Team 37123", caption: "425 mm around, 5 mm pitch, 9 mm wide, 85 teeth." },
         { type: "question", id: "how-1", prompt: "You need a spare for that belt. Which one do you order?",
           options: [
             { text: "HTD, 5 mm pitch, 85 teeth, 9 mm wide", correct: true },
@@ -85,7 +85,7 @@ window.TRAINING_LESSON = {
         { type: "list", title: "Before you cut metal", items: [
           "<strong>Match</strong> pitch, width, tooth profile and shaft size.",
           "<strong>Plan the tension.</strong> Use slots, an idler or an exact center distance for a belt.",
-          "<strong>Line it up.</strong> Both pulleys sit in one plane, and the shafts are parallel.",
+          "<strong>Line it up.</strong> The pulleys are in line with each other, and the pulleys and shafts are parallel.",
           "<strong>Support</strong> loaded shafts on both sides.",
           "<strong>Clear the path.</strong> Nothing should rub on the frame, wires or bumpers.",
           "<strong>Pack spares:</strong> belts, chain, master links and tools."
@@ -127,8 +127,8 @@ window.TRAINING_LESSON = {
             { text: "The same speed, because the belt is the same", why: "The belt moves at one speed, but the bigger pulley needs more belt for each turn." }
           ], explain: "36 ÷ 12 = 3. Same math as gears." },
         { type: "image", src: "5041/kuruk-belts.jpg", alt: "Two black 3D-printed pulleys joined by timing belts on our 2026 robot", caption: "Pulleys that we printed for Kuruk. We make our own in both 3 mm and 5 mm pitch." },
-        { type: "image", src: "5041/ftc-36378-intake.jpg", alt: "Team 36378's intake with a purple printed pulley and a pink one marked 28", caption: "Team 36378 prints the <strong>tooth count</strong> on each pulley. That saves a lot of counting." },
-        { type: "question", id: "fix-3", prompt: "36378 has printed 26-tooth and 28-tooth pulleys. They swap the 26 on the roller for the 28. What changes?",
+        { type: "image", src: "5041/ftc-36378-intake.jpg", alt: "The intake of FTC Team 36378 with a purple printed pulley and a pink one marked 28", caption: "Team 36378, one of our FTC teams, prints the <strong>tooth count</strong> on each pulley. That saves a lot of counting." },
+        { type: "question", id: "fix-3", prompt: "FTC Team 36378 has printed 26-tooth and 28-tooth pulleys. They swap the 26 on the roller for the 28. What changes?",
           options: [
             { text: "The roller turns a little slower and stronger", correct: true },
             { text: "The roller turns a little faster", why: "A bigger driven pulley slows it down." },
@@ -136,20 +136,21 @@ window.TRAINING_LESSON = {
           ], explain: "Printing makes small changes cheap. Try both, and count the jams." },
         { type: "list", title: "Make it last", items: [
           "Use the right tooth profile. “Close enough” will skip.",
-          "Bolt it to a metal hub, so that plastic isn't gripping the shaft.",
+          "When the load may be more, bolt it to a metal hub or use a metal insert, so that plastic isn't gripping the shaft. A light roller can often run on a printed hole.",
           "Add flanges if the belt can walk sideways.",
           "Test it under a real load, and print spares."
         ] },
+        { type: "image", src: "frcdesign/printed-pulley-insert.jpg", alt: "A black 3D-printed pulley with a toothed metal insert that has a hex hole", caption: "A printed pulley with a metal insert. The metal grips the hex shaft and spreads the force into the plastic. Picture: <a href=\"https://www.frcdesign.org/design-handbook/structure/design-for-3d-printing/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>." },
         { type: "question", id: "fix-4", multi: true, prompt: "You want to use a printed pulley on the intake at competition. What should you do?",
           options: [
             { text: "Test it with a real game piece and a full-speed motor", correct: true },
-            { text: "Bolt it to a metal hub", correct: true },
+            { text: "Bolt it to a metal hub when the load may be more", correct: true },
             { text: "Bring spares", correct: true },
             { text: "Use whichever tooth shape is quickest to print", why: "The wrong profile will skip and wear." }
           ], explain: "Printed parts are fine when you've proven them and can replace them." },
         { type: "sort", id: "fix-5", prompt: "What's the likely cause?", bins: ["Loose", "Out of line", "Overloaded"],
           items: [
-            { text: "The belt slowly walks off the edge of the pulley", bin: 1, why: "The pulleys or shafts aren't parallel." },
+            { text: "The belt slowly walks off the edge of the pulley", bin: 1, why: "The pulleys aren't aligned and parallel." },
             { text: "The chain sags and slaps the frame", bin: 0, why: "It needs more tension." },
             { text: "Teeth shear off a tight, straight belt", bin: 2, why: "It needs a wider belt or a bigger pulley." },
             { text: "The chain climbs off one sprocket", bin: 1, why: "The sprockets aren't in the same plane." }
@@ -231,18 +232,18 @@ window.TRAINING_LESSON = {
           { text: "Ask the driver to hold still", why: "A slip of the thumb could start the motor." },
           { text: "Put on thick gloves and go slowly", why: "A glove can get pulled in too." }
         ], explain: "Take the power away first." },
-      { id: "f11", lesson: "fix", prompt: "How should a printed pulley connect to a shaft?",
+      { id: "f11", lesson: "fix", prompt: "A printed pulley will run somewhere that the load may be more, like an arm. How should it connect to the shaft?",
         options: [
-          { text: "Through a metal hub", correct: true },
-          { text: "With glue", why: "It will let go under load." },
-          { text: "With a hole printed to fit tightly", why: "Plastic rounds out quickly." }
-        ], explain: "Metal grips the shaft, and plastic carries the belt." },
+          { text: "Through a metal hub or insert", correct: true },
+          { text: "With glue around the shaft", why: "It will let go under load." },
+          { text: "With a hole printed to fit tightly", why: "That can work for a light roller. With more load, the plastic rounds out." }
+        ], explain: "Metal grips the shaft, and plastic carries the belt. A light load may not need it." },
       { id: "f12", lesson: "fix", prompt: "A belt keeps walking to one side. What do you check?",
         options: [
-          { text: "Whether the shafts are parallel", correct: true },
+          { text: "Whether the pulleys are aligned and parallel", correct: true },
           { text: "Whether the motor is too fast", why: "Speed doesn't push it sideways." },
           { text: "Whether the belt is too wide", why: "A wide belt still runs straight if it's lined up." }
-        ], explain: "Flanges help, but fix the alignment first." },
+        ], explain: "Parallel shafts aren't enough. A pulley can sit too far along its shaft, or wobble on it. Flanges help, but fix the alignment first." },
       { id: "f13", lesson: "fix", prompt: "A printed pulley worked once on the bench. Is it ready for a match?",
         options: [
           { text: "Not until it's tested under a real load, with spares made", correct: true },

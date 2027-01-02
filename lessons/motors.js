@@ -15,7 +15,7 @@ window.TRAINING_LESSON = {
       id: "basics", title: "What a motor does", minutes: 6,
       blocks: [
         { type: "text", html: "<p>A motor turns electrical energy into rotation. On our robot the energy takes this path:</p><p class=\"lesson-chain\">Battery → Motor controller → Motor → Gears → Mechanism</p><p>Two numbers describe what comes out of the shaft.</p>" },
-        { type: "cards", items: [
+        { type: "cards", big: true, items: [
           { title: "Speed", image: "motors/Angular-Velocity.png", alt: "Diagram of angular velocity on a rotating wheel", html: "How fast the shaft turns, in <strong>RPM</strong> (revolutions per minute). FRC motors spin at thousands of RPM with no load." },
           { title: "Torque", image: "motors/torque.png", alt: "Diagram of a force applied at a distance from a shaft", html: "How hard it twists, in <strong>newton-meters (N·m)</strong>. Torque is force times distance from the shaft, so a longer arm needs more torque for the same weight." }
         ] },
@@ -66,11 +66,19 @@ window.TRAINING_LESSON = {
       ]
     },
     {
-      id: "types", title: "Brushed and brushless", minutes: 5,
+      id: "types", title: "Brushed and brushless", minutes: 7,
       blocks: [
-        { type: "text", html: "<p>Every motor has to keep switching current from one coil to the next so that it keeps turning. The two families do that differently.</p>" },
+        { type: "text", html: "<p>A motor turns because magnets pull on each other. Current in a coil of wire makes that coil a magnet, and it pulls the moving part around to meet it.</p><p>But once they line up, the pull stops turning anything. So just before that happens, the current has to <strong>switch</strong> to the next coil. This happens over and over, many times each turn. It's called <strong>commutation</strong>.</p>" },
+        { type: "image", wide: true, src: "motors/commutation.svg", alt: "Three steps of a simple brushless motor. Coil A is on and pulls the red end of the magnet, then coil B, then coil C", caption: "A simple brushless motor with three coils. The red end of the magnet always chases the coil that's on, and never catches it. Real motors have more coils and magnets, but the idea is the same." },
+        { type: "text", html: "<h3>Who does the switching?</h3><p>In a <strong>brushed</strong> motor, the coils are on the part that spins. Small contacts called brushes press on a ring that's split into sections. As the shaft turns, the brushes touch the next section, so the motor switches itself.</p><p>In a <strong>brushless</strong> motor, the magnets spin and the coils stay still. Nothing inside does the switching. A sensor tells the <strong>motor controller</strong> where the magnets are, and the controller powers the right coils at the right moment. That's why a brushless motor can't run without its controller, and why a loose sensor cable can make it shake or stop.</p>" },
+        { type: "question", id: "types-switch", prompt: "What would happen if the current stayed on the same coil the whole time?",
+          options: [
+            { text: "The motor would turn a little, then hold still and heat up", correct: true },
+            { text: "The motor would keep turning, but only at half its speed", why: "With nothing new to chase, the magnet lines up and stays there." },
+            { text: "The motor would turn faster, since nothing has to switch", why: "The switching is what keeps it turning." }
+          ], explain: "The magnet lines up with the coil and stops. Current still flows, so it turns into heat." },
         { type: "cards", items: [
-          { title: "Brushed", image: "motors/cim.png", alt: "CIM motor", items: ["Small contacts called brushes rub on the shaft to switch the current.", "Two power wires, simple to run.", "Brushes wear out, and more energy is lost as heat.", "Usually no built-in sensor.", "Example: CIM."] },
+          { title: "Brushed", image: "motors/cim.png", alt: "CIM motor", items: ["Brushes rub on the shaft and switch the current as it turns.", "Two power wires, simple to run.", "Brushes wear out, and more energy is lost as heat.", "Usually no built-in sensor.", "Example: CIM."] },
           { title: "Brushless", image: "motors/neo.png", alt: "REV NEO motor", items: ["The motor controller switches the current electronically.", "Three power wires, plus a sensor in the motors we use.", "More power for the weight, and no brushes to wear out.", "Needs a <strong>brushless</strong> controller.", "Examples: NEO, Kraken X60."] }
         ] },
         { type: "note", warning: true, title: "Never wire a brushless motor straight to a battery", html: "<p>REV warns against this for the NEO. It needs a compatible brushless controller, set to brushless mode. The wrong setup can destroy the motor.</p>" },
@@ -95,14 +103,14 @@ window.TRAINING_LESSON = {
       blocks: [
         { type: "text", html: "<p>Our motors are fast, and most mechanisms need slow and strong. A <strong>gear reduction</strong> makes the trade. With a 20:1 reduction the output turns 20 times slower with about 20 times the torque, minus a little lost to friction.</p>" },
         { type: "widget", name: "motorLab", title: "Lift a 20 N·m arm with one NEO" },
-        { type: "question", id: "gearing-lab", prompt: "In the lab, what happens to current when you raise the gear ratio?",
+        { type: "question", id: "gearing-lab", prompt: "In the lab above, what happens to current when you raise the gear ratio?",
           options: [
             { text: "It goes down, because the motor needs less torque", correct: true },
             { text: "It goes up, because the motor spins faster", why: "It does spin faster, but current follows torque, and torque went down." },
             { text: "It stays the same, because the load is the same", why: "The arm's load is the same, but the gears share the work." }
           ], explain: "The gears multiply the motor's torque, so the motor doesn't have to twist as hard." },
         { type: "text", html: "<h3>What we use</h3><p>Most of our mechanisms have a <strong>NEO</strong>, a <strong>SPARK MAX</strong> controller and a REV <strong>MAXPlanetary</strong> gearbox. The gearbox is a stack of <strong>cartridges</strong>. Each one slows the motor down, and the ratios multiply: a 4:1 and a 5:1 make 20:1.</p>" },
-        { type: "image", src: "5041/kuruk-neo-gearbox.jpg", alt: "Two NEO motors driving a flywheel shooter on our 2026 robot", caption: "NEO motors on Kuruk's shooter. A flywheel needs speed, so they have very little reduction." },
+        { type: "image", src: "5041/kuruk-neo-gearbox.jpg", alt: "Two NEO motors driving a flywheel shooter on our 2026 robot", caption: "NEO motors on Kuruk's shooter. A flywheel needs speed, so these are geared <strong>up</strong>, not down: the motors turn big 72-tooth gears, which spin a small 18-tooth gear 4 times faster." },
         { type: "question", id: "gearing-cartridges", prompt: "Your arm needs about 60:1. You have 3:1, 4:1 and 5:1 cartridges. What do you stack?",
           options: [
             { text: "3:1, 4:1 and 5:1", correct: true },
@@ -115,6 +123,10 @@ window.TRAINING_LESSON = {
             { text: "The motor would draw too much current", why: "It's the other way around: more reduction lowers the current." },
             { text: "The motor would lose power at high speed", why: "The main cost is output speed. You pay for torque with speed." }
           ], explain: "Use enough reduction for the load, then stop. Extra reduction only costs you time." },
+        { type: "cards", big: true, items: [
+          { title: "Geared down", image: "frcdesign/gear-reduction.jpg", alt: "A small 12-tooth gear driving a large 84-tooth gear", html: "12 teeth drive 84. Seven times slower, and about seven times the torque. Picture: <a href=\"https://www.frcdesign.org/learning-course/stage1/1b/gears/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>." },
+          { title: "Geared up", image: "frcdesign/gear-upduction.jpg", alt: "A 48-tooth gear driving a smaller 24-tooth gear", html: "48 teeth drive 24. Twice as fast, and about half the torque. Picture: <a href=\"https://www.frcdesign.org/learning-course/stage1/1b/gears/\" target=\"_blank\" rel=\"noopener\">FRCDesign.org</a>." }
+        ] },
         { type: "sort", id: "gearing-sort", prompt: "What does each one need most at the output?", bins: ["Torque", "Speed"],
           items: [
             { text: "Climber lifting the robot", bin: 0, why: "It has to lift the full weight of the robot." },

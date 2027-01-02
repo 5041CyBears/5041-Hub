@@ -323,5 +323,79 @@ window.LessonWidgets = (function () {
     update();
   }
 
-  return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates, slideLab, slideStages, slideMotorLab, slideLift };
+  /* An FRC elevator with 25 inches of travel in each stage. The fixed frame and the moving stage
+     are 40 inches tall, so they still overlap by 15 inches at full height. */
+  const LIFT = { travel: 25, tall: 40 };
+  function liftStages(line, cascade) {
+    // Continuous: the light carriage usually goes first. Cascade: both move together.
+    const pulled = Math.min(line, cascade ? LIFT.travel : 2 * LIFT.travel);
+    const carriage = Math.min(pulled, LIFT.travel);
+    const stage = cascade ? pulled : pulled - carriage;
+    return { stage, carriage, height: stage + carriage };
+  }
+
+  function liftDrawing(line, cascade) {
+    const s = liftStages(line, cascade), k = 5.6, base = 420;
+    const y = (inch) => (base - inch * k).toFixed(1);
+    const column = (x, from, tall, width, color) => '<rect x="' + x + '" y="' + y(from + tall) + '" width="' + width + '" height="' + tall * k + '" fill="' + color + '"/>';
+    const arm = (x, width, inch, color) => '<rect x="' + x + '" y="' + (y(inch) - 4) + '" width="' + width + '" height="8" fill="' + color + '"/>';
+    const wheel = (x, inch) => '<circle cx="' + x + '" cy="' + y(inch) + '" r="8" fill="#fff" stroke="#111" stroke-width="3"/>';
+    const knot = (x, inch) => '<rect x="' + (x - 8) + '" y="' + (y(inch) - 8) + '" width="16" height="16" fill="#111"/>';
+    const path = (points, color) => '<path d="M' + points.map(([x, inch]) => x + " " + y(inch)).join("L") + '" style="stroke:' + color + '"/>';
+    const up = s.stage, top = s.stage + s.carriage, T = LIFT.tall - 1;
+    const lines = cascade
+      ? path([[78, -7], [78, T], [132, up + 2]], "#e02020") + path([[92, 34], [208, up + T], [232, top + 3]], "#1a5fb4")
+      : path([[78, -7], [78, T], [132, up + 2], [208, up + T], [232, top + 3]], "#e02020");
+    return column(28, 0, LIFT.tall, 34, "#2b2b2e") + column(154, up, LIFT.tall, 34, "#980000") + column(256, top, 9, 44, "#8d8d8d")
+      + arm(60, 18, T, "#2b2b2e") + arm(132, 24, up + 2, "#980000") + arm(186, 22, up + T, "#980000") + arm(232, 26, top + 3, "#8d8d8d") + (cascade ? arm(60, 32, 34, "#2b2b2e") : "")
+      + lines + wheel(78, T) + wheel(208, up + T) + (cascade ? knot(132, up + 2) + knot(92, 34) : wheel(132, up + 2)) + knot(232, top + 3)
+      + '<circle cx="92" cy="' + y(-7) + '" r="14" fill="#111"/><text x="112" y="' + (Number(y(-7)) + 5) + '">Motor</text>'
+      + '<text x="45" y="' + (Number(y(0)) + 17) + '" text-anchor="middle">Frame</text>'
+      + '<text x="171" y="' + (Number(y(up)) + (up < 1 ? 17 : 16)) + '" text-anchor="middle">Stage</text>'
+      + '<text x="278" y="' + (Number(y(top)) + 16) + '" text-anchor="middle">Carriage</text>';
+  }
+
+  function liftLab(box, { el }) {
+    const pull = slider(el, "Line wound onto the drum", 0, 50, 1, 10, (v) => v + " in", update);
+    const made = [["Continuous", false], ["Cascade", true]].map(([name, cascade]) => {
+      const plot = el("div", { class: "widget-plot" }), height = readout(el, name + ": carriage is up"), force = readout(el, "Pull on the drum");
+      return { name, cascade, plot, height, force, node: el("div", {}, plot, el("div", { class: "widget-readouts" }, height.node, force.node)) };
+    });
+    const verdict = el("p", { class: "widget-verdict", role: "status" });
+    let timer = 0;
+    const run = el("button", { type: "button", onclick: () => {
+      if (timer) return stop();
+      let step = pull.value >= 50 ? -1 : 1;
+      run.textContent = "Stop";
+      timer = setInterval(() => {
+        pull.value = pull.value + step;
+        update();
+        if (!box.isConnected || pull.value <= 0 || pull.value >= 50) stop();
+      }, 70);
+    } }, "Run the lifts");
+    function stop() { clearInterval(timer); timer = 0; run.textContent = pull.value >= 50 ? "Lower the lifts" : "Run the lifts"; }
+    box.append(
+      el("p", {}, "Both lifts are the same size, and both drums wind the same amount of line. The parts are drawn side by side so that you can follow the line."),
+      el("div", { class: "lab-pair" }, made.map((m) => m.node)),
+      el("div", { class: "lab-run" }, pull.node, el("div", { class: "lab-buttons" }, run)), verdict,
+      el("p", { class: "lesson-hint" }, "Squares are where a line is tied. Circles are pulleys. This leaves out friction and the weight of the stage."));
+    function update() {
+      for (const m of made) {
+        const s = liftStages(pull.value, m.cascade);
+        m.plot.innerHTML = '<svg viewBox="0 0 330 482" role="img" aria-label="' + m.name + " lift. The stage is up " + s.stage + " inches, and the carriage is up " + s.height + ' inches in total."><text x="165" y="24" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#111">' + m.name + "</text>" + liftDrawing(pull.value, m.cascade) + "</svg>";
+        m.height.set(s.height + " in");
+        m.force.set(m.cascade ? "2 × the load" : "1 × the load");
+      }
+      const v = pull.value;
+      verdict.textContent = !v ? "Both lifts are all the way down."
+        : v < 25 ? "Cascade: the stage and the carriage move together. Continuous: the carriage goes first, and the stage waits."
+        : v === 25 ? "Cascade is already at the top. Continuous is halfway."
+        : v < 50 ? "Cascade is done. On the continuous lift, the carriage is at the top of the stage, so now the stage rises."
+        : "Both reached 50 inches. Cascade needed half as much line, but pulled twice as hard.";
+      if (!timer) stop();
+    }
+    update();
+  }
+
+  return { motorLab, pidLab, simulateElevator, swerveLab, swerveStates, slideLab, slideStages, slideMotorLab, slideLift, liftLab, liftStages, liftDrawing };
 })();
